@@ -465,6 +465,10 @@ dl.kv dt{color:var(--faint)}dl.kv dd{margin:0;min-width:0;overflow-wrap:anywhere
 .tl li.r::before{background:var(--red)}
 .tl li small{color:var(--faint);display:block}
 .tl li q{display:block;color:var(--soft);font-style:normal;margin-top:2px}
+.dlg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.dlopt{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:6px;align-content:start}
+.dlopt b{font-size:14px}.dlopt small{color:var(--soft);font-size:12.5px;margin-bottom:6px}
+.dlopt .btn{justify-self:start}
 .docs{display:grid;gap:8px}
 .doc{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);flex-wrap:wrap}
 .dico{width:40px;height:46px;border-radius:6px;background:var(--red-t);color:var(--red);display:grid;place-items:center;font:800 10.5px var(--display);flex:none;position:relative}
@@ -590,7 +594,7 @@ const DESKS=[
  {id:"analytics",kind:"analytics",name:"Data Analytics",group:"Read-only",av:"DA"}];
 const GROUPS=[...new Set(DESKS.map(x=>x.group))];
 const deskById=id=>DESKS.find(d=>d.id==id)||DESKS[0];
-const KIND_ROLE={nodal:"Submits evidence",principal:"Approves",convener:"Verifies a criterion",iqac:"Reviews, locks, manages logins",registrar:"Endorses",external:"Reads locked records",analytics:"Reads all dashboards"};
+const KIND_ROLE={nodal:"Submits evidence",principal:"Approves",convener:"Verifies a criterion",iqac:"Reviews, locks, manages logins",registrar:"Endorses",external:"Reads locked records",analytics:"All records, documents and downloads"};
 
 /* ================= Helpers ================= */
 const $=s=>document.querySelector(s);
@@ -842,7 +846,7 @@ function deskSections(d,rs){
    iqac:[["overview","Overview"],["queue","Review queue",q,1],["matrix","Readiness"],["lock","Lock and overdue"],["logins","Desk logins",DESKS.length]],
    registrar:[["overview","Overview"],["queue","Endorsement queue",q,1],["insights","Readiness"]],
    external:[["overview","Overview"],["locked","Locked evidence",rs.filter(r=>r.st=="locked").length]],
-   analytics:[["overview","Overview"],["matrix","Readiness"],["tags","NIRF and SDG"],["copy","Copy data"]]};
+   analytics:[["overview","Overview"],["records","All records",rs.length],["download","Download"],["matrix","Readiness"],["tags","NIRF and SDG"]]};
   return map[d.kind]}
 function viewDesk(){const d=deskById(S.desk),rs=scoped(d),me={nodal:0,principal:1,convener:2,iqac:3,registrar:4,external:5}[d.kind];
   const cnt=[rs.filter(r=>r.st=="returned").length,...["principal","convener","iqac","registrar"].map(k=>rs.filter(r=>r.st==k).length),rs.filter(r=>r.st=="locked").length];
@@ -898,10 +902,25 @@ external(d,rs){
    <select class="sel" id="xf-crit" aria-label="Filter by criterion"><option value="">All criteria</option>${CRIT.map((c,i)=>`<option value="${i+1}" ${f.crit==i+1?"selected":""}>C${i+1} ${esc(c)}</option>`).join("")}</select></div>
   ${table(list,null,{empty:"No locked records match."})}</div>`)},
 analytics(d,rs){
-  return sec("overview",dhead(d,"University-wide view for reports and planning. This desk can read and copy data but cannot approve, return or edit.")+`<div style="margin-top:16px">`+kpis([[pct(rs.filter(done).length,rs.length),"Overall readiness","ok","%"],[rs.length,"Evidence records"],[new Set(rs.flatMap(r=>r.sdg)).size,"of 17 SDGs covered"],[rs.filter(overdue).length,"Overdue","alert"]])+`</div>`)+
+  const fr=afRows(rs),nd=fr.reduce((a,r)=>a+r.files.length,0);
+  return sec("overview",dhead(d,"University-wide view of everything submitted by the seven Nodal Officers. This desk can open every record and its documents, and download records and documents, but cannot approve, return or edit.")+`<div style="margin-top:16px">`+kpis([[pct(rs.filter(done).length,rs.length),"Overall readiness","ok","%"],[rs.length,"Evidence records"],[new Set(rs.flatMap(r=>r.sdg)).size,"of 17 SDGs covered"],[rs.filter(overdue).length,"Overdue","alert"]])+`</div>`)+
+  sec("records",`<div class="card"><h3>All records, ${S.ay}</h3><p class="sub">Final records are those endorsed by the Registrar or locked by IQAC. Select a row to open the record and its documents.</p>
+   <div class="filters">
+    <select class="sel" id="af-stage" aria-label="Filter by stage">${[["all","All stages"],["final","Final (endorsed or locked)"],["progress","In progress"],["returned","Returned"]].map(([v,l])=>`<option value="${v}" ${AF.stage==v?"selected":""}>${l}</option>`).join("")}</select>
+    <select class="sel" id="af-inst" aria-label="Filter by institution"><option value="">All institutions</option>${INST.map(i=>`<option ${AF.inst==i?"selected":""}>${i}</option>`).join("")}</select>
+    <select class="sel" id="af-crit" aria-label="Filter by criterion"><option value="">All criteria</option>${CRIT.map((c,i)=>`<option value="${i+1}" ${AF.crit==i+1?"selected":""}>C${i+1} ${esc(c)}</option>`).join("")}</select>
+    <span class="muted" style="align-self:center;font-size:12.5px">${fr.length} record${fr.length==1?"":"s"} · ${nd} document${nd==1?"":"s"}</span></div>
+   ${table(fr,r=>`<button class="btn ghost" type="button" data-act="open" data-id="${esc(r.id)}">${IC.eye} ${r.files.length} doc${r.files.length==1?"":"s"}</button>`,{empty:"No records match these filters."})}</div>`)+
+  sec("download",`<div class="card"><h3>Download</h3><p class="sub">Downloads use the filters above: ${fr.length} record${fr.length==1?"":"s"} and ${nd} document${nd==1?"":"s"} (${esc(afLabel())}, ${S.ay}).</p>
+   <div class="dlg2">
+    <div class="dlopt"><b>Records spreadsheet</b><small>One row per record, with NAAC, NIRF, SDG tags, status, dates and document names. Opens in Excel.</small><button class="btn" type="button" data-act="csvdl" ${fr.length?"":"disabled"}>${IC.down} Download records (Excel)</button></div>
+    <div class="dlopt"><b>All documents (ZIP)</b><small>Every document, in folders by institution, criterion and record, with the spreadsheet included.</small><button class="btn" type="button" data-act="zip" ${nd?"":"disabled"}>${IC.down} Download all documents</button></div>
+   </div><p class="note" id="zipProg" role="status"></p>
+   <p class="note">Downloads work on the GitHub link. The Claude preview link blocks downloads; there, use <button class="btn ghost" type="button" data-act="csv" style="padding:2px 10px;font-size:12px">Copy as CSV</button> instead.</p>
+   <textarea id="csvbox" hidden aria-label="CSV data" style="width:100%;min-height:120px;margin-top:10px"></textarea></div>`)+
   sec("matrix",`<div class="grid"><div class="card full"><h3>Institution and criterion readiness</h3><p class="sub">Endorsed out of submitted.</p>${matrix(rs)}</div><div class="card full"><h3>Where records are now</h3><p class="sub">By stage.</p>${bars(Object.keys(SLABEL).map(k=>{const n=rs.filter(r=>r.st==k).length;return [SLABEL[k],pct(n,rs.length),n+" rec."]}))}</div></div>`)+
   sec("tags",`<div class="grid"><div class="card"><h3>NIRF parameter tags</h3><p class="sub">Share of records.</p>${bars(NIRF.map(p=>{const x=rs.filter(r=>r.nirf==p.k);return [p.k+" · "+p.n,pct(x.length,rs.length),x.length+" rec."]}))}</div><div class="card"><h3>SDG tags</h3><p class="sub">Records tagged to each goal.</p>${sdgCounts(rs)}</div></div>`)+
-  sec("copy",`<div class="card"><h3>Copy data</h3><p class="sub">Copies all ${rs.length} records for ${S.ay} as CSV, to paste into Excel.</p><button class="btn" type="button" data-act="csv">Copy ${rs.length} records as CSV</button><textarea id="csvbox" hidden aria-label="CSV data" style="width:100%;min-height:120px;margin-top:10px"></textarea></div>`)}
+  ""}
 };
 
 /* ================= Stepper form ================= */
@@ -1037,6 +1056,7 @@ function render(enter=true){
   wireDrop();observe();
   const ay=$("#ay");if(ay)ay.addEventListener("change",e=>{S.ay=e.target.value;F=null;save();render(false)});
   ["inst","crit"].forEach(k=>{const el=$("#xf-"+k);if(el)el.addEventListener("change",()=>{S.exf=S.exf||{};S.exf[k]=el.value;render(false)})});
+  ["stage","inst","crit"].forEach(k=>{const el=$("#af-"+k);if(el)el.addEventListener("change",()=>{AF[k]=el.value;render(false);const s=$("#s-records");if(s)s.scrollIntoView({block:"start"})})});
 }
 function swap(fn){if(document.startViewTransition&&!RM&&!document.hidden){try{const t=document.startViewTransition(fn);[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p&&p.catch(()=>{}))}catch(e){fn()}}else fn()}
 function route(){const h=location.hash.slice(1);
@@ -1085,6 +1105,9 @@ document.addEventListener("click",e=>{
     if(a=="ext"){const want=!S.extActive;mutate(()=>{S.extActive=want}).then(ok=>{if(ok){toast("External Validator desk switched "+(want?"on":"off"));render(false)}});return}
     if(a=="lock"){b.disabled=true;let n=0;const ay=S.ay;mutate(()=>{n=0;const at=new Date().toISOString();S.recs.forEach(r=>{if(r.ay==ay&&r.st=="endorsed"){r.st="locked";r.hist.push({at,desk:"IQAC Coordinator",act:"Locked for external validation",note:""});n++}})}).then(ok=>{if(ok){toast(n+" records locked for "+ay);render(false)}});return}
     if(a=="csv"){copyCsv();return}
+    if(a=="csvdl"){dlCsv();return}
+    if(a=="zip"){dlZip(b);return}
+    if(a=="open"){openDetail(id);return}
     return}
   const row=t.closest("[data-open]");if(row&&!t.closest("input,select,textarea"))openDetail(row.dataset.open);
 });
@@ -1109,11 +1132,39 @@ $("#reset").addEventListener("click",e=>{if(!resetArm){resetArm=1;e.target.textC
   resetArm=0;e.target.textContent="Reset practice data";const keep={desk:S.desk,ay:S.ay};
   if(!SHARED){try{localStorage.removeItem(KEY)}catch(x){}}
   mutate(()=>{seed();Object.assign(S,keep)}).then(ok=>{if(ok){F=null;toast(SHARED?"Shared demo reset for everyone":"Practice data reset");render(true)}})});
-function copyCsv(){const rs=scoped(deskById(S.desk)),q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-  const lines=[["Record","Institution","Academic year","Department","Title","NAAC criterion","Key Indicator","AQAR metric","NIRF","SDGs","Status","Date received","Last action","Last action date"].map(q).join(",")]
-   .concat(rs.map(r=>{const h=r.hist[r.hist.length-1];return [r.id,r.inst,r.ay,r.dept,r.title,"C"+r.crit,r.ki,r.metric,r.nirf,r.sdg.join(" "),SLABEL[r.st],fmtD(r.recv),h.act,fmtD(h.at)].map(q).join(",")}));
-  const txt=lines.join("\n"),box=$("#csvbox");
-  navigator.clipboard.writeText(txt).then(()=>toast(rs.length+" records copied. Paste into Excel.")).catch(()=>{box.hidden=false;box.value=txt;box.select();toast("Copy blocked here. The CSV is selected below; press Ctrl+C.")})}
+/* ================= Data Analytics: filters and downloads ================= */
+let AF={stage:"all",inst:"",crit:""};
+function afRows(rs){return rs.filter(r=>(AF.stage=="all"||(AF.stage=="final"?done(r):AF.stage=="progress"?inFlow(r):r.st=="returned"))&&(!AF.inst||r.inst==AF.inst)&&(!AF.crit||r.crit==+AF.crit))}
+function afLabel(){return [{all:"all stages",final:"final records",progress:"in progress",returned:"returned"}[AF.stage],AF.inst||"all institutions",AF.crit?"C"+AF.crit:"all criteria"].join(", ")}
+const dlRows=()=>{const d=deskById(S.desk),rs=scoped(d);return d.kind=="analytics"?afRows(rs):rs};
+const safe=s=>String(s).replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim().slice(0,120);
+const today=()=>fmtD(isoDate(new Date()));
+function csvText(rs){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  return [["Record","Institution","Academic year","Department","Title","NAAC criterion","Key Indicator","AQAR metric","NIRF","SDGs","Status","Date received","Date of activity","Received from","Last action","Last action by","Last action date","Documents"].map(q).join(",")]
+   .concat(rs.map(r=>{const h=r.hist[r.hist.length-1];return [r.id,r.inst,r.ay,r.dept,r.title,"C"+r.crit+" "+CRIT[r.crit-1],r.ki+" "+kiName(r.crit,r.ki),r.metric,r.nirf,r.sdg.map(g=>"SDG "+g).join("; "),SLABEL[r.st],fmtD(r.recv),fmtD(r.act),r.src,h.act,h.desk,fmtD(h.at),r.files.map(f=>fm(f).name).join("; ")].map(q).join(",")})).join("\r\n")}
+function saveBlob(b,name){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
+const dlName=ext=>`IQAC-SDUAHER_${S.ay}_${safe(afLabel()).replace(/, /g,"_").replace(/ /g,"-")}_${today()}.${ext}`;
+function dlCsv(){const rs=dlRows();saveBlob(new Blob(["﻿"+csvText(rs)],{type:"text/csv;charset=utf-8"}),dlName("csv"));toast(rs.length+" records downloaded")}
+let JSZIP_P=null,SAMPLE_BLOB=null;
+function loadZip(){return JSZIP_P||(JSZIP_P=new Promise((res,rej)=>{if(window.JSZip)return res(window.JSZip);const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";s.onload=()=>res(window.JSZip);s.onerror=()=>{JSZIP_P=null;rej(new Error("zip"))};document.head.append(s)}))}
+async function fileBlob(f){f=fm(f);try{
+  if(f.sample)return SAMPLE_BLOB||(SAMPLE_BLOB=await (await fetch(SAMPLE_URL)).blob());
+  if(f.path){const r=await fetch(`${SB_URL}/storage/v1/object/public/${BUCKET}/${f.path.split("/").map(encodeURIComponent).join("/")}`);return r.ok?await r.blob():null}
+  if(f.key)return await FDB.get(f.key)}catch(e){}return null}
+const setProg=t=>{const p=$("#zipProg");if(p)p.textContent=t};
+async function dlZip(btn){const rs=dlRows();let JSZip;
+  try{JSZip=await loadZip()}catch(e){toast("The ZIP tool could not load. Check the internet connection.");return}
+  btn.disabled=true;saving=true;try{const zip=new JSZip(),root=dlName("zip").replace(/\.zip$/,""),top=zip.folder(root);
+  top.file("records.csv","﻿"+csvText(rs));const all=rs.flatMap(r=>r.files.map(f=>[r,fm(f)]));const missing=[];let n=0;
+  for(const [r,f] of all){n++;setProg(`Adding document ${n} of ${all.length}…`);const b=await fileBlob(f);
+    if(b)top.file(`documents/${r.inst}/C${r.crit} ${safe(CRIT[r.crit-1])}/${safe(r.id)} ${safe(r.title).slice(0,60)}/${safe(f.name)}`,b);else missing.push(r.id+"  "+f.name)}
+  if(missing.length)top.file("missing-documents.txt","These documents could not be fetched (for example, saved only on the uploader's computer):\r\n\r\n"+missing.join("\r\n"));
+  setProg("Packing the ZIP file…");
+  const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE"});saveBlob(blob,root+".zip");
+  setProg(`Downloaded ${rs.length} records and ${all.length-missing.length} documents${missing.length?`; ${missing.length} could not be fetched (listed inside the ZIP)`:""}.`);toast("ZIP downloaded")
+  }catch(e){setProg("The ZIP could not be made. Please try again.")}finally{saving=false;btn.disabled=false}}
+function copyCsv(){const txt=csvText(dlRows()),box=$("#csvbox");
+  navigator.clipboard.writeText(txt).then(()=>toast(dlRows().length+" records copied. Paste into Excel.")).catch(()=>{box.hidden=false;box.value=txt;box.select();toast("Copy blocked here. The CSV is selected below; press Ctrl+C.")})}
 boot();
 if(document.fonts)document.fonts.ready.then(moveNavPill);
 </script>
