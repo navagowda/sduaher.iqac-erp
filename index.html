@@ -459,6 +459,25 @@ dl.kv dt{color:var(--faint)}dl.kv dd{margin:0;min-width:0;overflow-wrap:anywhere
 .tl li.r::before{background:var(--red)}
 .tl li small{color:var(--faint);display:block}
 .tl li q{display:block;color:var(--soft);font-style:normal;margin-top:2px}
+.docs{display:grid;gap:8px}
+.doc{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);flex-wrap:wrap}
+.dico{width:40px;height:46px;border-radius:6px;background:var(--red-t);color:var(--red);display:grid;place-items:center;font:800 10.5px var(--display);flex:none;position:relative}
+.dico.img{background:var(--green-t);color:var(--green)}
+.dn{flex:1;min-width:140px;display:grid}
+.dn b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dn small{color:var(--faint);font-size:11.5px}
+.doc .btn{padding:6px 12px;font-size:12.5px}
+dialog.viewer{width:min(1100px,calc(100vw - 24px));height:calc(100vh - 40px);max-height:calc(100vh - 40px)}
+dialog.viewer[open]{display:flex;flex-direction:column}
+.vh{align-items:center;padding:12px 16px}
+.vh .ibtn{width:36px;height:36px;font-size:18px;text-decoration:none;color:var(--soft)}
+.vh .ibtn:disabled{opacity:.35;cursor:default}
+.vbody{flex:1;min-height:0;background:var(--wash);display:grid;place-items:center;overflow:auto;padding:12px}
+.vbody iframe{width:100%;height:100%;border:0;border-radius:8px;background:#fff;box-shadow:var(--shadow)}
+.imgwrap{overflow:auto;max-width:100%;max-height:100%}
+.imgwrap img{display:block;max-width:100%;transform-origin:top left;transition:transform .25s var(--ease)}
+.vnote{margin:0;padding:8px 16px;font-size:12px;color:var(--faint);border-top:1px solid var(--line)}
+.dd{font-size:11.5px;color:var(--faint);font-weight:500}
 .sdgm-head{display:flex;gap:16px;align-items:center}
 .sdgm-head img{width:110px;height:110px;border-radius:12px;flex:none}
 .pal{width:min(620px,calc(100vw - 32px));margin-top:12vh}
@@ -510,7 +529,7 @@ dl.kv dt{color:var(--faint)}dl.kv dd{margin:0;min-width:0;overflow-wrap:anywhere
    <li><a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">UN SDGs, sdgs.un.org</a></li>
    <li><a href="https://www.un.org/sustainabledevelopment/news/communications-material/" target="_blank" rel="noopener">UN guidelines for SDG icons</a></li></ul></div>
   <div><h4>About this prototype</h4>
-   <p>Version 3. Every record is practice data kept only in this browser. Files are not uploaded; only their names are kept.</p>
+   <p>Version 4. Every record is practice data. Practice records carry a sample PDF so anyone can try preview and download. Documents you upload stay in this browser only until the shared database (Phase 2) is added.</p>
    <p>To confirm with IQAC: 7 days allowed per stage; record numbering; NAAC Key Indicators and AQAR metrics against the Health Sciences manual in use; NIRF sub-parameters against the current methodology.</p>
    <p>NAAC and NIRF logos identify those frameworks and do not imply endorsement.</p></div>
   <div class="bottom"><span>IQAC · SDUAHER · Quality assurance ERP</span><button class="btn glass" id="reset" type="button">Reset practice data</button></div>
@@ -518,6 +537,7 @@ dl.kv dt{color:var(--faint)}dl.kv dd{margin:0;min-width:0;overflow-wrap:anywhere
 
 <dialog id="drawer" class="drawer" aria-labelledby="drT"></dialog>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<dialog id="viewer" class="viewer" aria-labelledby="vT"></dialog>
 <dialog id="deskDlg" class="wide" aria-labelledby="ddT"></dialog>
 <dialog id="pal" class="pal" aria-label="Search records"><div class="pi"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palq" placeholder="Search records by title, number, department or institution" autocomplete="off"><kbd style="font:11px var(--mono);border:1px solid var(--line);border-radius:4px;padding:1px 6px">Esc</kbd></div><ul id="palr"></ul></dialog>
 <div id="toastHost" aria-live="polite"></div>
@@ -547,13 +567,13 @@ const sdgImg=(n,inv)=>`assets/sdg/${inv?"inv":"goal"}-${String(n).padStart(2,"0"
 const SUGGEST={1:["TLR",[4]],2:["GO",[4]],3:["RPP",[3,9]],4:["TLR",[4]],5:["GO",[4,10]],6:["",[16]],7:["OI",[5,13]]};
 const DEPTS=["Office of the Principal","Examination section","Research cell","Library","Placement cell","Accounts section","Student welfare","Department (practice)"];
 const SLA=7;
-const STEPS=[{n:"Data input",l:"Nodal Office",d:"Enters and tags evidence handed over by departments",w:"7 desks"},{n:"Approval",l:"Principal / Head",d:"Approves for the institution",w:"7 desks"},{n:"Verification",l:"NAAC Convener",d:"Checks against the criterion's metrics",w:"7 desks"},{n:"Review",l:"IQAC Coordinator",d:"Compiles, reviews and locks",w:"1 desk"},{n:"Endorsement",l:"Registrar",d:"Gives official endorsement",w:"1 desk"},{n:"Validation",l:"External",d:"Reads locked evidence for audit",w:"1 desk"}];
-const SLABEL={returned:"Returned to Nodal Office",principal:"With Principal",convener:"With Convener",iqac:"With IQAC",registrar:"With Registrar",endorsed:"Endorsed, awaiting lock",locked:"Locked for validation"};
+const STEPS=[{n:"Data input",l:"Nodal Officer",d:"Enters and tags evidence handed over by departments",w:"7 desks"},{n:"Approval",l:"Principal / Head",d:"Approves for the institution",w:"7 desks"},{n:"Verification",l:"NAAC Convener",d:"Checks against the criterion's metrics",w:"7 desks"},{n:"Review",l:"IQAC Coordinator",d:"Compiles, reviews and locks",w:"1 desk"},{n:"Endorsement",l:"Registrar",d:"Gives official endorsement",w:"1 desk"},{n:"Validation",l:"External",d:"Reads locked evidence for audit",w:"1 desk"}];
+const SLABEL={returned:"Returned to Nodal Officer",principal:"With Principal",convener:"With Convener",iqac:"With IQAC",registrar:"With Registrar",endorsed:"Endorsed, awaiting lock",locked:"Locked for validation"};
 const POS={returned:0,principal:1,convener:2,iqac:3,registrar:4,endorsed:5,locked:5};
 const QUEUE={principal:"principal",convener:"convener",iqac:"iqac",registrar:"registrar"};
 const NEXT={principal:["convener","Approve","Approved by Principal"],convener:["iqac","Verify","Verified by Convener"],iqac:["registrar","Forward to Registrar","Reviewed and compiled by IQAC"],registrar:["endorsed","Endorse","Endorsed by Registrar"]};
 const DESKS=[
- ...INST.map(i=>({id:"nodal-"+i,kind:"nodal",inst:i,name:i+" Nodal Office",group:"Nodal Offices",av:i})),
+ ...INST.map(i=>({id:"nodal-"+i,kind:"nodal",inst:i,name:i+" Nodal Officer",group:"Nodal Officers",av:i})),
  ...INST.map(i=>({id:"head-"+i,kind:"principal",inst:i,name:i+" Principal / Head",group:"Principals",av:i})),
  ...CRIT.map((c,i)=>({id:"conv-"+(i+1),kind:"convener",crit:i+1,name:"Criterion "+(i+1)+" Convener",sub:c,group:"NAAC Conveners",av:"C"+(i+1)})),
  {id:"iqac",kind:"iqac",name:"IQAC Coordinator",group:"University",av:"IQAC"},
@@ -568,7 +588,7 @@ const KIND_ROLE={nodal:"Submits evidence",principal:"Approves",convener:"Verifie
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const p2=n=>String(n).padStart(2,"0");
-const fmtD=iso=>{if(!iso)return"—";const d=new Date(iso);return p2(d.getDate())+"-"+p2(d.getMonth()+1)+"-"+d.getFullYear()};
+const fmtD=iso=>{if(!iso)return"—";const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);if(m)return m[3]+"-"+m[2]+"-"+m[1];const d=new Date(iso);return p2(d.getDate())+"-"+p2(d.getMonth()+1)+"-"+d.getFullYear()};
 const fmtDT=iso=>{const d=new Date(iso);return fmtD(iso)+", "+p2(d.getHours())+":"+p2(d.getMinutes())};
 const pct=(a,b)=>b?Math.round(100*a/b):0;
 const DAY=864e5;
@@ -582,8 +602,39 @@ const kiName=(c,k)=>(KI[c].find(x=>x[0]==k)||[k,""])[1];
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IC={check:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',up:'<svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px;color:var(--brand)"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>',back:'<svg class="i" viewBox="0 0 24 24"><path d="M19 12H5m5 5-5-5 5-5"/></svg>',ext:'<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',sun:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',caret:'<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="m6 9 6 6 6-6"/></svg>',swap:'<svg class="i" viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>',warn:'<svg class="i" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',ret:'<svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>'};
 
+/* ================= Documents ================= */
+// Practice records point to one sample PDF. Uploads are kept in this browser (IndexedDB) until the shared database is added.
+IC.eye='<svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+IC.down='<svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 4v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>';
+const SAMPLE_URL="assets/sample-evidence.pdf",SAMPLE_SIZE=1498,MAX_FILE=25*1024*1024;
+const fm=f=>typeof f=="string"?{name:f}:f;
+const isImg=f=>/^image\//.test(f.type||"")||/\.(png|jpe?g|webp|gif)$/i.test(f.name);
+const fsize=n=>!n?"":n<1024?n+" B":n<1048576?Math.round(n/1024)+" KB":(n/1048576).toFixed(1)+" MB";
+const FDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open("sduaher-iqac-files",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+  async put(k,b){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction("files","readwrite");t.objectStore("files").put(b,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},
+  async get(k){const d=await this.open();return new Promise((res,rej)=>{const q=d.transaction("files").objectStore("files").get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}};
+async function fileUrl(f){f=fm(f);if(f.sample)return SAMPLE_URL;if(!f.key)return null;try{const b=await FDB.get(f.key);return b?URL.createObjectURL(b):null}catch(e){return null}}
+const NOFILE="This document is saved only on the computer it was uploaded from. Everyone will be able to open it once the shared database (Phase 2) is added.";
+async function downloadFile(f){f=fm(f);const u=await fileUrl(f);if(!u){toast("Not available here. "+NOFILE.split(". ")[0]+".");return}
+  const a=document.createElement("a");a.href=u;a.download=f.name;a.rel="noopener";document.body.append(a);a.click();a.remove();
+  if(u.startsWith("blob:"))setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Downloading "+f.name)}
+function docList(r){const fs=r.files.map(fm);
+  return fs.length?`<div class="docs">${fs.map((f,i)=>`<div class="doc"><span class="dico ${isImg(f)?"img":""}">${isImg(f)?"IMG":"PDF"}</span><span class="dn"><b title="${esc(f.name)}">${esc(f.name)}</b><small>${[fsize(f.size),f.sample?"Practice sample":""].filter(Boolean).join(" · ")||"&nbsp;"}</small></span>
+   <span class="acts"><button class="btn" type="button" data-act="pv" data-id="${esc(r.id)}" data-i="${i}">${IC.eye} Preview</button><button class="btn ghost" type="button" data-act="dl" data-id="${esc(r.id)}" data-i="${i}">${IC.down} Download</button></span></div>`).join("")}</div>`:'<p class="empty">No documents attached.</p>'}
+let VW=null;
+async function openViewer(id,i){VW={id,i,z:1,url:null};await drawViewer();if(!$("#viewer").open)$("#viewer").showModal()}
+async function drawViewer(){const r=S.recs.find(x=>x.id==VW.id),fs=r.files.map(fm),f=fs[VW.i];
+  if(VW.url&&VW.url.startsWith("blob:"))URL.revokeObjectURL(VW.url);const u=await fileUrl(f);VW.url=u;const img=isImg(f);
+  $("#viewer").innerHTML=`<div class="dh vh"><div style="min-width:0"><span class="id">${esc(r.id)} · document ${VW.i+1} of ${fs.length}</span><h3 id="vT" style="font-size:16px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name)}</h3></div>
+   <div class="acts" style="flex-wrap:nowrap">${fs.length>1?`<button class="ibtn" data-act="vprev" ${VW.i?"":"disabled"} aria-label="Previous document">${IC.back}</button><button class="ibtn" data-act="vnext" ${VW.i<fs.length-1?"":"disabled"} aria-label="Next document">${IC.arrow}</button>`:""}
+   ${img&&u?`<button class="ibtn" data-act="vzo" aria-label="Zoom out">−</button><button class="ibtn" data-act="vzi" aria-label="Zoom in">+</button>`:""}
+   ${u?`<a class="ibtn" href="${u}" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">${IC.ext}</a><button class="ibtn" data-act="vdl" aria-label="Download">${IC.down}</button>`:""}
+   <button class="ibtn" data-act="vclose" aria-label="Close">${IC.x}</button></div></div>
+  <div class="vbody">${!u?`<p class="empty" style="max-width:420px">${NOFILE}</p>`:img?`<div class="imgwrap"><img src="${u}" alt="${esc(f.name)}" style="transform:scale(${VW.z})"></div>`:`<iframe src="${u}#view=FitH" title="${esc(f.name)}"></iframe>`}</div>
+  ${u&&!img?`<p class="vnote">If the document does not appear on your phone, use the open-in-new-tab or download button above.</p>`:""}`}
+
 /* ================= State ================= */
-const KEY="sduaher-iqac-erp-proto-v3";
+const KEY="sduaher-iqac-erp-proto-v4";
 let S,F=null,ROUTE="home",XTAB="naac",CH=0;
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const TITLES={1:[["Board of Studies minutes, syllabus revision","1.1"],["Elective and credit-transfer options","1.2"],["Value-added course completion list","1.3"],["Structured feedback on curriculum","1.4"]],
@@ -595,7 +646,7 @@ const TITLES={1:[["Board of Studies minutes, syllabus revision","1.1"],["Electiv
 7:[["Gender sensitisation programme report","7.1"],["Energy and green audit report","7.1"],["Best practice write-up","7.2"],["Institutional distinctiveness write-up","7.3"]]};
 function newId(inst,ay,crit){S.seq[inst]=(S.seq[inst]||0)+1;return inst+"/"+ay.slice(2)+"/C"+crit+"/"+String(S.seq[inst]).padStart(3,"0")}
 function seed(){
-  S={v:3,desk:"nodal-SDUMC",ay:"2025-26",recs:[],seq:{},extActive:true,holders:{}};
+  S={v:4,desk:"nodal-SDUMC",ay:"2025-26",recs:[],seq:{},extActive:true,holders:{}};
   const R=rng(20261118),pick=a=>a[Math.floor(R()*a.length)];
   const flow=["principal","convener","iqac","registrar","endorsed"];
   const mix=["principal","principal","convener","convener","iqac","iqac","registrar","endorsed","endorsed","locked","locked","locked","locked","returned"];
@@ -607,9 +658,9 @@ function seed(){
     let t=Date.now()-(20+Math.floor(R()*70))*DAY;
     const r={id:newId(inst,ay,crit),inst,ay,crit,ki,metric:"",nirf:sg[0],sdg:[...new Set([...sg[1],...extra])].sort((a,b)=>a-b),title,dept:pick(DEPTS),
       src:pick(["Department head, hard copy","Faculty member, hard copy","Section office, signed copy"]),recv:isoDate(new Date(t-3*DAY)),
-      act:isoDate(new Date(t-(20+Math.floor(R()*120))*DAY)),desc:"Practice record for the prototype.",files:["scan-"+(i+1)+".pdf"],st,hist:[]};
+      act:isoDate(new Date(t-(20+Math.floor(R()*120))*DAY)),desc:"Practice record for the prototype.",files:[{name:"practice-evidence-"+(i+1)+".pdf",type:"application/pdf",size:SAMPLE_SIZE,sample:true}],st,hist:[]};
     const h=(desk,act,note)=>{r.hist.push({at:new Date(t).toISOString(),desk,act,note:note||""});t+=(1+Math.floor(R()*9))*DAY};
-    h(inst+" Nodal Office","Submitted");
+    h(inst+" Nodal Officer","Submitted");
     if(st=="returned")h(inst+" Principal / Head","Returned","Attach the signed copy and the attendance sheet, then resubmit.");
     else{const target=st=="locked"?4:flow.indexOf(st);const actors=[inst+" Principal / Head","Criterion "+crit+" Convener","IQAC Coordinator","Registrar"];
       for(let k=0;k<target;k++)h(actors[k],NEXT[["principal","convener","iqac","registrar"][k]][2]);
@@ -620,7 +671,7 @@ function seed(){
   }
   S.recs.reverse();
 }
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v==3){S=j;return}}catch(e){}seed()}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v==4){S=j;return}}catch(e){}seed()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ================= Components ================= */
@@ -667,7 +718,7 @@ function viewHome(){
   return `<section class="hero"><div class="wrapw pad">
    <div class="stg"><div class="eyebrow" style="--i:0">SDUAHER · Internal Quality Assurance Cell</div>
     <h1 style="--i:1">Every quality claim, <span class="hl">backed by verified evidence.</span></h1>
-    <p class="lead" style="--i:2">The IQAC's working record. Each piece of evidence is entered once by an institution's Nodal Office, tagged to NAAC, NIRF and the SDGs, and approved desk by desk until it is locked for external validation.</p>
+    <p class="lead" style="--i:2">The IQAC's working record. Each piece of evidence is entered once by an institution's Nodal Officer, tagged to NAAC, NIRF and the SDGs, and approved desk by desk until it is locked for external validation.</p>
     <div class="cta" style="--i:3"><button class="btn white lg" data-go="desk">Open my desk ${IC.arrow}</button><button class="btn glass lg" data-go="frameworks">Explore frameworks</button></div>
     <div class="hstats" style="--i:4"><div class="hstat"><b data-count="${rs.length}">${rs.length}</b><span>Evidence records, ${S.ay}</span></div><div class="hstat"><b data-count="${pct(rs.filter(done).length,rs.length)}" data-suf="%">${pct(rs.filter(done).length,rs.length)}%</b><span>Endorsed so far</span></div><div class="hstat"><b data-count="${new Set(rs.flatMap(r=>r.sdg)).size}" data-suf="/17">${new Set(rs.flatMap(r=>r.sdg)).size}/17</b><span>SDGs with evidence</span></div></div></div>
    <div class="hero-art"><div class="orbit"><div class="glow"></div><div class="track t2"></div><div class="track"></div>
@@ -677,7 +728,7 @@ function viewHome(){
   </div></section>
 
   <section class="band"><div class="wrapw pad">
-   <div class="sechead reveal"><div><div class="eyebrow">Frameworks</div><h2>One tag, three frameworks</h2><p>The Nodal Office tags each record once. The IQAC reads the same evidence for accreditation, ranking and sustainability reporting.</p></div></div>
+   <div class="sechead reveal"><div><div class="eyebrow">Frameworks</div><h2>One tag, three frameworks</h2><p>The Nodal Officer tags each record once. The IQAC reads the same evidence for accreditation, ranking and sustainability reporting.</p></div></div>
    <div class="fwg">${[["naac","assets/naac-logo.webp","NAAC accreditation","7 criteria and "+KI_TOTAL+" Key Indicators, with evidence counted under each indicator.",rs.length,"records","#C81E28"],
      ["nirf","assets/nirf-logo.webp","NIRF ranking","5 parameters and their sub-parameters, from Teaching, Learning and Resources to Perception.",rs.filter(r=>r.nirf).length,"tagged to NIRF","#1E3A8A"],
      ["sdg","assets/sdg-sduaher.webp","Sustainable Development Goals","All 17 UN goals with the official icons. See which goals SDUAHER's work reaches.",new Set(rs.flatMap(r=>r.sdg)).size+"/17","goals covered","#15803D"]]
@@ -687,7 +738,7 @@ function viewHome(){
   <section class="band alt"><div class="wrapw pad">
    <div class="sechead reveal"><div><div class="eyebrow">Workflow</div><h2>How a record moves</h2><p>Six stages and 25 desks. Every step is dated and recorded against the desk that acted.</p></div><button class="btn ghost" data-go="desk">See it at a desk ${IC.arrow}</button></div>
    <div class="wf"><div class="line"></div>${STEPS.map((s,i)=>`<div class="ws reveal" style="transition-delay:${i*80}ms"><span class="n">${i+1}</span><div class="c"><b>${s.l}</b><small>${s.d}</small><span class="who">${s.w}</span></div></div>`).join("")}</div>
-   <div class="retnote reveal">${IC.ret} A return at any stage goes back to the Nodal Office with a written remark, and the record starts again from the Principal.</div>
+   <div class="retnote reveal">${IC.ret} A return at any stage goes back to the Nodal Officer with a written remark, and the record starts again from the Principal.</div>
   </div></section>
 
   <section class="band"><div class="wrapw pad">
@@ -704,7 +755,7 @@ function viewHome(){
 /* ================= Frameworks ================= */
 function viewFrameworks(){
   const tabs=[["naac","assets/naac-logo.webp","NAAC","7 criteria · "+KI_TOTAL+" Key Indicators"],["nirf","assets/nirf-logo.webp","NIRF","5 parameters"],["sdg","assets/sdg-wheel.webp","SDG","17 goals"]];
-  return `<section class="phero"><div class="wrapw pad stg"><div class="eyebrow" style="--i:0">Frameworks</div><h1 style="--i:1">NAAC, NIRF and SDG, in one place</h1><p style="--i:2">The same tags the Nodal Offices use when they enter evidence. Counts are live from the IQAC record for ${S.ay}.</p></div></section>
+  return `<section class="phero"><div class="wrapw pad stg"><div class="eyebrow" style="--i:0">Frameworks</div><h1 style="--i:1">NAAC, NIRF and SDG, in one place</h1><p style="--i:2">The same tags the Nodal Officers use when they enter evidence. Counts are live from the IQAC record for ${S.ay}.</p></div></section>
   <section class="wrapw pad" style="padding-block:24px 64px"><div class="xtabs" role="tablist" aria-label="Frameworks">${tabs.map(([k,src,l,n])=>`<button class="xtab" role="tab" id="xt-${k}" aria-controls="xp" aria-selected="${XTAB==k}" data-x="${k}"><span class="circ"><img src="${src}" alt=""></span><span><b>${l}</b><small>${n}</small></span></button>`).join("")}</div>
   <div class="xpanel" id="xp" role="tabpanel" aria-labelledby="xt-${XTAB}">${panel()}</div></section>`}
 function panel(){return XTAB=="naac"?pNaac():XTAB=="nirf"?pNirf():pSdg()}
@@ -744,7 +795,8 @@ function deskSections(d,rs){
   return map[d.kind]}
 function viewDesk(){const d=deskById(S.desk),rs=scoped(d),me={nodal:0,principal:1,convener:2,iqac:3,registrar:4,external:5}[d.kind];
   const cnt=[rs.filter(r=>r.st=="returned").length,...["principal","convener","iqac","registrar"].map(k=>rs.filter(r=>r.st==k).length),rs.filter(r=>r.st=="locked").length];
-  const sub=["returned","waiting","waiting","waiting","waiting","locked"];
+  const en=rs.filter(r=>r.st=="endorsed").length;
+  const sub=["returned","waiting","waiting","waiting","waiting","locked"+(en?" · "+en+" awaiting lock":"")];
   const secs=deskSections(d,rs);
   return `<div class="wrapw pad"><div class="shell">
    <aside class="side"><div class="idcard"><span class="av">${esc(d.av)}</span><b>${esc(d.name)}</b><small>${esc(d.sub||d.group)}</small>${S.holders[d.id]?`<small>Held by ${esc(S.holders[d.id])}</small>`:""}<span class="role">${KIND_ROLE[d.kind]}</span><button class="btn glass" type="button" data-act="openDesk">${IC.swap} Switch desk</button></div>
@@ -762,7 +814,7 @@ nodal(d,rs){const ret=rs.filter(r=>r.st=="returned");if(!F||F.inst!=d.inst)F=bla
   sec("returned",`<div class="card"><h3>Returned to you</h3><p class="sub">Each carries the reviewer's remark.</p>${ret.length?ret.map(r=>{const h=r.hist[r.hist.length-1];return `<div class="ret"><b>${esc(r.title)}</b> <span class="id">${esc(r.id)}</span><q>${esc(h.desk)}: ${esc(h.note)}</q><button class="btn" type="button" data-act="edit" data-id="${esc(r.id)}">Edit and resubmit</button></div>`}).join(""):'<p class="empty">Nothing returned.</p>'}</div>`)+`</div>`+
   sec("records",`<div class="card"><h3>All records from ${d.inst}</h3><p class="sub">Select a row to see its full history.</p>${table(rs)}</div>`)},
 principal(d,rs){const q=rs.filter(r=>r.st=="principal").sort((a,b)=>waitDays(b)-waitDays(a));
-  return sec("overview",dhead(d,`Approve evidence from the ${d.inst} Nodal Office. Approved records go to the Convener of the tagged NAAC criterion.`)+`<div style="margin-top:16px">`+kpis([[q.length,"Waiting for approval"],[q.filter(overdue).length,"Over "+SLA+" days","alert"],[rs.filter(r=>POS[r.st]>1||r.st=="locked").length,"Approved"],[pct(rs.filter(done).length,rs.length),"Endorsed so far","ok","%"]])+`</div>`)+
+  return sec("overview",dhead(d,`Approve evidence from the ${d.inst} Nodal Officer. Approved records go to the Convener of the tagged NAAC criterion.`)+`<div style="margin-top:16px">`+kpis([[q.length,"Waiting for approval"],[q.filter(overdue).length,"Over "+SLA+" days","alert"],[rs.filter(r=>POS[r.st]>1||r.st=="locked").length,"Approved"],[pct(rs.filter(done).length,rs.length),"Endorsed so far","ok","%"]])+`</div>`)+
   sec("queue",`<div class="card"><h3>Approval queue</h3><p class="sub">Oldest first.</p>${table(q,actBtns(d),{empty:"No records waiting for approval."})}</div>`)+
   sec("insights",`<div class="grid"><div class="card"><h3>${d.inst} readiness by criterion</h3><p class="sub">Share endorsed by the Registrar.</p>${critBars(rs)}</div><div class="card"><h3>SDGs from ${d.inst}</h3><p class="sub">Records tagged to each goal.</p>${sdgCounts(rs)}</div></div>`)},
 convener(d,rs){const q=rs.filter(r=>r.st=="convener"),c=d.crit,gaps=INST.filter(i=>!rs.some(r=>r.inst==i));
@@ -813,8 +865,8 @@ function formHTML(){const f=F,today=isoDate(new Date());
    <div class="two"><label class="fl" for="f-dept">Department or section *<input id="f-dept" data-f="dept" list="deptlist" value="${esc(f.dept)}"></label>
    <label class="fl" for="f-src">Received from<input id="f-src" data-f="src" value="${esc(f.src)}" placeholder="e.g. HoD, hard copy"></label></div>
    <datalist id="deptlist">${DEPTS.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
-   <div class="two"><label class="fl" for="f-recv">Date received *<input id="f-recv" data-f="recv" type="date" max="${today}" value="${esc(f.recv)}"></label>
-   <label class="fl" for="f-act">Date of activity<input id="f-act" data-f="act" type="date" max="${today}" value="${esc(f.act)}"></label></div>
+   <div class="two"><label class="fl" for="f-recv">Date received *<input id="f-recv" data-f="recv" type="date" max="${today}" value="${esc(f.recv)}"><span class="dd" id="dd-recv">${f.recv?"Recorded as "+fmtD(f.recv):"DD-MM-YYYY"}</span></label>
+   <label class="fl" for="f-act">Date of activity<input id="f-act" data-f="act" type="date" max="${today}" value="${esc(f.act)}"><span class="dd" id="dd-act">${f.act?"Recorded as "+fmtD(f.act):"DD-MM-YYYY"}</span></label></div>
    <label class="fl" for="f-desc">Short description<textarea id="f-desc" data-f="desc" maxlength="600">${esc(f.desc)}</textarea></label></div>`;
   if(f.step==2)body=`<div class="fstep flds"><h4>NAAC criterion *</h4>
    <div class="critg">${CRIT.map((c,i)=>`<button type="button" class="opt" data-fcrit="${i+1}" aria-pressed="${f.crit==i+1}"><span class="k">C${i+1}</span><span>${esc(c)}</span><small>${KI[i+1].length} Key Indicators</small></button>`).join("")}</div>
@@ -827,11 +879,12 @@ function formHTML(){const f=F,today=isoDate(new Date());
    <div class="sdgpick">${SDG.map((n,i)=>{const on=f.sdg.includes(i+1);return `<button type="button" class="sp" data-fsdg="${i+1}" aria-pressed="${on}" title="SDG ${i+1}: ${esc(n)}" aria-label="SDG ${i+1}, ${esc(n)}"><img src="${sdgImg(i+1,!on)}" alt=""><span class="tick">${IC.check}</span></button>`}).join("")}</div></div>`}
   if(f.step==4)body=`<div class="fstep flds"><h4>Evidence files</h4>
    <label class="drop" id="drop" for="f-files">${IC.up}<b>Drop PDF or image files here, or select files</b><small class="muted">Scanned copies of what the department handed over</small><input id="f-files" type="file" multiple accept=".pdf,image/*"></label>
-   ${f.files.length?`<ul class="files">${f.files.map((x,i)=>`<li><span>${esc(x)}</span><button type="button" data-frm="${i}" aria-label="Remove ${esc(x)}">${IC.x}</button></li>`).join("")}</ul>`:""}
+   ${f.files.length?`<ul class="files">${f.files.map((x,i)=>{x=fm(x);return `<li><span>${esc(x.name)} <small class="muted">${fsize(x.size)}${x.sample?" · practice sample":""}</small></span><button type="button" data-frm="${i}" aria-label="Remove ${esc(x.name)}">${IC.x}</button></li>`}).join("")}</ul>`:""}
+   <p class="note">PDF or image, up to 25 MB each. Anyone who can see the record can preview and download them.</p>
    <h4 style="margin-top:8px">Check before sending</h4>
    <dl class="review"><dt>Title</dt><dd>${esc(f.title)}</dd><dt>Department</dt><dd>${esc(f.dept)}</dd><dt>Received</dt><dd>${fmtD(f.recv)}${f.src?" from "+esc(f.src):""}</dd>
    <dt>NAAC</dt><dd>C${f.crit} ${esc(CRIT[f.crit-1]||"")} · ${esc(f.ki)} ${esc(kiName(f.crit,f.ki))}${f.metric?" · metric "+esc(f.metric):""}</dd>
-   <dt>NIRF</dt><dd>${f.nirf?f.nirf+" · "+NIRFN[f.nirf]:"None"}</dd><dt>SDGs</dt><dd>${f.sdg.length?sdgMini({sdg:f.sdg}):"None"}</dd><dt>Goes to</dt><dd>${esc(f.inst)} Principal / Head</dd></dl></div>`;
+   <dt>NIRF</dt><dd>${f.nirf?f.nirf+" · "+NIRFN[f.nirf]:"None"}</dd><dt>SDGs</dt><dd>${f.sdg.length?sdgMini({sdg:f.sdg}):"None"}</dd><dt>Documents</dt><dd>${f.files.length?f.files.length+" attached":"None attached"}</dd><dt>Goes to</dt><dd>${esc(f.inst)} Principal / Head</dd></dl></div>`;
   return head+body+`<div class="fnav"><div>${f.step>1?`<button type="button" class="btn ghost" data-act="fback">${IC.back} Back</button>`:""}</div><span class="ferr" role="alert">${esc(f.err)}</span>
    ${f.step<4?`<button type="button" class="btn" data-act="fnext">Next: ${FSTEPS[f.step]} ${IC.arrow}</button>`:`<button type="button" class="btn" data-act="fsubmit">${f.editing?"Resubmit":"Submit"} to Principal / Head ${IC.arrow}</button>`}</div>`}
 function redrawForm(){const h=$("#formHost");if(h){h.innerHTML=formHTML();wireDrop()}}
@@ -844,9 +897,17 @@ function wireDrop(){const z=$("#drop");if(!z)return;
   ["dragleave","drop"].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.remove("over")}));
   z.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
   $("#f-files").addEventListener("change",e=>addFiles(e.target.files))}
-function addFiles(list){const n=[...list].map(x=>x.name);if(!n.length)return;F.files=[...new Set(F.files.concat(n))];redrawForm();toast(n.length+" file"+(n.length>1?"s":"")+" added")}
-function submitForm(){const d=deskById(S.desk),f=F;const e1=stepError(1)||stepError(2);if(e1){f.err=e1;redrawForm();return}
-  const val={title:f.title.trim(),dept:f.dept.trim(),src:f.src.trim(),recv:f.recv,act:f.act,crit:f.crit,ki:f.ki,metric:f.metric.trim(),nirf:f.nirf,sdg:f.sdg.slice().sort((a,b)=>a-b),desc:f.desc.trim(),files:f.files.slice()};
+function addFiles(list){const ok=[],bad=[];
+  [...list].forEach(x=>{const t=x.type==="application/pdf"||/^image\//.test(x.type)||/\.(pdf|png|jpe?g|webp|gif)$/i.test(x.name);if(!t||x.size>MAX_FILE)bad.push(x.name);else if(!F.files.some(y=>fm(y).name==x.name))ok.push({name:x.name,type:x.type||"",size:x.size,file:x})});
+  F.files=F.files.concat(ok);redrawForm();
+  if(ok.length)toast(ok.length+" file"+(ok.length>1?"s":"")+" added");
+  if(bad.length)F.err="Not added: "+bad.join(", ")+". Use PDF or image files under 25 MB.",redrawForm()}
+let saving=false;
+async function submitForm(){if(saving)return;const d=deskById(S.desk),f=F;const e1=stepError(1)||stepError(2);if(e1){f.err=e1;redrawForm();return}
+  saving=true;let failed=0;const stamp=Date.now().toString(36);
+  const files=[];for(const [i,x] of f.files.entries()){if(x.file){const key=d.inst+"/"+stamp+"/"+i+"/"+x.name;try{await FDB.put(key,x.file);files.push({name:x.name,type:x.type,size:x.size,key})}catch(e){failed++;files.push({name:x.name,type:x.type,size:x.size})}}else files.push(fm(x))}
+  saving=false;if(failed)toast("This browser would not store "+failed+" file(s); their names are kept.");
+  const val={title:f.title.trim(),dept:f.dept.trim(),src:f.src.trim(),recv:f.recv,act:f.act,crit:f.crit,ki:f.ki,metric:f.metric.trim(),nirf:f.nirf,sdg:f.sdg.slice().sort((a,b)=>a-b),desc:f.desc.trim(),files};
   let id;
   if(f.editing){const r=S.recs.find(x=>x.id==f.editing);Object.assign(r,val);r.st="principal";r.hist.push({at:new Date().toISOString(),desk:d.name,act:"Corrected and resubmitted",note:""});id=r.id;toast(id+" resubmitted to the "+d.inst+" Principal / Head")}
   else{const r={id:newId(d.inst,S.ay,val.crit),inst:d.inst,ay:S.ay,...val,st:"principal",hist:[{at:new Date().toISOString(),desk:d.name,act:"Submitted",note:""}]};S.recs.unshift(r);id=r.id;toast(id+" sent to the "+d.inst+" Principal / Head")}
@@ -866,21 +927,22 @@ function openDetail(id){const r=S.recs.find(x=>x.id==id);if(!r)return;["dlg","pa
    <dt>Date received</dt><dd>${fmtD(r.recv)}</dd><dt>Date of activity</dt><dd>${fmtD(r.act)}</dd><dt>Academic year</dt><dd>${r.ay}</dd>
    <dt>NAAC</dt><dd>C${r.crit} ${esc(CRIT[r.crit-1])}<br>${esc(r.ki)} ${esc(kiName(r.crit,r.ki))}${r.metric?"<br>Metric "+esc(r.metric):"<br><span class='muted'>Metric not entered</span>"}</dd>
    <dt>NIRF</dt><dd>${r.nirf?r.nirf+" · "+NIRFN[r.nirf]:"None"}</dd><dt>SDGs</dt><dd>${sdgMini(r)}</dd>
-   <dt>Description</dt><dd>${esc(r.desc)||"—"}</dd><dt>Files</dt><dd>${r.files.map(esc).join(", ")||"None"}</dd></dl>
-   <h4 style="font-size:14px;margin-bottom:12px">Audit trail</h4><ol class="tl">${r.hist.map((h,i)=>`<li style="--i:${i}" class="${h.act=="Returned"?"r":""}"><b>${esc(h.act)}</b> by ${esc(h.desk)}<small>${fmtDT(h.at)}</small>${h.note?`<q>${esc(h.note)}</q>`:""}</li>`).join("")}</ol></div>`;
+   <dt>Description</dt><dd>${esc(r.desc)||"—"}</dd></dl>
+   <h4 style="font-size:14px;margin-bottom:10px">Documents</h4>${docList(r)}
+   <h4 style="font-size:14px;margin:22px 0 12px">Audit trail</h4><ol class="tl">${r.hist.map((h,i)=>`<li style="--i:${i}" class="${h.act=="Returned"?"r":""}"><b>${esc(h.act)}</b> by ${esc(h.desk)}<small>${fmtDT(h.at)}</small>${h.note?`<q>${esc(h.note)}</q>`:""}</li>`).join("")}</ol></div>`;
   $("#drawer").showModal()}
 function openAction(id,kind){const r=S.recs.find(x=>x.id==id),d=deskById(S.desk),isRet=kind=="ret";
-  $("#dlg").innerHTML=`<form id="af"><div class="dh"><div><span class="id">${esc(r.id)}</span><h3 id="dlgT" style="font-size:19px;margin-top:4px">${isRet?"Return to "+r.inst+" Nodal Office":esc(NEXT[d.kind][1])}</h3><p class="muted" style="margin:4px 0 0">${esc(r.title)}</p></div><button class="x" type="button" data-act="close" aria-label="Close">${IC.x}</button></div>
+  $("#dlg").innerHTML=`<form id="af"><div class="dh"><div><span class="id">${esc(r.id)}</span><h3 id="dlgT" style="font-size:19px;margin-top:4px">${isRet?"Return to "+r.inst+" Nodal Officer":esc(NEXT[d.kind][1])}</h3><p class="muted" style="margin:4px 0 0">${esc(r.title)}</p></div><button class="x" type="button" data-act="close" aria-label="Close">${IC.x}</button></div>
   <div class="db"><label class="fl" for="a-note">${isRet?"Reason for return, required. Say exactly what to fix.":"Remark, optional"}<textarea id="a-note" rows="4" maxlength="500"></textarea></label><p class="ferr" id="a-msg" role="alert"></p></div>
   <div class="df"><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn ${isRet?"bad":""}" type="submit">${isRet?"Return record":esc(NEXT[d.kind][1])}</button></div></form>`;
   $("#dlg").showModal();$("#a-note").focus();
   $("#af").addEventListener("submit",e=>{e.preventDefault();const note=$("#a-note").value.trim();
-    if(isRet&&note.length<10){$("#a-msg").textContent="Write at least 10 characters so the Nodal Office knows what to fix.";return}
+    if(isRet&&note.length<10){$("#a-msg").textContent="Write at least 10 characters so the Nodal Officer knows what to fix.";return}
     if(r.st!=QUEUE[d.kind]){$("#dlg").close();toast("This record has already moved on.");render(false);return}
     const from=POS[r.st];
     if(isRet){r.st="returned";r.hist.push({at:new Date().toISOString(),desk:d.name,act:"Returned",note})}
     else{r.st=NEXT[d.kind][0];r.hist.push({at:new Date().toISOString(),desk:d.name,act:NEXT[d.kind][2],note})}
-    save();$("#dlg").close();toast(r.id+(isRet?" returned to the "+r.inst+" Nodal Office":" "+SLABEL[r.st].toLowerCase()));render(false);travel(from,isRet?0:Math.min(5,POS[r.st]),isRet)})}
+    save();$("#dlg").close();toast(r.id+(isRet?" returned to the "+r.inst+" Nodal Officer":" "+SLABEL[r.st].toLowerCase()));render(false);travel(from,isRet?0:Math.min(5,POS[r.st]),isRet)})}
 let palHL=0,palList=[];
 function palSearch(){const q=$("#palq").value.trim().toLowerCase(),d=deskById(S.desk);
   const base=(d.kind=="external"?scoped(d).filter(r=>r.st=="locked"):scoped(d));
@@ -913,7 +975,7 @@ function render(enter=true){
   const ay=$("#ay");if(ay)ay.addEventListener("change",e=>{S.ay=e.target.value;F=null;save();render(false)});
   ["inst","crit"].forEach(k=>{const el=$("#xf-"+k);if(el)el.addEventListener("change",()=>{S.exf=S.exf||{};S.exf[k]=el.value;render(false)})});
 }
-function swap(fn){if(document.startViewTransition&&!RM)document.startViewTransition(fn);else fn()}
+function swap(fn){if(document.startViewTransition&&!RM&&!document.hidden){try{const t=document.startViewTransition(fn);[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p&&p.catch(()=>{}))}catch(e){fn()}}else fn()}
 function route(){const h=location.hash.slice(1);
   if(["naac","nirf","sdg"].includes(h)){ROUTE="frameworks";XTAB=h}
   else ROUTE=["frameworks","desk"].includes(h)?h:"home";
@@ -945,6 +1007,12 @@ document.addEventListener("click",e=>{
     if(a=="closeDrawer"){$("#drawer").close();return}
     if(a=="closeDesk"){$("#deskDlg").close();return}
     if(a=="openDesk"){openDeskDlg();return}
+    if(a=="pv"){openViewer(id,+b.dataset.i);return}
+    if(a=="dl"){const r=S.recs.find(x=>x.id==id);downloadFile(r.files[+b.dataset.i]);return}
+    if(a=="vprev"||a=="vnext"){VW.i+=a=="vnext"?1:-1;VW.z=1;drawViewer();return}
+    if(a=="vzi"||a=="vzo"){VW.z=Math.min(4,Math.max(.5,VW.z+(a=="vzi"?.25:-.25)));const im=$(".imgwrap img");if(im)im.style.transform=`scale(${VW.z})`;return}
+    if(a=="vdl"){const r=S.recs.find(x=>x.id==VW.id);downloadFile(r.files[VW.i]);return}
+    if(a=="vclose"){$("#viewer").close();return}
     if(a=="fwd"||a=="ret"){openAction(id,a);return}
     if(a=="fnext"){const er=stepError(F.step);F.err=er;if(!er)F.step++;redrawForm();const fc=$("#formCard");if(fc&&fc.getBoundingClientRect().top<70)fc.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
     if(a=="fback"){F.step--;F.err="";redrawForm();return}
@@ -957,7 +1025,7 @@ document.addEventListener("click",e=>{
     return}
   const row=t.closest("[data-open]");if(row&&!t.closest("input,select,textarea"))openDetail(row.dataset.open);
 });
-document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.f;if(k&&F)F[k]=e.target.value});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.f;if(k&&F){F[k]=e.target.value;const dd=$("#dd-"+k);if(dd)dd.textContent=F[k]?"Recorded as "+fmtD(F[k]):"DD-MM-YYYY"}});
 document.addEventListener("change",e=>{const h=e.target.dataset&&e.target.dataset.hold;if(h){S.holders[h]=e.target.value.trim();save();toast("Holder saved for "+deskById(h).name)}});
 document.addEventListener("keydown",e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=="k"){e.preventDefault();openPal();return}
@@ -965,7 +1033,8 @@ document.addEventListener("keydown",e=>{
   const row=e.target.closest&&e.target.closest("tr[data-open]");if(row&&(e.key=="Enter"||e.key==" ")&&e.target===row){e.preventDefault();openDetail(row.dataset.open)}});
 $("#palq").addEventListener("input",palSearch);
 $("#palq").addEventListener("keydown",e=>{const q=$("#palq").value.trim();if(e.key=="ArrowDown"){e.preventDefault();palHL=Math.min(palList.length-1,palHL+1);drawPal(q)}else if(e.key=="ArrowUp"){e.preventDefault();palHL=Math.max(0,palHL-1);drawPal(q)}else if(e.key=="Enter"&&palList[palHL]){openDetail(palList[palHL].id)}});
-["dlg","drawer","pal","deskDlg"].forEach(id=>$("#"+id).addEventListener("click",e=>{if(e.target.id==id)e.target.close()}));
+["dlg","drawer","pal","deskDlg","viewer"].forEach(id=>$("#"+id).addEventListener("click",e=>{if(e.target.id==id)e.target.close()}));
+$("#viewer").addEventListener("close",()=>{if(VW&&VW.url&&VW.url.startsWith("blob:"))URL.revokeObjectURL(VW.url);$("#viewer").innerHTML=""});
 $("#openPal").addEventListener("click",openPal);
 $("#deskchip").addEventListener("click",openDeskDlg);
 $("#theme").addEventListener("click",()=>{const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const nx=cur=="dark"?"light":"dark";document.documentElement.dataset.theme=nx;try{localStorage.setItem("sduaher-theme",nx)}catch(x){}themeIcon()});
