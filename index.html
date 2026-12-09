@@ -76,6 +76,12 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .deskchip:hover{border-color:var(--brand);box-shadow:var(--shadow)}
 .deskchip .av{height:30px;min-width:30px}
 .deskchip span.t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--surface);white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.live[data-s="live"] i{background:var(--green);box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 60%,transparent);animation:livep 2s infinite}
+.live[data-s="off"]{color:var(--red)}.live[data-s="off"] i{background:var(--red)}
+@keyframes livep{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:560px){.live span{display:none}.live{padding:8px}}
 .av{display:inline-grid;place-items:center;height:34px;min-width:34px;padding:0 8px;border-radius:999px;background:var(--brand-t);color:var(--brand);font:800 11px var(--display);letter-spacing:.02em;flex:none}
 .bnav{display:none}
 @media(max-width:900px){
@@ -506,6 +512,7 @@ dialog.viewer[open]{display:flex;flex-direction:column}
   <nav class="nav" id="nav" aria-label="Sections"><span class="pillbg" id="pillbg"></span>
     <button data-go="home">Home</button><button data-go="frameworks">Frameworks</button><button data-go="desk">My desk</button></nav>
   <div class="tools">
+    <span class="live" id="live" data-s="local" role="status"><i></i><span>This browser</span></span>
     <button class="ibtn" id="openPal" type="button" aria-label="Search records (Ctrl K)" title="Search records (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="ibtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Light or dark"></button>
     <button class="deskchip" id="deskchip" type="button" aria-label="Switch desk"></button>
@@ -532,6 +539,7 @@ dialog.viewer[open]{display:flex;flex-direction:column}
    <p>Version 4. Every record is practice data. Practice records carry a sample PDF so anyone can try preview and download. Documents you upload stay in this browser only until the shared database (Phase 2) is added.</p>
    <p>To confirm with IQAC: 7 days allowed per stage; record numbering; NAAC Key Indicators and AQAR metrics against the Health Sciences manual in use; NIRF sub-parameters against the current methodology.</p>
    <p>NAAC and NIRF logos identify those frameworks and do not imply endorsement.</p></div>
+  <p id="sharedNote" hidden style="grid-column:1/-1;color:#fff;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px">Shared demo: everyone using this link sees the same practice records, approvals and documents. Upload sample files only, never real or personal documents. Only the IQAC Coordinator desk can reset the demo.</p>
   <div class="bottom"><span>IQAC · SDUAHER · Quality assurance ERP</span><button class="btn glass" id="reset" type="button">Reset practice data</button></div>
 </div></footer>
 
@@ -613,7 +621,9 @@ const fsize=n=>!n?"":n<1024?n+" B":n<1048576?Math.round(n/1024)+" KB":(n/1048576
 const FDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open("sduaher-iqac-files",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
   async put(k,b){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction("files","readwrite");t.objectStore("files").put(b,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},
   async get(k){const d=await this.open();return new Promise((res,rej)=>{const q=d.transaction("files").objectStore("files").get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}};
-async function fileUrl(f){f=fm(f);if(f.sample)return SAMPLE_URL;if(!f.key)return null;try{const b=await FDB.get(f.key);return b?URL.createObjectURL(b):null}catch(e){return null}}
+async function fileUrl(f){f=fm(f);if(f.sample)return SAMPLE_URL;
+  if(f.path){try{const r=await fetch(`${SB_URL}/storage/v1/object/public/${BUCKET}/${f.path.split("/").map(encodeURIComponent).join("/")}`);if(!r.ok)return null;return URL.createObjectURL(await r.blob())}catch(e){return null}}
+  if(!f.key)return null;try{const b=await FDB.get(f.key);return b?URL.createObjectURL(b):null}catch(e){return null}}
 const NOFILE="This document is saved only on the computer it was uploaded from. Everyone will be able to open it once the shared database (Phase 2) is added.";
 async function downloadFile(f){f=fm(f);const u=await fileUrl(f);if(!u){toast("Not available here. "+NOFILE.split(". ")[0]+".");return}
   const a=document.createElement("a");a.href=u;a.download=f.name;a.rel="noopener";document.body.append(a);a.click();a.remove();
@@ -671,8 +681,49 @@ function seed(){
   }
   S.recs.reverse();
 }
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v==4){S=j;return}}catch(e){}seed()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){if(SHARED){seed();try{const p=JSON.parse(localStorage.getItem(PKEY));if(p){if(p.desk)S.desk=p.desk;if(p.ay)S.ay=p.ay;if(p.exf)S.exf=p.exf}}catch(e){}return}
+  try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v==4){S=j;return}}catch(e){}seed()}
+function savePrefs(){try{localStorage.setItem(PKEY,JSON.stringify({desk:S.desk,ay:S.ay,exf:S.exf}))}catch(e){}}
+function save(){if(SHARED){savePrefs();return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ================= Shared demo (Supabase) ================= */
+// On the GitHub site the demo is shared: everyone sees the same practice records, approvals and uploads.
+// The publishable key below is meant to be public; the database accepts changes only through save_demo().
+const SB_URL="https://wefmbfuhtnirwuipeige.supabase.co",SB_KEY="sb_publishable_3kVKkTgxm1ttgE24jPCJLA_OBZlbRZ5",BUCKET="demo-evidence",PKEY="sduaher-iqac-prefs";
+const SHARED=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const SBH={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY};
+const SHARED_KEYS=["recs","seq","holders","extActive"];
+let VER=0,PENDING=false;
+const sharedPart=()=>Object.fromEntries(SHARED_KEYS.map(k=>[k,S[k]]));
+function applyShared(d){if(d)SHARED_KEYS.forEach(k=>{if(d[k]!==undefined)S[k]=d[k]})}
+async function sbGet(full){const r=await fetch(`${SB_URL}/rest/v1/demo_state?select=version${full?",data":""}&id=eq.1`,{headers:SBH,cache:"no-store"});if(!r.ok)throw new Error("read "+r.status);const j=await r.json();return j[0]||null}
+async function sbSave(ver,data){const r=await fetch(`${SB_URL}/rest/v1/rpc/save_demo`,{method:"POST",headers:{...SBH,"Content-Type":"application/json"},body:JSON.stringify({p_version:ver,p_data:data})});const t=await r.text();
+  if(!r.ok){if(t.includes("conflict"))throw Object.assign(new Error("conflict"),{conflict:true});throw new Error("save "+r.status)}return +t}
+async function sbUpload(path,file){const r=await fetch(`${SB_URL}/storage/v1/object/${BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`,{method:"POST",headers:{...SBH,"Content-Type":file.type||"application/octet-stream","x-upsert":"false"},body:file});if(!r.ok)throw new Error("upload "+r.status)}
+function setLive(s){const el=$("#live");if(!el)return;el.dataset.s=s;el.title=s=="live"?"Shared demo: everyone sees the same data":s=="off"?"Cannot reach the shared demo; changes will not save":"This copy is kept in this browser only";el.querySelector("span").textContent=s=="live"?"Live":s=="off"?"Offline":"This browser"}
+// Apply a change to the freshest shared data; retry if someone else saved first.
+async function mutate(fn){
+  if(!SHARED){try{fn()}catch(e){if(e.user){toast(e.user);return false}throw e}save();return true}
+  for(let a=0;a<4;a++){
+    try{if(a>0){const row=await sbGet(true);if(row){applyShared(row.data);VER=row.version}}
+      fn();VER=await sbSave(VER,sharedPart());savePrefs();setLive("live");PENDING=false;return true}
+    catch(e){if(e.conflict)continue;if(e.user){toast(e.user);render(false);return false}
+      setLive("off");toast("Could not save to the shared demo. Check the internet connection and try again.");
+      const row=await sbGet(true).catch(()=>null);if(row){applyShared(row.data);VER=row.version}render(false);return false}}
+  toast("Others were saving at the same moment. Please try again.");render(false);return false}
+const busyNow=()=>!!document.querySelector("dialog[open]")||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")||saving;
+async function poll(){if(!SHARED||document.hidden)return;
+  try{const row=await sbGet(false);setLive("live");if(row&&row.version>VER)PENDING=true}catch(e){setLive("off");return}
+  if(PENDING&&!busyNow()){try{const row=await sbGet(true);if(row){applyShared(row.data);VER=row.version;PENDING=false;render(false)}}catch(e){}}}
+async function boot(){load();
+  if(SHARED){setLive("live");
+    try{let row=await sbGet(true);
+      if(!row){try{VER=await sbSave(0,sharedPart())}catch(e){if(!e.conflict)throw e;row=await sbGet(true)}}
+      if(row){applyShared(row.data);VER=row.version}}
+    catch(e){setLive("off");toast("The shared demo could not be reached. Showing practice data; changes will not save.")}
+    setInterval(poll,4000);document.addEventListener("visibilitychange",poll);window.addEventListener("focus",poll)}
+  else setLive("local");
+  themeIcon();route()}
 
 /* ================= Components ================= */
 function toast(m){const e=document.createElement("div");e.className="toast";e.innerHTML=`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>`;e.append(m);$("#toastHost").replaceChildren(e);setTimeout(()=>e.remove(),2800)}
@@ -904,14 +955,22 @@ function addFiles(list){const ok=[],bad=[];
   if(bad.length)F.err="Not added: "+bad.join(", ")+". Use PDF or image files under 25 MB.",redrawForm()}
 let saving=false;
 async function submitForm(){if(saving)return;const d=deskById(S.desk),f=F;const e1=stepError(1)||stepError(2);if(e1){f.err=e1;redrawForm();return}
-  saving=true;let failed=0;const stamp=Date.now().toString(36);
-  const files=[];for(const [i,x] of f.files.entries()){if(x.file){const key=d.inst+"/"+stamp+"/"+i+"/"+x.name;try{await FDB.put(key,x.file);files.push({name:x.name,type:x.type,size:x.size,key})}catch(e){failed++;files.push({name:x.name,type:x.type,size:x.size})}}else files.push(fm(x))}
-  saving=false;if(failed)toast("This browser would not store "+failed+" file(s); their names are kept.");
+  saving=true;let failed=0;const stamp=Date.now().toString(36);const nNew=f.files.filter(x=>x.file).length;
+  if(nNew)toast((SHARED?"Uploading ":"Saving ")+nNew+" document"+(nNew>1?"s":"")+"…");
+  const files=[];for(const [i,x] of f.files.entries()){if(x.file){
+      if(SHARED){const path=d.inst+"/"+stamp+"-"+i+"-"+x.name.replace(/[^\w.\-]+/g,"_");try{await sbUpload(path,x.file);files.push({name:x.name,type:x.type,size:x.size,path})}catch(e){failed++}}
+      else{const key=d.inst+"/"+stamp+"/"+i+"/"+x.name;try{await FDB.put(key,x.file);files.push({name:x.name,type:x.type,size:x.size,key})}catch(e){failed++;files.push({name:x.name,type:x.type,size:x.size})}}}
+    else files.push(fm(x))}
+  if(SHARED&&failed){saving=false;f.err=failed+" document(s) could not be uploaded. Check the connection and submit again.";redrawForm();return}
+  if(failed)toast("This browser would not store "+failed+" file(s); their names are kept.");
   const val={title:f.title.trim(),dept:f.dept.trim(),src:f.src.trim(),recv:f.recv,act:f.act,crit:f.crit,ki:f.ki,metric:f.metric.trim(),nirf:f.nirf,sdg:f.sdg.slice().sort((a,b)=>a-b),desc:f.desc.trim(),files};
-  let id;
-  if(f.editing){const r=S.recs.find(x=>x.id==f.editing);Object.assign(r,val);r.st="principal";r.hist.push({at:new Date().toISOString(),desk:d.name,act:"Corrected and resubmitted",note:""});id=r.id;toast(id+" resubmitted to the "+d.inst+" Principal / Head")}
-  else{const r={id:newId(d.inst,S.ay,val.crit),inst:d.inst,ay:S.ay,...val,st:"principal",hist:[{at:new Date().toISOString(),desk:d.name,act:"Submitted",note:""}]};S.recs.unshift(r);id=r.id;toast(id+" sent to the "+d.inst+" Principal / Head")}
-  F=blankForm(d);save();render(false);travel(0,1,false)}
+  let id;const editing=f.editing,ay=S.ay;
+  const ok=await mutate(()=>{
+    if(editing){const r=S.recs.find(x=>x.id==editing);if(!r||r.st!="returned")throw Object.assign(new Error(),{user:"This record is no longer waiting for correction."});Object.assign(r,val);r.st="principal";r.hist.push({at:new Date().toISOString(),desk:d.name,act:"Corrected and resubmitted",note:""});id=r.id}
+    else{const r={id:newId(d.inst,ay,val.crit),inst:d.inst,ay,...val,st:"principal",hist:[{at:new Date().toISOString(),desk:d.name,act:"Submitted",note:""}]};S.recs.unshift(r);id=r.id}});
+  saving=false;if(!ok)return;
+  toast(id+(editing?" resubmitted to the ":" sent to the ")+d.inst+" Principal / Head");
+  F=blankForm(d);render(false);travel(0,1,false)}
 
 /* ================= Travelling dot ================= */
 function travel(from,to,ret){if(RM)return;const lis=document.querySelectorAll("#flow li");if(!lis[from]||!lis[to])return;
@@ -936,13 +995,15 @@ function openAction(id,kind){const r=S.recs.find(x=>x.id==id),d=deskById(S.desk)
   <div class="db"><label class="fl" for="a-note">${isRet?"Reason for return, required. Say exactly what to fix.":"Remark, optional"}<textarea id="a-note" rows="4" maxlength="500"></textarea></label><p class="ferr" id="a-msg" role="alert"></p></div>
   <div class="df"><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn ${isRet?"bad":""}" type="submit">${isRet?"Return record":esc(NEXT[d.kind][1])}</button></div></form>`;
   $("#dlg").showModal();$("#a-note").focus();
-  $("#af").addEventListener("submit",e=>{e.preventDefault();const note=$("#a-note").value.trim();
+  $("#af").addEventListener("submit",async e=>{e.preventDefault();const note=$("#a-note").value.trim(),btn=e.target.querySelector('[type="submit"]');
     if(isRet&&note.length<10){$("#a-msg").textContent="Write at least 10 characters so the Nodal Officer knows what to fix.";return}
-    if(r.st!=QUEUE[d.kind]){$("#dlg").close();toast("This record has already moved on.");render(false);return}
-    const from=POS[r.st];
-    if(isRet){r.st="returned";r.hist.push({at:new Date().toISOString(),desk:d.name,act:"Returned",note})}
-    else{r.st=NEXT[d.kind][0];r.hist.push({at:new Date().toISOString(),desk:d.name,act:NEXT[d.kind][2],note})}
-    save();$("#dlg").close();toast(r.id+(isRet?" returned to the "+r.inst+" Nodal Officer":" "+SLABEL[r.st].toLowerCase()));render(false);travel(from,isRet?0:Math.min(5,POS[r.st]),isRet)})}
+    if(btn.disabled)return;btn.disabled=true;let from=0,st="";
+    const ok=await mutate(()=>{const x=S.recs.find(y=>y.id==id);if(!x||x.st!=QUEUE[d.kind])throw Object.assign(new Error(),{user:"This record has already moved on."});
+      from=POS[x.st];
+      if(isRet){x.st="returned";x.hist.push({at:new Date().toISOString(),desk:d.name,act:"Returned",note})}
+      else{x.st=NEXT[d.kind][0];x.hist.push({at:new Date().toISOString(),desk:d.name,act:NEXT[d.kind][2],note})}st=x.st});
+    if($("#dlg").open)$("#dlg").close();if(!ok)return;
+    toast(r.id+(isRet?" returned to the "+r.inst+" Nodal Officer":" "+SLABEL[st].toLowerCase()));render(false);travel(from,isRet?0:Math.min(5,POS[st]),isRet)})}
 let palHL=0,palList=[];
 function palSearch(){const q=$("#palq").value.trim().toLowerCase(),d=deskById(S.desk);
   const base=(d.kind=="external"?scoped(d).filter(r=>r.st=="locked"):scoped(d));
@@ -966,6 +1027,8 @@ function deskChip(){const d=deskById(S.desk);$("#deskchip").innerHTML=`<span cla
 function themeIcon(){const t=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");$("#theme").innerHTML=t=="dark"?IC.sun:IC.moon}
 function render(enter=true){
   deskChip();
+  $("#reset").hidden=SHARED&&deskById(S.desk).kind!="iqac";
+  $("#sharedNote").hidden=!SHARED;
   document.querySelectorAll("#nav button,#bnav button").forEach(b=>b.toggleAttribute("aria-current",false));
   document.querySelectorAll(`#nav [data-go="${ROUTE}"],#bnav [data-go="${ROUTE}"]`).forEach(b=>b.setAttribute("aria-current","page"));moveNavPill();
   const m=$("#main"),y=scrollY;m.classList.remove("enter");
@@ -1019,14 +1082,14 @@ document.addEventListener("click",e=>{
     if(a=="fsubmit"){submitForm();return}
     if(a=="edit"){const r=S.recs.find(x=>x.id==id);F={...blankForm(deskById(S.desk)),editing:id,title:r.title,dept:r.dept,src:r.src,recv:r.recv,act:r.act,desc:r.desc,crit:r.crit,ki:r.ki,metric:r.metric,nirf:r.nirf,sdg:r.sdg.slice(),files:r.files.slice(),touchedNirf:true,touchedSdg:true};redrawForm();$("#formCard").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
     if(a=="cancelEdit"){F=blankForm(deskById(S.desk));redrawForm();return}
-    if(a=="ext"){S.extActive=!S.extActive;save();toast("External Validator desk switched "+(S.extActive?"on":"off"));render(false);return}
-    if(a=="lock"){let n=0;const at=new Date().toISOString();S.recs.forEach(r=>{if(r.ay==S.ay&&r.st=="endorsed"){r.st="locked";r.hist.push({at,desk:"IQAC Coordinator",act:"Locked for external validation",note:""});n++}});save();toast(n+" records locked for "+S.ay);render(false);return}
+    if(a=="ext"){const want=!S.extActive;mutate(()=>{S.extActive=want}).then(ok=>{if(ok){toast("External Validator desk switched "+(want?"on":"off"));render(false)}});return}
+    if(a=="lock"){b.disabled=true;let n=0;const ay=S.ay;mutate(()=>{n=0;const at=new Date().toISOString();S.recs.forEach(r=>{if(r.ay==ay&&r.st=="endorsed"){r.st="locked";r.hist.push({at,desk:"IQAC Coordinator",act:"Locked for external validation",note:""});n++}})}).then(ok=>{if(ok){toast(n+" records locked for "+ay);render(false)}});return}
     if(a=="csv"){copyCsv();return}
     return}
   const row=t.closest("[data-open]");if(row&&!t.closest("input,select,textarea"))openDetail(row.dataset.open);
 });
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.f;if(k&&F){F[k]=e.target.value;const dd=$("#dd-"+k);if(dd)dd.textContent=F[k]?"Recorded as "+fmtD(F[k]):"DD-MM-YYYY"}});
-document.addEventListener("change",e=>{const h=e.target.dataset&&e.target.dataset.hold;if(h){S.holders[h]=e.target.value.trim();save();toast("Holder saved for "+deskById(h).name)}});
+document.addEventListener("change",e=>{const h=e.target.dataset&&e.target.dataset.hold;if(h){const v=e.target.value.trim();mutate(()=>{S.holders[h]=v}).then(ok=>{if(ok)toast("Holder saved for "+deskById(h).name)})}});
 document.addEventListener("keydown",e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=="k"){e.preventDefault();openPal();return}
   if(e.key=="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector("dialog[open]")){e.preventDefault();openPal();return}
@@ -1043,13 +1106,15 @@ window.addEventListener("hashchange",route);
 window.addEventListener("resize",moveNavPill);
 let resetArm=0;
 $("#reset").addEventListener("click",e=>{if(!resetArm){resetArm=1;e.target.textContent="Click again to erase your changes";setTimeout(()=>{resetArm=0;e.target.textContent="Reset practice data"},4000);return}
-  resetArm=0;try{localStorage.removeItem(KEY)}catch(x){}seed();save();F=null;e.target.textContent="Reset practice data";toast("Practice data reset");render(true)});
+  resetArm=0;e.target.textContent="Reset practice data";const keep={desk:S.desk,ay:S.ay};
+  if(!SHARED){try{localStorage.removeItem(KEY)}catch(x){}}
+  mutate(()=>{seed();Object.assign(S,keep)}).then(ok=>{if(ok){F=null;toast(SHARED?"Shared demo reset for everyone":"Practice data reset");render(true)}})});
 function copyCsv(){const rs=scoped(deskById(S.desk)),q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
   const lines=[["Record","Institution","Academic year","Department","Title","NAAC criterion","Key Indicator","AQAR metric","NIRF","SDGs","Status","Date received","Last action","Last action date"].map(q).join(",")]
    .concat(rs.map(r=>{const h=r.hist[r.hist.length-1];return [r.id,r.inst,r.ay,r.dept,r.title,"C"+r.crit,r.ki,r.metric,r.nirf,r.sdg.join(" "),SLABEL[r.st],fmtD(r.recv),h.act,fmtD(h.at)].map(q).join(",")}));
   const txt=lines.join("\n"),box=$("#csvbox");
   navigator.clipboard.writeText(txt).then(()=>toast(rs.length+" records copied. Paste into Excel.")).catch(()=>{box.hidden=false;box.value=txt;box.select();toast("Copy blocked here. The CSV is selected below; press Ctrl+C.")})}
-load();themeIcon();route();
+boot();
 if(document.fonts)document.fonts.ready.then(moveNavPill);
 </script>
 
