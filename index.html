@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>SDUAHER IQAC ERP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
@@ -224,7 +224,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 
 /* ---------- Footer ---------- */
 footer{background:var(--navy);color:var(--on-navy-soft)}
-footer .wrapw{padding-block:44px 30px;display:grid;grid-template-columns:1.3fr 1fr 1.4fr;gap:30px}
+footer .wrapw{padding-block:44px 30px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr;gap:30px}
 footer h4{color:#fff;font-size:14px;margin-bottom:10px}
 footer p,footer li{font-size:12.5px;margin:0 0 6px;line-height:1.6}
 footer ul{list-style:none;margin:0;padding:0}
@@ -370,8 +370,8 @@ td small{color:var(--soft)}
 .sdgmini img{width:22px;height:22px;border-radius:3px}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
 .p-returned{background:var(--red-t);color:var(--red)}
-.p-principal,.p-convener,.p-iqac,.p-registrar{background:var(--brand-t);color:var(--brand)}
-.p-endorsed{background:var(--amber-t);color:var(--amber)}
+.p-principal,.p-convener,.p-iqac{background:var(--brand-t);color:var(--brand)}
+.p-analytics{background:var(--amber-t);color:var(--amber)}
 .p-locked{background:var(--green-t);color:var(--green)}
 .late{color:var(--red);font-weight:700}
 .trk{display:flex;gap:3px;margin-top:6px}
@@ -501,6 +501,68 @@ dialog.viewer[open]{display:flex;flex-direction:column}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:600;font-size:13px;z-index:70;max-width:calc(100vw - 32px);box-shadow:var(--shadow-h);animation:toast .35s var(--ease);display:flex;gap:8px;align-items:center}
 @media(max-width:900px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 @keyframes toast{from{opacity:0;transform:translate(-50%,14px)}}
+.brand b{white-space:nowrap}
+.bshort{display:none}
+@media(max-width:1280px){.bfull{display:none}.bshort{display:inline}.brand small{max-width:220px}}
+.sc{display:inline-flex;align-items:baseline;gap:1px;font:800 12.5px var(--display);padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--wash);color:var(--soft)}
+.sc small{font:600 9.5px var(--font);opacity:.7}
+.sc.big{font-size:20px;padding:6px 12px}.sc.big small{font-size:11px}
+.sc.s0,.sc.s1{background:var(--red-t);color:var(--red)}.sc.s2{background:var(--amber-t);color:var(--amber)}.sc.s3,.sc.s4{background:var(--green-t);color:var(--green)}
+.sc.none{background:transparent;color:var(--faint)}
+.fbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:end;margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fbar label{display:grid;gap:3px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+.fbar .sel{border-radius:8px;max-width:220px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink)}
+.fbar .sel:disabled{opacity:.5}
+.fcount{font-size:12.5px;color:var(--soft);align-self:center;margin-left:auto}
+.linkbtn{border:0;background:none;color:var(--brand);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+.ro{border:1px dashed var(--line2);border-radius:10px;padding:10px 12px;background:var(--wash);color:var(--ink);font-weight:600;font-size:13.5px}
+.mpick{display:grid;gap:6px}
+.mopt{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:13px;transition:border-color .2s,background .2s}
+.mopt:hover{border-color:var(--line2)}
+.mopt code{font:700 12.5px var(--mono);color:var(--brand)}
+.mopt[aria-checked="true"]{border-color:var(--brand);background:var(--brand-t)}
+.kid{border-top:1px dashed var(--line)}
+.kid summary{grid-template-columns:44px 1fr auto auto 20px;padding:10px 6px;font-size:13.5px}
+.kid summary code{font:700 12px var(--mono);color:var(--brand)}
+.kid summary .n{font-size:12px;color:var(--soft);white-space:nowrap}
+.kid[open] .chev{transform:rotate(180deg)}
+.mlist{list-style:none;margin:0 0 10px;padding:0 0 0 12px;display:grid;gap:2px}
+.mlist li{display:grid;grid-template-columns:52px 1fr auto auto;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;font-size:12.5px}
+.mlist li:hover{background:var(--wash)}
+.mlist li.zero{opacity:.55}
+.mlist code{font:700 11.5px var(--mono);color:var(--brand)}
+.mlist .n{color:var(--soft);font-size:12px;white-space:nowrap}
+@media(max-width:640px){.kid summary{grid-template-columns:40px 1fr auto 20px}.kid summary .n{display:none}.mlist li{grid-template-columns:44px 1fr auto}.mlist .n{display:none}}
+.fwsum{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.fwsum>div:not(.fwdl){background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:110px}
+.fwsum b{font:800 22px var(--display);font-variant-numeric:tabular-nums}
+.fwsum span{font-size:12px;color:var(--soft)}
+.fwdl{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.scopick{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scopick.two2{grid-template-columns:1fr 1fr}
+.scopick legend{font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px;padding:0}
+.scopick label{cursor:pointer}
+.scopick input{position:absolute;opacity:0;pointer-events:none}
+.scopick span{display:grid;justify-items:center;gap:2px;border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;font-size:11.5px;color:var(--soft);transition:all .2s}
+.scopick span b{font:800 20px var(--display);color:var(--ink)}
+.scopick input:checked+span{border-color:var(--brand);background:var(--brand-t);color:var(--ink)}
+.scopick input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+@media(max-width:480px){.scopick{grid-template-columns:repeat(3,1fr)}}
+.scorebox{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;background:var(--bg)}
+.scorebox q{display:block;font-style:normal;color:var(--soft);font-size:13px;margin-top:2px}
+.scorebox small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+.rb{display:inline-block;margin-left:4px;font:700 10px var(--font);padding:1px 5px;border-radius:5px;vertical-align:middle}
+.rb.ok{background:var(--green-t);color:var(--green)}.rb.bad{background:var(--amber-t);color:var(--amber)}
+.okt{color:var(--green);display:block;margin-top:4px}.badt{color:var(--amber);display:block;margin-top:4px}
+.bulk{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px dashed var(--line2);border-radius:12px;margin-bottom:12px;background:var(--bg);font-size:13px}
+.vtag.ok{color:var(--green);background:var(--green-t)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.lcol{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.lcol h4{font-size:14px;margin-bottom:10px}
+.lcol ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lcol a{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13.5px;transition:background .2s,color .2s}
+.lcol a:hover{background:var(--brand-t);color:var(--brand)}
+.lcol a svg{color:var(--faint);flex:none}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -511,7 +573,7 @@ dialog.viewer[open]{display:flex;flex-direction:column}
 <header class="top"><div class="wrapw pad">
   <a class="brand" href="#home" aria-label="IQAC SDUAHER home">
     <img src="assets/iqac-logo.webp" alt="IQAC SDUAHER">
-    <span class="bt"><b>Internal Quality Assurance Cell</b><small>Sri Devaraj Urs Academy of Higher Education and Research</small></span>
+    <span class="bt"><b><span class="bfull">Internal Quality Assurance Cell</span><span class="bshort">IQAC · SDUAHER</span></b><small>Sri Devaraj Urs Academy of Higher Education and Research</small></span>
   </a>
   <nav class="nav" id="nav" aria-label="Sections"><span class="pillbg" id="pillbg"></span>
     <button data-go="home">Home</button><button data-go="frameworks">Frameworks</button><button data-go="desk">My desk</button></nav>
@@ -539,11 +601,18 @@ dialog.viewer[open]{display:flex;flex-direction:column}
    <li><a href="https://www.nirfindia.org" target="_blank" rel="noopener">NIRF, nirfindia.org</a></li>
    <li><a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">UN SDGs, sdgs.un.org</a></li>
    <li><a href="https://www.un.org/sustainabledevelopment/news/communications-material/" target="_blank" rel="noopener">UN guidelines for SDG icons</a></li></ul></div>
+  <div><h4>IQAC, SDUAHER</h4><ul>
+   <li><a href="https://sduaher.ac.in/iqac.html" target="_blank" rel="noopener">IQAC page</a></li>
+   <li><a href="https://sduaher.ac.in/aqars.html" target="_blank" rel="noopener">AQARs</a></li>
+   <li><a href="https://sduaher.ac.in/self-study-report-sduaher.html" target="_blank" rel="noopener">NAAC Self Study Report</a></li>
+   <li><a href="https://sduaher.ac.in/nirf.html" target="_blank" rel="noopener">SDUAHER NIRF</a></li>
+   <li><a href="https://sduaher.ac.in/minutes-of-iqac-meetings.html" target="_blank" rel="noopener">Minutes of IQAC meetings</a></li>
+   <li>IQAC email: <span style="user-select:all;color:#C9D6F6">iqac@sduaher.ac.in</span></li></ul></div>
   <div><h4>About this prototype</h4>
-   <p>Version 4. Every record is practice data. Practice records carry a sample PDF so anyone can try preview and download. Documents you upload stay in this browser only until the shared database (Phase 2) is added.</p>
-   <p>To confirm with IQAC: 7 days allowed per stage; record numbering; NAAC Key Indicators and AQAR metrics against the Health Sciences manual in use; NIRF sub-parameters against the current methodology.</p>
+   <p>Version 5. Every record is practice data. NAAC Key Indicators and metrics follow SDUAHER's AQAR 2024-25 (NAAC Health Sciences University format).</p>
+   <p>Scores are an internal IQAC readiness score from 0 to 4, not a NAAC grade or NIRF rank. To confirm with IQAC: 7 days allowed per stage and record numbering.</p>
    <p>NAAC and NIRF logos identify those frameworks and do not imply endorsement.</p></div>
-  <p id="sharedNote" hidden style="grid-column:1/-1;color:#fff;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px">Shared demo: everyone using this link sees the same practice records, approvals and documents. Upload sample files only, never real or personal documents. Only the IQAC Coordinator desk can reset the demo.</p>
+  <p id="sharedNote" hidden style="grid-column:1/-1;color:#fff;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px">Shared demo: everyone using this link sees the same practice records, approvals and documents. Upload sample files only, never real or personal documents. Only the IQAC Coordinator / Registrar desk can reset the demo.</p>
   <div class="bottom"><span>IQAC · SDUAHER · Quality assurance ERP</span><button class="btn glass" id="reset" type="button">Reset practice data</button></div>
 </div></footer>
 
@@ -551,22 +620,19 @@ dialog.viewer[open]{display:flex;flex-direction:column}
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <dialog id="viewer" class="viewer" aria-labelledby="vT"></dialog>
 <dialog id="deskDlg" class="wide" aria-labelledby="ddT"></dialog>
-<dialog id="pal" class="pal" aria-label="Search records"><div class="pi"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palq" placeholder="Search records by title, number, department or institution" autocomplete="off"><kbd style="font:11px var(--mono);border:1px solid var(--line);border-radius:4px;padding:1px 6px">Esc</kbd></div><ul id="palr"></ul></dialog>
+<dialog id="pal" class="pal" aria-label="Search records"><div class="pi"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palq" placeholder="Search records by title, number, metric or institution" autocomplete="off"><kbd style="font:11px var(--mono);border:1px solid var(--line);border-radius:4px;padding:1px 6px">Esc</kbd></div><ul id="palr"></ul></dialog>
 <div id="toastHost" aria-live="polite"></div>
 
 <script>
 /* ================= Reference data ================= */
 const INST=["SDUMC","SDUCON","RLJCOPT","SOAHS","RLJCOP","SOL","FOS"];
-const CRIT=["Curricular Aspects","Teaching-Learning and Evaluation","Research, Innovations and Extension","Infrastructure and Learning Resources","Student Support and Progression","Governance, Leadership and Management","Institutional Values and Best Practices"];
-// Key Indicators as published in NAAC's university framework. IQAC to verify against the Health Sciences manual in use.
-const KI={1:[["1.1","Curriculum Design and Development"],["1.2","Academic Flexibility"],["1.3","Curriculum Enrichment"],["1.4","Feedback System"]],
-2:[["2.1","Student Enrolment and Profile"],["2.2","Catering to Student Diversity"],["2.3","Teaching-Learning Process"],["2.4","Teacher Profile and Quality"],["2.5","Evaluation Process and Reforms"],["2.6","Student Performance and Learning Outcomes"],["2.7","Student Satisfaction Survey"]],
-3:[["3.1","Promotion of Research and Facilities"],["3.2","Resource Mobilisation for Research"],["3.3","Innovation Ecosystem"],["3.4","Research Publications and Awards"],["3.5","Consultancy"],["3.6","Extension Activities"],["3.7","Collaboration"]],
-4:[["4.1","Physical Facilities"],["4.2","Library as a Learning Resource"],["4.3","IT Infrastructure"],["4.4","Maintenance of Campus Infrastructure"]],
-5:[["5.1","Student Support"],["5.2","Student Progression"],["5.3","Student Participation and Activities"],["5.4","Alumni Engagement"]],
-6:[["6.1","Institutional Vision and Leadership"],["6.2","Strategy Development and Deployment"],["6.3","Faculty Empowerment Strategies"],["6.4","Financial Management and Resource Mobilisation"],["6.5","Internal Quality Assurance System"]],
-7:[["7.1","Institutional Values and Social Responsibilities"],["7.2","Best Practices"],["7.3","Institutional Distinctiveness"]]};
-const KI_TOTAL=Object.values(KI).reduce((a,b)=>a+b.length,0);
+const CRIT=["Curricular Aspects","Teaching-Learning and Evaluation","Research, Innovation and Extension","Infrastructure and Learning Resources","Student Support and Progression","Governance, Leadership and Management","Institutional Values and Best Practices"];
+// Key Indicators and metrics from SDUAHER AQAR 2024-25 (NAAC Health Sciences University format).
+const KI={"1": [["1.1", "Curriculum Design and Development"], ["1.2", "Academic Flexibility"], ["1.3", "Curriculum Enrichment"], ["1.4", "Feedback System"]], "2": [["2.1", "Student Enrolment and Profile"], ["2.2", "Catering to Student Diversity"], ["2.3", "Teaching-Learning Process"], ["2.4", "Teacher Profile and Quality"], ["2.5", "Evaluation Process and Reforms"], ["2.6", "Student Performance and Learning Outcomes"], ["2.7", "Student Satisfaction Survey"]], "3": [["3.1", "Promotion of Research and Facilities"], ["3.2", "Resource Mobilization for Research"], ["3.3", "Innovation Ecosystem"], ["3.4", "Research Publications and Awards"], ["3.5", "Consultancy"], ["3.6", "Extension Activities"], ["3.7", "Collaboration"]], "4": [["4.1", "Physical Facilities"], ["4.2", "Clinical, Equipment and Laboratory Learning Resources"], ["4.3", "Library as a Learning Resource"], ["4.4", "IT Infrastructure"], ["4.5", "Maintenance of Campus Infrastructure"]], "5": [["5.1", "Student Support"], ["5.2", "Student Progression"], ["5.3", "Student Participation and Activities"], ["5.4", "Alumni Engagement"]], "6": [["6.1", "Institutional Vision and Leadership"], ["6.2", "Strategy Development and Deployment"], ["6.3", "Faculty and Staff Empowerment Strategies"], ["6.4", "Financial Management and Resource Mobilization"], ["6.5", "Internal Quality Assurance System"]], "7": [["7.1", "Institutional Values and Social Responsibilities"], ["7.2", "Best Practices"], ["7.3", "Institutional Distinctiveness"]]};
+const MET={"1.1": [["1.1.1", "Curricula developed and implemented have relevance to local, national, regional and global health care needs, visible in Programme Outcomes (POs) and Course Outcomes (COs)"], ["1.1.2", "Number of Programmes where syllabus revision was carried out during the year"], ["1.1.3", "Courses with focus on competency, employability, entrepreneurship or skill development offered during the year"]], "1.2": [["1.2.1", "Number of Programmes in which Choice-Based Credit System (CBCS) / elective course system has been implemented"], ["1.2.2", "Number of new Degree Programmes, Fellowships and Diplomas introduced during the year"], ["1.2.3", "Number of interdisciplinary courses under the Programmes offered during the year"]], "1.3": [["1.3.1", "Crosscutting issues (Gender, Environment and Sustainability, Human Values, Health Determinants, Right to Health, demographic change, Professional Ethics) integrated in the curricula"], ["1.3.2", "Number of value-added courses offered during the year that impart transferable and life skills"], ["1.3.3", "Number of students who successfully completed the value-added courses during the year"], ["1.3.4", "Students undertake field visits, research projects, industry internships or community postings as part of curriculum enrichment"]], "1.4": [["1.4.1", "Mechanism for structured feedback on curricula / syllabi from students, teachers, employers, alumni and professionals"], ["1.4.2", "Feedback process of the Institution (collection, analysis, action and reporting)"]], "2.1": [["2.1.1", "Equity and inclusiveness through reservation of seats to all categories during admission"], ["2.1.2", "Student Demand Ratio (programmes without State / Central Common Entrance Tests)"], ["2.1.3", "Student enrolment pattern showing national / international spread of students from other states and countries"]], "2.2": [["2.2.1", "Assessment of learning levels after admission and special programmes for advanced learners and slow performers"], ["2.2.2", "Student to full-time teacher ratio (preceding academic year)"]], "2.3": [["2.3.1", "Student-centric methods used for enhancing learning experiences"], ["2.3.2", "Provision for the use of Clinical Skills Laboratory and simulation-based learning"], ["2.3.3", "Teachers use ICT-enabled tools, including online e-resources, for teaching and learning"], ["2.3.4", "Student : Mentor ratio (preceding academic year)"]], "2.4": [["2.4.1", "Number of full-time teachers against sanctioned posts during the year"], ["2.4.2", "Full-time teachers with Ph.D. / D.Sc. / D.Lit. / DM / M Ch / DNB / other PG degrees eligible as Ph.D. guides"], ["2.4.3", "Teaching experience of full-time teachers in number of years (preceding academic year)"], ["2.4.4", "Number of teachers trained for development and delivery of e-content, e-courses and video lectures during the year"], ["2.4.5", "Full-time teachers who received awards and recognitions for excellence in teaching, mentoring and academic leadership"]], "2.5": [["2.5.1", "Number of days from the last semester-end / year-end examination to the declaration of results"], ["2.5.2", "Student complaints / grievances about evaluation against the number who appeared in examinations"], ["2.5.3", "Evaluation-related grievance redressal mechanism followed by the Institution"], ["2.5.4", "Reforms in evaluation / examination, including Continuous Internal Assessment"], ["2.5.5", "Status of automation of the Examination division using an Examination Management System (EMS)"]], "2.6": [["2.6.1", "Stated learning outcomes / graduate attributes integrated into assessment and publicised"], ["2.6.2", "Pass percentage of final year students in the year"]], "2.7": [["2.7.1", "Online student satisfaction survey regarding the teaching-learning process"]], "3.1": [["3.1.1", "Well-defined Research Promotion Policy, uploaded on the Institutional website"], ["3.1.2", "Seed money provided to teachers for research (INR in lakhs)"], ["3.1.3", "Teachers awarded national / international fellowships or financial support for advanced studies, research or conferences"], ["3.1.4", "Number of JRFs, SRFs, Post-Doctoral Fellows, Research Associates and other research fellows enrolled during the year"], ["3.1.5", "Research facilities: Central Research Laboratory, Animal House / Medicinal plant garden, Museum, Media laboratory, e-resource studios"], ["3.1.6", "Departments with recognition by ICMR, DST-FIST, DBT and similar national and international agencies"]], "3.2": [["3.2.1", "Grants for research projects / clinical trials from non-government sources during the year"], ["3.2.2", "Grants for research projects / clinical research from government funding agencies during the year"], ["3.2.3", "Ratio of research projects / clinical trials per teacher funded by government, industry and non-government agencies"]], "3.3": [["3.3.1", "Ecosystem for innovation and entrepreneurship, with an incubation centre and entrepreneurship cell"], ["3.3.2", "Workshops / seminars on IPR, research methodology, Good Clinical Practice, grant writing and industry-academia collaboration"], ["3.3.3", "Awards / recognitions received for innovation or discoveries during the year"], ["3.3.4", "Number of start-ups incubated on campus during the year"]], "3.4": [["3.4.1", "Code of Ethics for research, implemented through ethics committee, plagiarism check and related measures"], ["3.4.2", "Incentives for teachers who receive state, national or international recognitions / awards"], ["3.4.3", "Number of Patents / Copyrights published, awarded or technology-transferred during the year"], ["3.4.4", "Ph.D / DM / M Ch / PG degrees awarded per recognised PG teacher during the year"], ["3.4.5", "Research papers per teacher in journals indexed in Scopus / Web of Science / PubMed"], ["3.4.6", "Research papers per teacher in journals notified in the UGC-CARE list"], ["3.4.7", "Books, chapters and conference papers per teacher indexed in Scopus / Web of Science / PubMed / UGC-CARE"], ["3.4.8", "Bibliometrics of publications: average Citation Index in Scopus / Web of Science"], ["3.4.9", "Scopus / Web of Science h-index of the Institution"]], "3.5": [["3.5.1", "Policy on IPR and consultancy, including revenue sharing and capacity building for consultancy"], ["3.5.2", "Revenue generated from advisory / R&D consultancy projects, including clinical trials"]], "3.6": [["3.6.1", "Extension and outreach activities (health education, health camps, tele-medicine) with industry, government and NGOs"], ["3.6.2", "Number of students participating in extension and outreach activities beyond the curriculum"], ["3.6.3", "Awards and recognitions received for extension and outreach activities during the year"], ["3.6.4", "Institutional social responsibility activities in the neighbourhood community"]], "3.7": [["3.7.1", "Number of collaborative activities for research, faculty / student exchange and internships during the year"], ["3.7.2", "Functional MoUs with institutions / industries in India and abroad"]], "4.1": [["4.1.1", "Adequate physical facilities for teaching-learning and skills acquisition"], ["4.1.2", "Facilities for sports, games, gymnasium, auditorium, yoga centre and cultural activities"], ["4.1.3", "Availability and adequacy of general campus facilities and overall ambience"], ["4.1.4", "Expenditure, excluding salary, on infrastructure development and augmentation during the year"]], "4.2": [["4.2.1", "Teaching hospital, equipment, laboratory and clinical teaching-learning facilities as per Regulatory Body norms"], ["4.2.2", "Adequacy of outpatients and inpatients in the teaching hospital against students trained and programmes offered"], ["4.2.3", "Availability of infrastructure for community-based learning"], ["4.2.4", "Accreditation of the Teaching Hospital / Clinical Laboratory (NABH, NABL, JCI, ISO, GLP / GCLP)"]], "4.3": [["4.3.1", "Library automated using an Integrated Library Management System (ILMS)"], ["4.3.2", "Books, reference volumes, manuscripts and discipline-specific learning resources in the library"], ["4.3.3", "e-Library membership / subscription (e-ShodhSindhu, Shodhganga, SWAYAM, discipline-specific databases)"], ["4.3.4", "Annual expenditure on books and journals, including e-resources (INR in lakhs)"], ["4.3.5", "E-content resources used by teachers and students (SWAYAM, MOOCs, Institutional LMS, e-PG-Pathshala)"]], "4.4": [["4.4.1", "Classrooms, seminar halls and demonstration rooms with internet / Wi-Fi enabled ICT facilities"], ["4.4.2", "Regular updating of computers and IT facilities, including Wi-Fi, for students"], ["4.4.3", "Available bandwidth of internet connection (leased line)"], ["4.4.4", "Facilities for e-content development: media centre, audio-visual centre, Lecture Capturing System"]], "4.5": [["4.5.1", "Expenditure on maintenance of physical and academic support facilities, excluding salary"], ["4.5.2", "Established systems and processes for maintaining physical and academic support facilities"]], "5.1": [["5.1.1", "Students benefited by scholarships, free-ships and fee-waivers during the year"], ["5.1.2", "Capability enhancement and skills development schemes (soft skills, language, yoga and wellness, analytical skills)"], ["5.1.3", "Students benefited by guidance for competitive examinations and career advancement"], ["5.1.4", "Active international student cell"], ["5.1.5", "Transparent mechanism for redressal of student grievances, prevention of sexual harassment and ragging"]], "5.2": [["5.2.1", "Students qualifying in state / national / international level examinations"], ["5.2.2", "Placement / self-employment of outgoing students (preceding academic year)"], ["5.2.3", "Graduates who progressed to higher education (preceding academic year)"]], "5.3": [["5.3.1", "Awards / medals for outstanding performance in sports and cultural activities"], ["5.3.2", "Student Council and its activities for institutional development and student welfare"], ["5.3.3", "Sports and cultural activities, events and competitions organised during the year"]], "5.4": [["5.4.1", "Contribution of the registered, functional Alumni Association to institutional development"], ["5.4.2", "Areas of contribution by the Alumni Association during the year"]], "6.1": [["6.1.1", "Vision and Mission reflected in academic and administrative governance"], ["6.1.2", "Effective leadership through decentralisation and participative management"]], "6.2": [["6.2.1", "Institutional Strategic Plan effectively deployed"], ["6.2.2", "Effectiveness of institutional bodies: policies, administrative set-up, service rules and procedures"], ["6.2.3", "e-Governance in planning, administration, finance, admissions and examinations"]], "6.3": [["6.3.1", "Welfare measures for teaching and non-teaching staff"], ["6.3.2", "Teachers given financial support for conferences, workshops and professional body membership"], ["6.3.3", "Professional development / administrative training programmes for teaching and non-teaching staff"], ["6.3.4", "Teachers who completed Faculty Development Programmes (FDP), including online programmes"], ["6.3.5", "Performance Appraisal System for teaching and non-teaching staff"]], "6.4": [["6.4.1", "Strategies for mobilisation of funds and optimal utilisation of resources"], ["6.4.2", "Funds / grants from government, non-government bodies and philanthropists (excluding scholarships and research grants)"], ["6.4.3", "Regular internal and external financial audits"]], "6.5": [["6.5.1", "Streamlined Internal Quality Assurance mechanism"], ["6.5.2", "Quality assurance initiatives of the Institution"], ["6.5.3", "Impact analysis of initiatives used for quality improvement during the year"]], "7.1": [["7.1.1", "Measures for the promotion of gender equity during the year"], ["7.1.2", "Alternate sources of energy and energy conservation measures"], ["7.1.3", "Management of degradable and non-degradable waste"], ["7.1.4", "Water conservation facilities"], ["7.1.5", "Green campus initiatives"], ["7.1.6", "Quality audits on environment and energy, and green campus recognitions"], ["7.1.7", "Divyangjan-friendly, barrier-free environment"], ["7.1.8", "Inclusive environment: tolerance and harmony towards cultural, regional, linguistic, communal and socio-economic diversity"], ["7.1.9", "Sensitisation of students and employees to constitutional obligations: values, rights, duties and responsibilities"], ["7.1.10", "Prescribed code of conduct for students, teachers, administrators and staff, with periodic programmes"], ["7.1.11", "National and international commemorative days, events and festivals celebrated"]], "7.2": [["7.2.1", "Two best practices successfully implemented during the year"]], "7.3": [["7.3.1", "Performance in one area distinctive to the Institution's priority and thrust"], ["7.3.2", "Future plans of action for the next academic year"]]};
+const KI_TOTAL=Object.values(KI).reduce((a,b)=>a+b.length,0),MET_TOTAL=Object.values(MET).reduce((a,b)=>a+b.length,0);
+const kiName=(c,k)=>((KI[c]||[]).find(x=>x[0]==k)||[k,""])[1];
+const metName=m=>{const x=(MET[String(m).split(".").slice(0,2).join(".")]||[]).find(y=>y[0]==m);return x?x[1]:""};
 const NIRF=[
  {k:"TLR",n:"Teaching, Learning and Resources",sub:[["SS","Student strength including doctoral students"],["FSR","Faculty-student ratio, with emphasis on permanent faculty"],["FQE","Faculty with PhD and experience"],["FRU","Financial resources and their utilisation"]]},
  {k:"RPP",n:"Research and Professional Practice",sub:[["PU","Publications"],["QP","Quality of publications"],["IPR","IPR and patents"],["FPPP","Footprint of projects and professional practice"]]},
@@ -577,24 +643,38 @@ const NIRFN=Object.fromEntries(NIRF.map(x=>[x.k,x.n]));
 const SDG=["No Poverty","Zero Hunger","Good Health and Well-being","Quality Education","Gender Equality","Clean Water and Sanitation","Affordable and Clean Energy","Decent Work and Economic Growth","Industry, Innovation and Infrastructure","Reduced Inequalities","Sustainable Cities and Communities","Responsible Consumption and Production","Climate Action","Life Below Water","Life on Land","Peace, Justice and Strong Institutions","Partnerships for the Goals"];
 const sdgImg=(n,inv)=>`assets/sdg/${inv?"inv":"goal"}-${String(n).padStart(2,"0")}.webp`;
 const SUGGEST={1:["TLR",[4]],2:["GO",[4]],3:["RPP",[3,9]],4:["TLR",[4]],5:["GO",[4,10]],6:["",[16]],7:["OI",[5,13]]};
-const DEPTS=["Office of the Principal","Examination section","Research cell","Library","Placement cell","Accounts section","Student welfare","Department (practice)"];
 const SLA=7;
-const STEPS=[{n:"Data input",l:"Nodal Officer",d:"Enters and tags evidence handed over by departments",w:"7 desks"},{n:"Approval",l:"Principal / Head",d:"Approves for the institution",w:"7 desks"},{n:"Verification",l:"NAAC Convener",d:"Checks against the criterion's metrics",w:"7 desks"},{n:"Review",l:"IQAC Coordinator",d:"Compiles, reviews and locks",w:"1 desk"},{n:"Endorsement",l:"Registrar",d:"Gives official endorsement",w:"1 desk"},{n:"Validation",l:"External",d:"Reads locked evidence for audit",w:"1 desk"}];
-const SLABEL={returned:"Returned to Nodal Officer",principal:"With Principal",convener:"With Convener",iqac:"With IQAC",registrar:"With Registrar",endorsed:"Endorsed, awaiting lock",locked:"Locked for validation"};
-const POS={returned:0,principal:1,convener:2,iqac:3,registrar:4,endorsed:5,locked:5};
-const QUEUE={principal:"principal",convener:"convener",iqac:"iqac",registrar:"registrar"};
-const NEXT={principal:["convener","Approve","Approved by Principal"],convener:["iqac","Verify","Verified by Convener"],iqac:["registrar","Forward to Registrar","Reviewed and compiled by IQAC"],registrar:["endorsed","Endorse","Endorsed by Registrar"]};
+const SCORE=["Insufficient","Poor","Average","Good","Excellent"];
+const STEPS=[{n:"Data input",l:"Nodal Officer",d:"Enters and tags evidence from departments",w:"7 desks"},
+ {n:"Approval",l:"Principal / Head",d:"Approves for the institution",w:"7 desks"},
+ {n:"Verification",l:"NAAC Convener",d:"Checks against the criterion's metrics. SDG and NIRF Coordinators review tags alongside",w:"7 + 2 desks"},
+ {n:"Validation",l:"IQAC Coordinator / Registrar",d:"Validates and scores each record from 0 to 4",w:"1 desk"},
+ {n:"Analysis",l:"Data Analytics",d:"Analyses validated records and sends them on",w:"1 desk"},
+ {n:"External",l:"External Validator",d:"Reads final evidence for audit",w:"1 desk"}];
+const SLABEL={returned:"Returned to Nodal Officer",principal:"With Principal",convener:"With Convener",iqac:"With IQAC / Registrar",analytics:"Validated, with Data Analytics",locked:"Sent to External Validator"};
+const POS={returned:0,principal:1,convener:2,iqac:3,analytics:4,locked:5};
+const QUEUE={principal:"principal",convener:"convener",iqac:"iqac",analytics:"analytics"};
+const NEXT={principal:["convener","Approve","Approved by Principal"],convener:["iqac","Verify","Verified by Convener"],iqac:["analytics","Validate and score","Validated and scored"],analytics:["locked","Send to External Validator","Sent to External Validator"]};
 const DESKS=[
  ...INST.map(i=>({id:"nodal-"+i,kind:"nodal",inst:i,name:i+" Nodal Officer",group:"Nodal Officers",av:i})),
  ...INST.map(i=>({id:"head-"+i,kind:"principal",inst:i,name:i+" Principal / Head",group:"Principals",av:i})),
- ...CRIT.map((c,i)=>({id:"conv-"+(i+1),kind:"convener",crit:i+1,name:"Criterion "+(i+1)+" Convener",sub:c,group:"NAAC Conveners",av:"C"+(i+1)})),
- {id:"iqac",kind:"iqac",name:"IQAC Coordinator",group:"University",av:"IQAC"},
- {id:"registrar",kind:"registrar",name:"Registrar",group:"University",av:"REG"},
- {id:"external",kind:"external",name:"External Validator",group:"Read-only",av:"EXT"},
- {id:"analytics",kind:"analytics",name:"Data Analytics",group:"Read-only",av:"DA"}];
+ ...CRIT.map((c,i)=>({id:"conv-"+(i+1),kind:"convener",crit:i+1,name:"NAAC Criterion "+(i+1)+" Convener",sub:c,group:"Conveners and Coordinators",av:"C"+(i+1)})),
+ {id:"sdg",kind:"sdg",name:"SDG Coordinator",sub:"Reviews SDG tags",group:"Conveners and Coordinators",av:"SDG"},
+ {id:"nirf",kind:"nirf",name:"NIRF Coordinator",sub:"Reviews NIRF tags",group:"Conveners and Coordinators",av:"NIRF"},
+ {id:"iqac",kind:"iqac",name:"IQAC Coordinator / Registrar",group:"University",av:"IQAC"},
+ {id:"analytics",kind:"analytics",name:"Data Analytics",group:"University",av:"DA"},
+ {id:"external",kind:"external",name:"External Validator",group:"External",av:"EXT"}];
 const GROUPS=[...new Set(DESKS.map(x=>x.group))];
 const deskById=id=>DESKS.find(d=>d.id==id)||DESKS[0];
-const KIND_ROLE={nodal:"Submits evidence",principal:"Approves",convener:"Verifies a criterion",iqac:"Reviews, locks, manages logins",registrar:"Endorses",external:"Reads locked records",analytics:"All records, documents and downloads"};
+const KIND_ROLE={nodal:"Submits evidence",principal:"Approves",convener:"Verifies a criterion",sdg:"Reviews SDG tags",nirf:"Reviews NIRF tags",iqac:"Validates, scores, manages logins",analytics:"Analyses and sends to External",external:"Reads final evidence"};
+const ME_STEP={nodal:0,principal:1,convener:2,sdg:2,nirf:2,iqac:3,analytics:4,external:5};
+const ALL_SCOPE=["iqac","analytics"];
+// Links from sduaher.ac.in/iqac.html
+const IQAC_LINKS=[
+ ["Accreditation and ranking",[["NAAC Self Study Report","https://sduaher.ac.in/self-study-report-sduaher.html"],["NAAC certificates","https://sduaher.ac.in/storage/1675151504.2368NAACCertificate.TdHS.pdf"],["AQARs","https://sduaher.ac.in/aqars.html"],["NIRF","https://sduaher.ac.in/nirf.html"],["NABL","https://sduaher.ac.in/nabl-lead.html"],["NABH","https://sduaher.ac.in/nabh-lead.html"],["ARIIA","https://sduaher.ac.in/ariia.html"],["AAA 2021-23","https://sduaher.ac.in/storage/1706160701.7639AAA2021-23.1RTp.pdf"],["Other certificates","https://sduaher.ac.in/other-certificate-sduaher.html"]]],
+ ["IQAC",[["IQAC, sduaher.ac.in","https://sduaher.ac.in/iqac.html"],["Revised IQAC Policy","https://sduaher.ac.in/storage/1706675506.9897REVISEDIQACPOLICY.FC4F.pdf"],["Task Force Committee, criterion-wise","https://sduaher.ac.in/storage/1672816257.2728Taskforce-Notification-20.07.2022.Ji2E.pdf"],["Minutes of IQAC meetings","https://sduaher.ac.in/minutes-of-iqac-meetings.html"],["Institutional Development Plan","https://sduaher.ac.in/storage/1738562332.0255SDUAHER_SIDP_IT_WEB-1.xRh1.pdf"],["Annual reports","https://sduaher.ac.in/annual-report-sduaher.html"],["Academic calendar","https://sduaher.ac.in/academic-calendar.html"],["IQAC gallery","https://sduaher.ac.in/iqac-gallery.html"]]],
+ ["Quality practices",[["Best practices","https://sduaher.ac.in/best-practices.html"],["Institutional distinctiveness","https://sduaher.ac.in/institutional-distinctiveness.html"],["Student Satisfaction Survey","https://sduaher.ac.in/student-satisfaction-survey"],["Feedback on curriculum","https://sduaher.ac.in/feedback.html"],["Campus code of conduct","https://sduaher.ac.in/campus-code-of-conduct.html"]]]];
+const IQAC_EMAIL="iqac@sduaher.ac.in";
 
 /* ================= Helpers ================= */
 const $=s=>document.querySelector(s);
@@ -605,17 +685,18 @@ const fmtDT=iso=>{const d=new Date(iso);return fmtD(iso)+", "+p2(d.getHours())+"
 const pct=(a,b)=>b?Math.round(100*a/b):0;
 const DAY=864e5;
 const isoDate=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
-const done=r=>r.st=="endorsed"||r.st=="locked";
-const inFlow=r=>["principal","convener","iqac","registrar"].includes(r.st);
+const done=r=>r.st=="analytics"||r.st=="locked";
+const inFlow=r=>["principal","convener","iqac","analytics"].includes(r.st);
 const lastAt=r=>r.hist[r.hist.length-1].at;
 const waitDays=r=>Math.floor((Date.now()-new Date(lastAt(r)))/DAY);
 const overdue=r=>(inFlow(r)||r.st=="returned")&&waitDays(r)>SLA;
-const kiName=(c,k)=>(KI[c].find(x=>x[0]==k)||[k,""])[1];
+const scored=rs=>rs.filter(r=>r.score!=null&&r.score!=="");
+const avgScore=rs=>{const s=scored(rs);return s.length?s.reduce((a,r)=>a+(+r.score),0)/s.length:null};
+const scoreChip=(v,big)=>v==null?`<span class="sc none${big?" big":""}" title="Not scored yet">—</span>`:`<span class="sc s${Math.round(v)}${big?" big":""}" title="Internal IQAC score ${(+v).toFixed(1)} of 4: ${SCORE[Math.round(v)]}">${(+v).toFixed(1)}<small>/4</small></span>`;
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const IC={check:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',up:'<svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px;color:var(--brand)"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>',back:'<svg class="i" viewBox="0 0 24 24"><path d="M19 12H5m5 5-5-5 5-5"/></svg>',ext:'<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',sun:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',caret:'<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="m6 9 6 6 6-6"/></svg>',swap:'<svg class="i" viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>',warn:'<svg class="i" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',ret:'<svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>'};
+const IC={check:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',up:'<svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px;color:var(--brand)"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>',back:'<svg class="i" viewBox="0 0 24 24"><path d="M19 12H5m5 5-5-5 5-5"/></svg>',ext:'<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',sun:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',caret:'<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="m6 9 6 6 6-6"/></svg>',swap:'<svg class="i" viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>',warn:'<svg class="i" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',ret:'<svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',link:'<svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',mail:'<svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'};
 
 /* ================= Documents ================= */
-// Practice records point to one sample PDF. Uploads are kept in this browser (IndexedDB) until the shared database is added.
 IC.eye='<svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 IC.down='<svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 4v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>';
 const SAMPLE_URL="assets/sample-evidence.pdf",SAMPLE_SIZE=1498,MAX_FILE=25*1024*1024;
@@ -628,7 +709,7 @@ const FDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{cons
 async function fileUrl(f){f=fm(f);if(f.sample)return SAMPLE_URL;
   if(f.path){try{const r=await fetch(`${SB_URL}/storage/v1/object/public/${BUCKET}/${f.path.split("/").map(encodeURIComponent).join("/")}`);if(!r.ok)return null;return URL.createObjectURL(await r.blob())}catch(e){return null}}
   if(!f.key)return null;try{const b=await FDB.get(f.key);return b?URL.createObjectURL(b):null}catch(e){return null}}
-const NOFILE="This document is saved only on the computer it was uploaded from. Everyone will be able to open it once the shared database (Phase 2) is added.";
+const NOFILE="This document is saved only on the computer it was uploaded from. Open the GitHub link to see shared documents.";
 async function downloadFile(f){f=fm(f);const u=await fileUrl(f);if(!u){toast("Not available here. "+NOFILE.split(". ")[0]+".");return}
   const a=document.createElement("a");a.href=u;a.download=f.name;a.rel="noopener";document.body.append(a);a.click();a.remove();
   if(u.startsWith("blob:"))setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Downloading "+f.name)}
@@ -648,55 +729,60 @@ async function drawViewer(){const r=S.recs.find(x=>x.id==VW.id),fs=r.files.map(f
   ${u&&!img?`<p class="vnote">If the document does not appear on your phone, use the open-in-new-tab or download button above.</p>`:""}`}
 
 /* ================= State ================= */
-const KEY="sduaher-iqac-erp-proto-v4";
+const KEY="sduaher-iqac-erp-proto-v5",DATA_V=5;
 let S,F=null,ROUTE="home",XTAB="naac",CH=0;
+const FL={};
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const TITLES={1:[["Board of Studies minutes, syllabus revision","1.1"],["Elective and credit-transfer options","1.2"],["Value-added course completion list","1.3"],["Structured feedback on curriculum","1.4"]],
-2:[["Admission and enrolment data","2.1"],["Remedial classes for slow learners","2.2"],["Mentor-mentee meeting register","2.3"],["Full-time teacher qualification list","2.4"],["Examination reforms note","2.5"],["Result analysis, final-year examinations","2.6"]],
-3:[["Seed-grant and research facility record","3.1"],["Funded research projects list","3.2"],["Incubation and start-up activity","3.3"],["Publications in indexed journals","3.4"],["Consultancy revenue record","3.5"],["Extension activity: rural health camp","3.6"],["Collaborative activity under MoU","3.7"]],
-4:[["Classroom and laboratory additions","4.1"],["Library e-resource subscription record","4.2"],["IT and bandwidth upgrade","4.3"],["Campus maintenance expenditure","4.4"]],
-5:[["Scholarship beneficiaries list","5.1"],["Placement and higher-education progression","5.2"],["Sports and cultural participation record","5.3"],["Alumni association meeting minutes","5.4"]],
-6:[["Leadership and decentralisation note","6.1"],["Perspective plan approval","6.2"],["Faculty development programme attendance","6.3"],["Annual financial audit report","6.4"],["IQAC meeting minutes","6.5"]],
-7:[["Gender sensitisation programme report","7.1"],["Energy and green audit report","7.1"],["Best practice write-up","7.2"],["Institutional distinctiveness write-up","7.3"]]};
+const TITLES={1:[["Board of Studies minutes, syllabus revision","1.1.2"],["Competency and skill-development course list","1.1.3"],["New fellowship programme approval","1.2.2"],["Value-added course completion list","1.3.3"],["Community posting and field visit report","1.3.4"],["Structured feedback on curriculum","1.4.1"]],
+2:[["Admission reservation compliance","2.1.1"],["Bridge course for slow learners","2.2.1"],["Clinical skills lab training log","2.3.2"],["Mentor-mentee meeting register","2.3.4"],["Full-time teacher qualification list","2.4.2"],["Examination reforms note","2.5.4"],["Result analysis, final-year examinations","2.6.2"]],
+3:[["Seed money sanction list","3.1.2"],["Government-funded research projects","3.2.2"],["IPR and research methodology workshop","3.3.2"],["Publications in Scopus and PubMed journals","3.4.5"],["Clinical trial consultancy revenue","3.5.2"],["Rural health camp report","3.6.1"],["Collaborative activity under MoU","3.7.1"]],
+4:[["Classroom and skills lab additions","4.1.1"],["Infrastructure augmentation expenditure","4.1.4"],["NABH and NABL accreditation certificates","4.2.4"],["Library e-resource subscription record","4.3.3"],["ICT-enabled classroom list","4.4.1"],["Campus maintenance expenditure","4.5.1"]],
+5:[["Scholarship beneficiaries list","5.1.1"],["Soft skills and yoga programme","5.1.2"],["Placement and self-employment record","5.2.2"],["Sports and cultural awards","5.3.1"],["Alumni association contribution report","5.4.1"]],
+6:[["Strategic plan deployment review","6.2.1"],["e-Governance implementation note","6.2.3"],["Faculty development programme attendance","6.3.4"],["Annual financial audit report","6.4.3"],["IQAC meeting minutes","6.5.1"]],
+7:[["Gender sensitisation programme report","7.1.1"],["Rainwater harvesting facility record","7.1.4"],["Energy and green audit report","7.1.6"],["Best practice write-up","7.2.1"],["Institutional distinctiveness write-up","7.3.1"]]};
 function newId(inst,ay,crit){S.seq[inst]=(S.seq[inst]||0)+1;return inst+"/"+ay.slice(2)+"/C"+crit+"/"+String(S.seq[inst]).padStart(3,"0")}
 function seed(){
-  S={v:4,desk:"nodal-SDUMC",ay:"2025-26",recs:[],seq:{},extActive:true,holders:{}};
-  const R=rng(20261118),pick=a=>a[Math.floor(R()*a.length)];
-  const flow=["principal","convener","iqac","registrar","endorsed"];
-  const mix=["principal","principal","convener","convener","iqac","iqac","registrar","endorsed","endorsed","locked","locked","locked","locked","returned"];
+  S={v:DATA_V,desk:"nodal-SDUMC",ay:"2025-26",recs:[],seq:{},extActive:true,holders:{}};
+  const R=rng(20261221),pick=a=>a[Math.floor(R()*a.length)];
+  const order=["principal","convener","iqac","analytics","locked"];
+  const mix=["principal","principal","convener","convener","iqac","iqac","iqac","analytics","analytics","analytics","locked","locked","locked","locked","returned"];
+  const NOTES=["Evidence is complete and well documented.","Attach the attendance sheet next time.","Data matches the metric requirement.","Add the outcome summary for stronger evidence."];
   for(let i=0;i<84;i++){
     const inst=INST[i%7],crit=1+Math.floor(R()*7),ay=i<72?"2025-26":"2026-27";
     const st=ay=="2026-27"?pick(["principal","convener","returned"]):pick(mix);
-    const sg=SUGGEST[crit],[title,ki]=pick(TITLES[crit]);
+    const sg=SUGGEST[crit],[title,metric]=pick(TITLES[crit]),ki=metric.split(".").slice(0,2).join(".");
     const extra=R()<.35?[1+Math.floor(R()*17)]:[];
     let t=Date.now()-(20+Math.floor(R()*70))*DAY;
-    const r={id:newId(inst,ay,crit),inst,ay,crit,ki,metric:"",nirf:sg[0],sdg:[...new Set([...sg[1],...extra])].sort((a,b)=>a-b),title,dept:pick(DEPTS),
-      src:pick(["Department head, hard copy","Faculty member, hard copy","Section office, signed copy"]),recv:isoDate(new Date(t-3*DAY)),
-      act:isoDate(new Date(t-(20+Math.floor(R()*120))*DAY)),desc:"Practice record for the prototype.",files:[{name:"practice-evidence-"+(i+1)+".pdf",type:"application/pdf",size:SAMPLE_SIZE,sample:true}],st,hist:[]};
+    const r={id:newId(inst,ay,crit),inst,ay,crit,ki,metric,nirf:sg[0],sdg:[...new Set([...sg[1],...extra])].sort((a,b)=>a-b),title,dept:inst+" Nodal Officer",
+      recv:isoDate(new Date(t-3*DAY)),act:isoDate(new Date(t-(20+Math.floor(R()*120))*DAY)),desc:"Practice record for the prototype.",
+      files:[{name:"practice-evidence-"+(i+1)+".pdf",type:"application/pdf",size:SAMPLE_SIZE,sample:true}],st,hist:[],rev:{}};
     const h=(desk,act,note)=>{r.hist.push({at:new Date(t).toISOString(),desk,act,note:note||""});t+=(1+Math.floor(R()*9))*DAY};
     h(inst+" Nodal Officer","Submitted");
     if(st=="returned")h(inst+" Principal / Head","Returned","Attach the signed copy and the attendance sheet, then resubmit.");
-    else{const target=st=="locked"?4:flow.indexOf(st);const actors=[inst+" Principal / Head","Criterion "+crit+" Convener","IQAC Coordinator","Registrar"];
-      for(let k=0;k<target;k++)h(actors[k],NEXT[["principal","convener","iqac","registrar"][k]][2]);
-      if(st=="locked")h("IQAC Coordinator","Locked for external validation")}
+    else{const target=order.indexOf(st),actors=[inst+" Principal / Head","NAAC Criterion "+crit+" Convener","IQAC Coordinator / Registrar","Data Analytics"];
+      for(let k=0;k<target;k++){
+        if(k==2){r.score=pick([2,3,3,3,4,4,1]);r.scoreNote=pick(NOTES);r.scoredAt=new Date(t).toISOString();h(actors[2],"Validated and scored","Score "+r.score+" ("+SCORE[r.score]+"). "+r.scoreNote)}
+        else h(actors[k],NEXT[["principal","convener","iqac","analytics"][k]][2])}}
+    if(st!="principal"&&st!="returned"){if(r.sdg.length&&R()<.6)r.rev.sdg={ok:R()<.85,note:"",at:new Date(t).toISOString()};if(r.nirf&&R()<.6)r.rev.nirf={ok:R()<.85,note:"",at:new Date(t).toISOString()}}
     const shift=new Date(lastAt(r))-Date.now();
-    if(shift>-DAY){const back=shift+DAY*(1+Math.floor(R()*12));r.hist.forEach(x=>x.at=new Date(new Date(x.at)-back).toISOString())}
+    if(shift>-DAY){const back=shift+DAY*(1+Math.floor(R()*12));r.hist.forEach(x=>x.at=new Date(new Date(x.at)-back).toISOString());if(r.scoredAt)r.scoredAt=r.hist.find(x=>x.act=="Validated and scored").at}
     S.recs.push(r);
   }
   S.recs.reverse();
 }
-function load(){if(SHARED){seed();try{const p=JSON.parse(localStorage.getItem(PKEY));if(p){if(p.desk)S.desk=p.desk;if(p.ay)S.ay=p.ay;if(p.exf)S.exf=p.exf}}catch(e){}return}
-  try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v==4){S=j;return}}catch(e){}seed()}
-function savePrefs(){try{localStorage.setItem(PKEY,JSON.stringify({desk:S.desk,ay:S.ay,exf:S.exf}))}catch(e){}}
+function load(){if(SHARED){seed();try{const p=JSON.parse(localStorage.getItem(PKEY));if(p){if(p.desk&&DESKS.some(d=>d.id==p.desk))S.desk=p.desk;if(p.ay)S.ay=p.ay}}catch(e){}return}
+  try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v==DATA_V){S=j;if(!DESKS.some(d=>d.id==S.desk))S.desk="nodal-SDUMC";return}}catch(e){}seed()}
+function savePrefs(){try{localStorage.setItem(PKEY,JSON.stringify({desk:S.desk,ay:S.ay}))}catch(e){}}
 function save(){if(SHARED){savePrefs();return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ================= Shared demo (Supabase) ================= */
-// On the GitHub site the demo is shared: everyone sees the same practice records, approvals and uploads.
+// On the GitHub site the demo is shared: everyone sees the same practice records, approvals, scores and uploads.
 // The publishable key below is meant to be public; the database accepts changes only through save_demo().
 const SB_URL="https://wefmbfuhtnirwuipeige.supabase.co",SB_KEY="sb_publishable_3kVKkTgxm1ttgE24jPCJLA_OBZlbRZ5",BUCKET="demo-evidence",PKEY="sduaher-iqac-prefs";
-const SHARED=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+// Add ?local=1 to the address to practise alone, with data kept in this browser only.
+const SHARED=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)&&!/[?&]local=1\b/.test(location.search);
 const SBH={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY};
-const SHARED_KEYS=["recs","seq","holders","extActive"];
+const SHARED_KEYS=["v","recs","seq","holders","extActive"];
 let VER=0,PENDING=false;
 const sharedPart=()=>Object.fromEntries(SHARED_KEYS.map(k=>[k,S[k]]));
 function applyShared(d){if(d)SHARED_KEYS.forEach(k=>{if(d[k]!==undefined)S[k]=d[k]})}
@@ -705,7 +791,6 @@ async function sbSave(ver,data){const r=await fetch(`${SB_URL}/rest/v1/rpc/save_
   if(!r.ok){if(t.includes("conflict"))throw Object.assign(new Error("conflict"),{conflict:true});throw new Error("save "+r.status)}return +t}
 async function sbUpload(path,file){const r=await fetch(`${SB_URL}/storage/v1/object/${BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`,{method:"POST",headers:{...SBH,"Content-Type":file.type||"application/octet-stream","x-upsert":"false"},body:file});if(!r.ok)throw new Error("upload "+r.status)}
 function setLive(s){const el=$("#live");if(!el)return;el.dataset.s=s;el.title=s=="live"?"Shared demo: everyone sees the same data":s=="off"?"Cannot reach the shared demo; changes will not save":"This copy is kept in this browser only";el.querySelector("span").textContent=s=="live"?"Live":s=="off"?"Offline":"This browser"}
-// Apply a change to the freshest shared data; retry if someone else saved first.
 async function mutate(fn){
   if(!SHARED){try{fn()}catch(e){if(e.user){toast(e.user);return false}throw e}save();return true}
   for(let a=0;a<4;a++){
@@ -718,45 +803,68 @@ async function mutate(fn){
 const busyNow=()=>!!document.querySelector("dialog[open]")||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")||saving;
 async function poll(){if(!SHARED||document.hidden)return;
   try{const row=await sbGet(false);setLive("live");if(row&&row.version>VER)PENDING=true}catch(e){setLive("off");return}
-  if(PENDING&&!busyNow()){try{const row=await sbGet(true);if(row){applyShared(row.data);VER=row.version;PENDING=false;render(false)}}catch(e){}}}
+  if(PENDING&&!busyNow()){try{const row=await sbGet(true);if(row&&row.data&&row.data.v==DATA_V){applyShared(row.data);VER=row.version;PENDING=false;render(false)}}catch(e){}}}
 async function boot(){load();
   if(SHARED){setLive("live");
     try{let row=await sbGet(true);
       if(!row){try{VER=await sbSave(0,sharedPart())}catch(e){if(!e.conflict)throw e;row=await sbGet(true)}}
+      if(row&&row.data&&row.data.v!=DATA_V){try{VER=await sbSave(row.version,sharedPart());row=null}catch(e){if(!e.conflict)throw e;row=await sbGet(true)}}
       if(row){applyShared(row.data);VER=row.version}}
     catch(e){setLive("off");toast("The shared demo could not be reached. Showing practice data; changes will not save.")}
     setInterval(poll,4000);document.addEventListener("visibilitychange",poll);window.addEventListener("focus",poll)}
   else setLive("local");
   themeIcon();route()}
 
+/* ================= Scope and filters ================= */
+function inScope(d,r){switch(d.kind){case"nodal":case"principal":return r.inst==d.inst;case"convener":return r.crit==d.crit;case"sdg":return r.sdg.length>0;case"nirf":return!!r.nirf;case"external":return r.st=="locked";default:return true}}
+function scoped(d){return S.recs.filter(r=>r.ay==S.ay&&inScope(d,r))}
+const ayRecs=()=>S.recs.filter(r=>r.ay==S.ay);
+const multiInst=d=>!["nodal","principal"].includes(d.kind);
+function fl(d){return FL[d.id]||(FL[d.id]={stage:"",inst:"",crit:"",ki:"",met:"",nirf:"",sdg:""})}
+function applyFL(d,rs){const f=fl(d);return rs.filter(r=>(!f.stage||(f.stage=="progress"?inFlow(r)&&r.st!="analytics":f.stage=="validated"?done(r):r.st==f.stage))&&(!f.inst||r.inst==f.inst)&&(!f.crit||r.crit==+f.crit)&&(!f.ki||r.ki==f.ki)&&(!f.met||r.metric==f.met)&&(!f.nirf||(f.nirf=="none"?!r.nirf:r.nirf==f.nirf))&&(!f.sdg||(f.sdg=="none"?!r.sdg.length:r.sdg.includes(+f.sdg))))}
+function flLabel(d){const f=fl(d),p=[];if(f.stage)p.push({progress:"in progress",validated:"validated",returned:"returned",locked:"sent to External"}[f.stage]);if(f.inst)p.push(f.inst);if(f.met)p.push("metric "+f.met);else if(f.ki)p.push("KI "+f.ki);else if(f.crit)p.push("C"+f.crit);if(f.nirf)p.push(f.nirf=="none"?"no NIRF":f.nirf);if(f.sdg)p.push(f.sdg=="none"?"no SDG":"SDG "+f.sdg);return p.length?p.join(", "):"all records"}
+function filterBar(d,rs,shown){const f=fl(d),o=(v,l,cur)=>`<option value="${esc(v)}" ${String(cur)==String(v)?"selected":""}>${esc(l)}</option>`;
+  const any=Object.values(f).some(Boolean),nd=shown.reduce((a,r)=>a+r.files.length,0);
+  return `<div class="fbar" role="group" aria-label="Filters">
+   <label>Stage<select class="sel" data-fl="stage">${o("","All stages",f.stage)}${o("progress","In progress",f.stage)}${o("returned","Returned",f.stage)}${o("validated","Validated (scored)",f.stage)}${o("locked","Sent to External",f.stage)}</select></label>
+   ${multiInst(d)?`<label>Institution<select class="sel" data-fl="inst">${o("","All",f.inst)}${INST.map(i=>o(i,i,f.inst)).join("")}</select></label>`:""}
+   ${d.kind!="convener"?`<label>NAAC criterion<select class="sel" data-fl="crit">${o("","All criteria",f.crit)}${CRIT.map((c,i)=>o(i+1,"C"+(i+1)+" "+c,f.crit)).join("")}</select></label>`:""}
+   <label>Key Indicator<select class="sel" data-fl="ki" ${f.crit||d.kind=="convener"?"":"disabled"}>${o("","All",f.ki)}${(KI[f.crit||d.crit]||[]).map(([k,n])=>o(k,k+" "+n,f.ki)).join("")}</select></label>
+   <label>Metric<select class="sel" data-fl="met" ${f.ki?"":"disabled"}>${o("","All",f.met)}${(MET[f.ki]||[]).map(([m,n])=>o(m,m+" "+n.slice(0,60)+(n.length>60?"…":""),f.met)).join("")}</select></label>
+   <label>NIRF<select class="sel" data-fl="nirf">${o("","All",f.nirf)}${NIRF.map(p=>o(p.k,p.k+" "+p.n,f.nirf)).join("")}${o("none","Not tagged",f.nirf)}</select></label>
+   <label>SDG<select class="sel" data-fl="sdg">${o("","All",f.sdg)}${SDG.map((n,i)=>o(i+1,"SDG "+(i+1)+" "+n,f.sdg)).join("")}${o("none","Not tagged",f.sdg)}</select></label>
+   <span class="fcount">${shown.length} of ${rs.length} record${rs.length==1?"":"s"} · ${nd} document${nd==1?"":"s"}${any?` · <button class="linkbtn" type="button" data-act="flclear">Clear filters</button>`:""}</span></div>`}
+
 /* ================= Components ================= */
 function toast(m){const e=document.createElement("div");e.className="toast";e.innerHTML=`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>`;e.append(m);$("#toastHost").replaceChildren(e);setTimeout(()=>e.remove(),2800)}
 const pill=r=>`<span class="pill p-${r.st}">${SLABEL[r.st]}</span>`;
 function tracker(r){const p=POS[r.st],all=r.st=="locked";return `<div class="trk" aria-hidden="true">${STEPS.map((s,i)=>`<i class="${r.st=="returned"&&i==0?"r":all||i<p?"d":i==p?"c":""}"></i>`).join("")}</div>`}
-const kpis=a=>`<div class="kpis stg">${a.map(([v,l,cls,suf],i)=>`<div class="kpi ${cls=="alert"&&v>0?"alert":cls=="ok"?"ok":""}" style="--i:${i}"><b data-count="${v}" data-suf="${suf||""}">${v}${suf||""}</b><span>${l}</span></div>`).join("")}</div>`;
+const kpis=a=>`<div class="kpis stg">${a.map(([v,l,cls,suf],i)=>`<div class="kpi ${cls=="alert"&&v>0?"alert":cls=="ok"?"ok":""}" style="--i:${i}"><b ${typeof v=="number"&&Number.isInteger(v)?`data-count="${v}" data-suf="${suf||""}"`:""}>${v}${suf||""}</b><span>${l}</span></div>`).join("")}</div>`;
 const bars=items=>items.map(([n,v,lbl])=>`<div class="bar"><span title="${esc(n)}">${esc(n)}</span><i><u style="width:${Math.min(100,v)}%"></u></i><b>${lbl??v+"%"}</b></div>`).join("");
-function ring(p,size=46){const C=100.53,off=C-C*p/100;return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 40 40" role="img" aria-label="${p}% endorsed"><circle class="rt" cx="20" cy="20" r="16"/><circle class="rv" cx="20" cy="20" r="16" stroke-dasharray="${C}" style="stroke-dashoffset:${off}"/><text x="20" y="23.5">${p}%</text></svg>`}
+const scoreBars=(items)=>items.map(([n,rs])=>{const a=avgScore(rs);return `<div class="bar"><span title="${esc(n)}">${esc(n)}</span><i><u style="width:${a==null?0:a/4*100}%"></u></i><b>${a==null?"—":a.toFixed(1)+" / 4"}</b></div>`}).join("");
+function ring(p,size=46){const C=100.53,off=C-C*p/100;return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 40 40" role="img" aria-label="${p}% validated"><circle class="rt" cx="20" cy="20" r="16"/><circle class="rv" cx="20" cy="20" r="16" stroke-dasharray="${C}" style="stroke-dashoffset:${off}"/><text x="20" y="23.5">${p}%</text></svg>`}
 const sdgMini=r=>`<div class="sdgmini">${r.sdg.map(g=>`<img src="${sdgImg(g)}" alt="SDG ${g}" title="SDG ${g}: ${esc(SDG[g-1])}">`).join("")||"—"}</div>`;
+const revBadge=(r,k)=>{const v=(r.rev||{})[k];return v?`<span class="rb ${v.ok?"ok":"bad"}" title="${k.toUpperCase()} Coordinator: ${v.ok?"tags confirmed":"tags need change"}${v.note?" — "+esc(v.note):""}">${k.toUpperCase()} ${v.ok?"✓":"!"}</span>`:""};
 function table(rows,act,opts={}){
   if(!rows.length)return `<p class="empty">${opts.empty||"Nothing here right now."}</p>`;
-  return `<div class="tw"><table><thead><tr><th>Record</th><th>Evidence</th><th>Inst.</th><th>NAAC</th><th>NIRF</th><th>SDGs</th><th>Stage</th><th>Waiting</th>${act?"<th>Action</th>":""}</tr></thead><tbody>${rows.map(r=>`<tr data-open="${esc(r.id)}" tabindex="0">
+  return `<div class="tw"><table><thead><tr><th>Record</th><th>Evidence</th><th>Inst.</th><th>NAAC metric</th><th>NIRF</th><th>SDGs</th><th>Stage</th><th>Score</th><th>Waiting</th>${act?"<th>Action</th>":""}</tr></thead><tbody>${rows.map(r=>`<tr data-open="${esc(r.id)}" tabindex="0">
   <td class="id">${esc(r.id)}</td><td><div class="t">${esc(r.title)}</div><small>${esc(r.dept)}</small></td>
-  <td>${r.inst}</td><td class="num" title="${esc(kiName(r.crit,r.ki))}">C${r.crit} · ${esc(r.ki)}</td><td>${r.nirf||"—"}</td><td>${sdgMini(r)}</td>
-  <td>${pill(r)}${tracker(r)}</td><td class="num ${overdue(r)?"late":""}">${done(r)?"—":waitDays(r)+" d"}</td>
+  <td>${r.inst}</td><td class="num" title="${esc(r.metric+" "+metName(r.metric))}"><b>${esc(r.metric||r.ki)}</b><br><small>C${r.crit} · ${esc(r.ki)}</small></td><td>${r.nirf||"—"}${revBadge(r,"nirf")}</td><td>${sdgMini(r)}${revBadge(r,"sdg")}</td>
+  <td>${pill(r)}${tracker(r)}</td><td>${r.score!=null?scoreChip(r.score):"—"}</td><td class="num ${overdue(r)?"late":""}">${done(r)?"—":waitDays(r)+" d"}</td>
   ${act?`<td><div class="acts">${act(r)}</div></td>`:""}</tr>`).join("")}</tbody></table></div>`}
 function critBars(rs){return bars(CRIT.map((c,i)=>{const x=rs.filter(r=>r.crit==i+1);return ["C"+(i+1)+" "+c,pct(x.filter(done).length,x.length),x.length?pct(x.filter(done).length,x.length)+"% of "+x.length:"none"]}))}
 function matrix(rs){
-  return `<div class="tw"><table class="mx"><thead><tr><th>Institution</th>${CRIT.map((c,i)=>`<th title="${esc(c)}">C${i+1}</th>`).join("")}<th>All</th></tr></thead><tbody>${INST.map(inst=>{
+  return `<div class="tw"><table class="mx"><thead><tr><th>Institution</th>${CRIT.map((c,i)=>`<th title="${esc(c)}">C${i+1}</th>`).join("")}<th>All</th><th>Score</th></tr></thead><tbody>${INST.map(inst=>{
     const row=rs.filter(r=>r.inst==inst);
     return `<tr><td><b>${inst}</b></td>${CRIT.map((c,i)=>{const x=row.filter(r=>r.crit==i+1),d=x.filter(done).length,p=pct(d,x.length);
-      return `<td class="cell" title="${inst}, C${i+1}: ${d} of ${x.length} endorsed" style="background:${x.length?`color-mix(in srgb,var(--green) ${Math.round(8+p*.5)}%,var(--surface))`:"var(--red-t)"}">${x.length?d+"/"+x.length:"0"}</td>`}).join("")}
-      <td class="cell num"><b>${pct(row.filter(done).length,row.length)}%</b></td></tr>`}).join("")}</tbody></table></div>
-  <p class="note">Each cell: endorsed records out of all submitted. Red means no evidence yet.</p>`}
-function scoped(d){return S.recs.filter(r=>r.ay==S.ay&&((d.kind=="nodal"||d.kind=="principal")?r.inst==d.inst:d.kind=="convener"?r.crit==d.crit:true))}
-const ayRecs=()=>S.recs.filter(r=>r.ay==S.ay);
-const actBtns=d=>r=>`<button class="btn" type="button" data-act="fwd" data-id="${esc(r.id)}">${NEXT[d.kind][1]}</button><button class="btn bad" type="button" data-act="ret" data-id="${esc(r.id)}">Return</button>`;
+      return `<td class="cell" title="${inst}, C${i+1}: ${d} of ${x.length} validated" style="background:${x.length?`color-mix(in srgb,var(--green) ${Math.round(8+p*.5)}%,var(--surface))`:"var(--red-t)"}">${x.length?d+"/"+x.length:"0"}</td>`}).join("")}
+      <td class="cell num"><b>${pct(row.filter(done).length,row.length)}%</b></td><td>${scoreChip(avgScore(row))}</td></tr>`}).join("")}</tbody></table></div>
+  <p class="note">Each cell: validated records out of all submitted. Red means no evidence yet. Score is the average internal IQAC score.</p>`}
+const actBtns=d=>r=>d.kind=="analytics"?`<button class="btn" type="button" data-act="fwd" data-id="${esc(r.id)}">Send to External</button><button class="btn bad" type="button" data-act="ret" data-id="${esc(r.id)}">Send back to IQAC</button>`:`<button class="btn" type="button" data-act="fwd" data-id="${esc(r.id)}">${NEXT[d.kind][1]}</button><button class="btn bad" type="button" data-act="ret" data-id="${esc(r.id)}">Return</button>`;
+const revBtn=k=>r=>{const v=(r.rev||{})[k];return `<button class="btn ${v?"ghost":""}" type="button" data-act="rev" data-id="${esc(r.id)}">${v?(v.ok?"Reviewed ✓":"Needs change"):"Review tags"}</button>`};
 function sdgCounts(rs){const c=Array(18).fill(0);rs.forEach(r=>r.sdg.forEach(g=>c[g]++));const top=SDG.map((n,i)=>[i+1,c[i+1]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   return top.length?`<div class="sdgpick" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr))">${top.map(([g,n])=>`<button class="stile" data-sdg="${g}" aria-label="SDG ${g}, ${n} records"><img src="${sdgImg(g)}" alt=""><span class="cnt">${n}</span></button>`).join("")}</div>`:'<p class="empty">No SDG tags yet.</p>'}
+function linksBlock(cls){return `<div class="lgrid ${cls||""}">${IQAC_LINKS.map(([g,ls])=>`<div class="lcol"><h4>${esc(g)}</h4><ul>${ls.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${IC.link}<span>${esc(t)}</span></a></li>`).join("")}</ul></div>`).join("")}</div>`}
 
 /* ================= Desk chooser ================= */
 function chooser(){const g=GROUPS[CH];
@@ -764,18 +872,18 @@ function chooser(){const g=GROUPS[CH];
   <div class="dgrid">${DESKS.filter(d=>d.group==g).map((x,i)=>`<button class="dbtn" style="--i:${i}" data-desk="${x.id}" aria-current="${x.id==S.desk}"><span class="av">${esc(x.av)}</span><span style="min-width:0"><b>${esc(x.name)}</b><small>${esc(x.sub||KIND_ROLE[x.kind])}</small></span><span class="arr">${IC.arrow}</span></button>`).join("")}</div>`}
 function redrawChoosers(){document.querySelectorAll(".chooser-host").forEach(h=>h.innerHTML=chooser())}
 function openDeskDlg(){CH=Math.max(0,GROUPS.indexOf(deskById(S.desk).group));
-  $("#deskDlg").innerHTML=`<div class="dh"><div><div class="eyebrow">Sign in as a desk</div><h3 id="ddT" style="font-size:20px;margin-top:4px">Switch desk</h3><p class="muted" style="margin:4px 0 0">25 desks. Google sign-in for @sduaher.ac.in replaces this in the live version.</p></div><button class="x" data-act="closeDesk" aria-label="Close">${IC.x}</button></div><div class="db"><div class="chooser-host">${chooser()}</div></div>`;
+  $("#deskDlg").innerHTML=`<div class="dh"><div><div class="eyebrow">Sign in as a desk</div><h3 id="ddT" style="font-size:20px;margin-top:4px">Switch desk</h3><p class="muted" style="margin:4px 0 0">${DESKS.length} desks. Sign-in with SDUAHER accounts replaces this picker in the live version.</p></div><button class="x" data-act="closeDesk" aria-label="Close">${IC.x}</button></div><div class="db"><div class="chooser-host">${chooser()}</div></div>`;
   $("#deskDlg").showModal()}
 
 /* ================= Home ================= */
 function viewHome(){
-  const rs=ayRecs();
+  const rs=ayRecs(),av=avgScore(rs);
   return `<section class="hero"><div class="wrapw pad">
    <div class="stg"><div class="eyebrow" style="--i:0">SDUAHER · Internal Quality Assurance Cell</div>
     <h1 style="--i:1">Every quality claim, <span class="hl">backed by verified evidence.</span></h1>
-    <p class="lead" style="--i:2">The IQAC's working record. Each piece of evidence is entered once by an institution's Nodal Officer, tagged to NAAC, NIRF and the SDGs, and approved desk by desk until it is locked for external validation.</p>
-    <div class="cta" style="--i:3"><button class="btn white lg" data-go="desk">Open my desk ${IC.arrow}</button><button class="btn glass lg" data-go="frameworks">Explore frameworks</button></div>
-    <div class="hstats" style="--i:4"><div class="hstat"><b data-count="${rs.length}">${rs.length}</b><span>Evidence records, ${S.ay}</span></div><div class="hstat"><b data-count="${pct(rs.filter(done).length,rs.length)}" data-suf="%">${pct(rs.filter(done).length,rs.length)}%</b><span>Endorsed so far</span></div><div class="hstat"><b data-count="${new Set(rs.flatMap(r=>r.sdg)).size}" data-suf="/17">${new Set(rs.flatMap(r=>r.sdg)).size}/17</b><span>SDGs with evidence</span></div></div></div>
+    <p class="lead" style="--i:2">The IQAC's working record. Each piece of evidence is entered once by an institution's Nodal Officer, tagged to an AQAR metric, NIRF and the SDGs, approved desk by desk, validated and scored by the IQAC, and sent by Data Analytics for external validation.</p>
+    <div class="cta" style="--i:3"><button class="btn white lg" data-go="desk">Open my desk ${IC.arrow}</button><button class="btn glass lg" data-go="frameworks">My frameworks</button></div>
+    <div class="hstats" style="--i:4"><div class="hstat"><b data-count="${rs.length}">${rs.length}</b><span>Evidence records, ${S.ay}</span></div><div class="hstat"><b data-count="${pct(rs.filter(done).length,rs.length)}" data-suf="%">${pct(rs.filter(done).length,rs.length)}%</b><span>Validated so far</span></div><div class="hstat"><b>${av==null?"—":av.toFixed(1)}<small style="font-size:13px;opacity:.7">/4</small></b><span>Average IQAC score</span></div></div></div>
    <div class="hero-art"><div class="orbit"><div class="glow"></div><div class="track t2"></div><div class="track"></div>
      <div class="ringrot">${[["naac","assets/naac-logo.webp","NAAC",-90],["nirf","assets/nirf-logo.webp","NIRF",30],["sdg","assets/sdg-wheel.webp","SDG",150]].map(([k,src,l,a])=>`<div class="sat" style="--a:${a}deg"><button data-x="${k}" aria-label="Open ${l}"><img src="${src}" alt=""><span class="lbl">${l}</span></button></div>`).join("")}</div>
      <a class="core" href="#home" aria-label="IQAC SDUAHER"><img src="assets/iqac-logo.webp" alt="IQAC SDUAHER"></a></div>
@@ -783,165 +891,175 @@ function viewHome(){
   </div></section>
 
   <section class="band"><div class="wrapw pad">
-   <div class="sechead reveal"><div><div class="eyebrow">Frameworks</div><h2>One tag, three frameworks</h2><p>The Nodal Officer tags each record once. The IQAC reads the same evidence for accreditation, ranking and sustainability reporting.</p></div></div>
-   <div class="fwg">${[["naac","assets/naac-logo.webp","NAAC accreditation","7 criteria and "+KI_TOTAL+" Key Indicators, with evidence counted under each indicator.",rs.length,"records","#C81E28"],
+   <div class="sechead reveal"><div><div class="eyebrow">Frameworks</div><h2>One tag, three frameworks</h2><p>The Nodal Officer tags each record once. Every desk sees its own contribution and scores on its Frameworks page.</p></div></div>
+   <div class="fwg">${[["naac","assets/naac-logo.webp","NAAC accreditation",`7 criteria, ${KI_TOTAL} Key Indicators and ${MET_TOTAL} metrics, as in SDUAHER's AQAR 2024-25.`,rs.length,"records","#C81E28"],
      ["nirf","assets/nirf-logo.webp","NIRF ranking","5 parameters and their sub-parameters, from Teaching, Learning and Resources to Perception.",rs.filter(r=>r.nirf).length,"tagged to NIRF","#1E3A8A"],
      ["sdg","assets/sdg-sduaher.webp","Sustainable Development Goals","All 17 UN goals with the official icons. See which goals SDUAHER's work reaches.",new Set(rs.flatMap(r=>r.sdg)).size+"/17","goals covered","#15803D"]]
      .map(([k,src,t,p,n,l,c],i)=>`<button class="fw reveal" style="--c:${c};transition-delay:${i*90}ms" data-x="${k}"><span class="lg"><img src="${src}" alt=""></span><h3>${t}</h3><p>${p}</p><span class="meta"><span><b>${n}</b> ${l}</span><span class="go">Explore ${IC.arrow}</span></span></button>`).join("")}</div>
   </div></section>
 
   <section class="band alt"><div class="wrapw pad">
-   <div class="sechead reveal"><div><div class="eyebrow">Workflow</div><h2>How a record moves</h2><p>Six stages and 25 desks. Every step is dated and recorded against the desk that acted.</p></div><button class="btn ghost" data-go="desk">See it at a desk ${IC.arrow}</button></div>
+   <div class="sechead reveal"><div><div class="eyebrow">Workflow</div><h2>How a record moves</h2><p>Six stages and ${DESKS.length} desks. Every step is dated and recorded against the desk that acted.</p></div><button class="btn ghost" data-go="desk">See it at a desk ${IC.arrow}</button></div>
    <div class="wf"><div class="line"></div>${STEPS.map((s,i)=>`<div class="ws reveal" style="transition-delay:${i*80}ms"><span class="n">${i+1}</span><div class="c"><b>${s.l}</b><small>${s.d}</small><span class="who">${s.w}</span></div></div>`).join("")}</div>
-   <div class="retnote reveal">${IC.ret} A return at any stage goes back to the Nodal Officer with a written remark, and the record starts again from the Principal.</div>
+   <div class="retnote reveal">${IC.ret} A return goes back to the Nodal Officer with a written remark. Data Analytics can send a record back to the IQAC for another look.</div>
   </div></section>
 
   <section class="band"><div class="wrapw pad">
-   <div class="sechead reveal"><div><div class="eyebrow">Readiness, ${S.ay}</div><h2>NAAC criteria at a glance</h2><p>Share of each criterion's evidence endorsed by the Registrar. Select a criterion to see its Key Indicators.</p></div></div>
-   <div class="rings reveal">${CRIT.map((c,i)=>{const x=rs.filter(r=>r.crit==i+1);return `<button class="rc" data-crit="${i+1}">${ring(pct(x.filter(done).length,x.length),72)}<b>C${i+1} ${esc(c)}</b><small>${x.length} records</small></button>`}).join("")}</div>
+   <div class="sechead reveal"><div><div class="eyebrow">Readiness, ${S.ay}</div><h2>NAAC criteria at a glance</h2><p>Share of each criterion's evidence validated by the IQAC, with the average internal score. Select a criterion to open its Key Indicators and metrics.</p></div></div>
+   <div class="rings reveal">${CRIT.map((c,i)=>{const x=rs.filter(r=>r.crit==i+1);return `<button class="rc" data-crit="${i+1}">${ring(pct(x.filter(done).length,x.length),72)}<b>C${i+1} ${esc(c)}</b><small>${x.length} records · score ${(a=>a==null?"—":a.toFixed(1))(avgScore(x))}</small></button>`}).join("")}</div>
   </div></section>
 
   <section class="band alt" id="signin"><div class="wrapw pad">
-   <div class="sechead reveal"><div><div class="eyebrow">Sign in</div><h2>Open your desk</h2><p>Until Google sign-in for @sduaher.ac.in is live, choose a desk to see what it does. Every record here is practice data.</p></div></div>
+   <div class="sechead reveal"><div><div class="eyebrow">Sign in</div><h2>Open your desk</h2><p>Choose a desk to see what it does. Every record here is practice data.</p></div></div>
    <div class="chooser reveal"><div class="chooser-host">${chooser()}</div></div>
+  </div></section>
+
+  <section class="band"><div class="wrapw pad">
+   <div class="sechead reveal"><div><div class="eyebrow">IQAC resources</div><h2>From sduaher.ac.in</h2><p>Official IQAC documents and pages. Each link opens the SDUAHER website in a new tab.</p></div><a class="btn ghost" href="https://sduaher.ac.in/iqac.html" target="_blank" rel="noopener">IQAC page ${IC.ext}</a></div>
+   <div class="reveal">${linksBlock()}</div>
   </div></section>`;
 }
 
-/* ================= Frameworks ================= */
-function viewFrameworks(){
-  const tabs=[["naac","assets/naac-logo.webp","NAAC","7 criteria · "+KI_TOTAL+" Key Indicators"],["nirf","assets/nirf-logo.webp","NIRF","5 parameters"],["sdg","assets/sdg-wheel.webp","SDG","17 goals"]];
-  return `<section class="phero"><div class="wrapw pad stg"><div class="eyebrow" style="--i:0">Frameworks</div><h1 style="--i:1">NAAC, NIRF and SDG, in one place</h1><p style="--i:2">The same tags the Nodal Officers use when they enter evidence. Counts are live from the IQAC record for ${S.ay}.</p></div></section>
-  <section class="wrapw pad" style="padding-block:24px 64px"><div class="xtabs" role="tablist" aria-label="Frameworks">${tabs.map(([k,src,l,n])=>`<button class="xtab" role="tab" id="xt-${k}" aria-controls="xp" aria-selected="${XTAB==k}" data-x="${k}"><span class="circ"><img src="${src}" alt=""></span><span><b>${l}</b><small>${n}</small></span></button>`).join("")}</div>
-  <div class="xpanel" id="xp" role="tabpanel" aria-labelledby="xt-${XTAB}">${panel()}</div></section>`}
-function panel(){return XTAB=="naac"?pNaac():XTAB=="nirf"?pNirf():pSdg()}
-function pNaac(){const rs=ayRecs();
-  return `<div class="phead"><div><h3>NAAC criteria and Key Indicators</h3><p>Open a criterion to see its Key Indicators and how much evidence sits under each.</p></div><span class="vtag">${IC.warn} Key Indicators: IQAC to verify against the Health Sciences manual</span></div>
+/* ================= Frameworks (per desk) ================= */
+function fwScopeNote(d,rs){return ALL_SCOPE.includes(d.kind)?"All records in the university":d.kind=="external"?"Records sent to you for validation":d.kind=="convener"?`Criterion ${d.crit} records from all institutions`:d.kind=="sdg"?"Records tagged to any SDG":d.kind=="nirf"?"Records tagged to a NIRF parameter":`Records from ${d.inst} only`}
+function viewFrameworks(){const d=deskById(S.desk),rs=scoped(d),av=avgScore(rs),nd=rs.reduce((a,r)=>a+r.files.length,0);
+  const tabs=[["naac","assets/naac-logo.webp","NAAC",`7 criteria · ${KI_TOTAL} KIs · ${MET_TOTAL} metrics`],["nirf","assets/nirf-logo.webp","NIRF","5 parameters"],["sdg","assets/sdg-wheel.webp","SDG","17 goals"]];
+  const blocked=d.kind=="external"&&!S.extActive;
+  return `<section class="phero"><div class="wrapw pad stg"><div class="eyebrow" style="--i:0">My frameworks · ${esc(d.name)}</div><h1 style="--i:1">What this desk has contributed</h1>
+   <p style="--i:2">${esc(fwScopeNote(d,rs))}, ${S.ay}. Scores are the internal IQAC readiness score from 0 to 4, given when the IQAC Coordinator / Registrar validates a record. They are not a NAAC grade or NIRF rank.</p>
+   <div class="fwsum" style="--i:3"><div><b>${rs.length}</b><span>records</span></div><div><b>${rs.filter(done).length}</b><span>validated</span></div><div><b>${scored(rs).length}</b><span>scored</span></div><div>${scoreChip(av,1)}<span>average score</span></div>
+    <div class="fwdl"><button class="btn" type="button" data-act="csvdl" data-scope="fw" ${rs.length&&!blocked?"":"disabled"}>${IC.down} My records (Excel)</button><button class="btn ghost" type="button" data-act="zip" data-scope="fw" ${nd&&!blocked?"":"disabled"}>${IC.down} My documents (ZIP)</button></div></div>
+   <p class="note" id="zipProg" role="status"></p></div></section>
+  <section class="wrapw pad" style="padding-block:24px 64px">${blocked?'<p class="empty">The External Validator desk is switched off. The IQAC Coordinator / Registrar switches it on during the audit window.</p>':`<div class="xtabs" role="tablist" aria-label="Frameworks">${tabs.map(([k,src,l,n])=>`<button class="xtab" role="tab" id="xt-${k}" aria-controls="xp" aria-selected="${XTAB==k}" data-x="${k}"><span class="circ"><img src="${src}" alt=""></span><span><b>${l}</b><small>${n}</small></span></button>`).join("")}</div>
+  <div class="xpanel" id="xp" role="tabpanel" aria-labelledby="xt-${XTAB}">${panel()}</div>`}</section>`}
+function panel(){const rs=scoped(deskById(S.desk));return XTAB=="naac"?pNaac(rs):XTAB=="nirf"?pNirf(rs):pSdg(rs)}
+function pNaac(rs){
+  return `<div class="phead"><div><h3>NAAC criteria, Key Indicators and metrics</h3><p>Open a criterion, then a Key Indicator, to see each metric with your records, validated count and average score.</p></div><span class="vtag ok">Source: SDUAHER AQAR 2024-25, NAAC Health Sciences University format</span></div>
   <div class="acc stg">${CRIT.map((c,i)=>{const n=i+1,x=rs.filter(r=>r.crit==n),p=pct(x.filter(done).length,x.length);
-   return `<details style="--i:${i}" id="crit-${n}" ${n==(S.openCrit||1)?"open":""}><summary><span class="cno">${n}</span><span><b>${esc(c)}</b><small>${KI[n].length} Key Indicators · ${x.length} records</small></span><span class="hs muted" style="font-size:12px">${x.filter(done).length} endorsed</span>${ring(p,46)}${IC.chev}</summary>
-   <div class="kb"><ul class="kil">${KI[n].map(([k,kn])=>{const y=x.filter(r=>r.ki==k),d=y.filter(done).length;return `<li><code>${k}</code><span>${esc(kn)}</span><span class="mini"><u style="width:${pct(d,y.length)}%"></u></span><span class="n">${d} of ${y.length}</span></li>`}).join("")}</ul>
-   <p class="note">AQAR metric numbers are entered with each record. The full metric list will be loaded from SDUAHER's AQAR template once IQAC confirms it.</p></div></details>`}).join("")}</div>`}
-function pNirf(){const rs=ayRecs();
-  return `<div class="phead"><div><h3>NIRF parameters</h3><p>The five parameters and their sub-parameters, with the evidence tagged to each.</p></div><a class="btn ghost" href="https://www.nirfindia.org" target="_blank" rel="noopener">nirfindia.org ${IC.ext}</a></div>
-  <div class="nirfg stg">${NIRF.map((p,i)=>{const x=rs.filter(r=>r.nirf==p.k);return `<div class="ncard" data-k="${p.k}" style="--i:${i}"><div class="ab">${p.k}</div><h4>${esc(p.n)}</h4><ul>${p.sub.map(([a,b])=>`<li><code>${a}</code>${esc(b)}</li>`).join("")}</ul><div class="foot"><span>Tagged records</span><b>${x.length}</b></div><div class="foot" style="border:0;padding-top:4px"><span>Endorsed</span><b>${x.filter(done).length}</b></div></div>`}).join("")}</div>
-  <p class="note">Sub-parameter names follow NIRF's published methodology; IQAC to confirm for the category SDUAHER applies under. Perception is scored by NIRF from its own survey, so records tagged PR are supporting material only.</p>`}
-function pSdg(){const rs=ayRecs(),c=Array(18).fill(0);rs.forEach(r=>r.sdg.forEach(g=>c[g]++));
-  return `<div class="phead"><div><h3>Sustainable Development Goals</h3><p>Select a goal to see the evidence tagged to it.</p></div><a class="btn ghost" href="https://sdgs.un.org/goals" target="_blank" rel="noopener">sdgs.un.org ${IC.ext}</a></div>
-  <div class="sdgwrap"><div class="sdgside"><div class="d"><img src="assets/sdg-sduaher.webp" alt="SDG SDUAHER"></div><b class="big">${c.filter(Boolean).length} of 17</b><p>goals with evidence in ${S.ay}</p><p>SDUAHER supports the Sustainable Development Goals.</p></div>
+   return `<details style="--i:${i}" id="crit-${n}" ${n==(S.openCrit||1)?"open":""}><summary><span class="cno">${n}</span><span><b>${esc(c)}</b><small>${KI[n].length} Key Indicators · ${KI[n].reduce((a,[k])=>a+(MET[k]||[]).length,0)} metrics · ${x.length} records</small></span><span class="hs">${scoreChip(avgScore(x))}</span>${ring(p,46)}${IC.chev}</summary>
+   <div class="kb">${KI[n].map(([k,kn])=>{const y=x.filter(r=>r.ki==k);return `<details class="kid"><summary><code>${k}</code><span>${esc(kn)}</span><span class="n">${y.length} rec · ${y.filter(done).length} validated</span>${scoreChip(avgScore(y))}${IC.chev}</summary>
+     <ul class="mlist">${(MET[k]||[]).map(([m,mn])=>{const z=y.filter(r=>r.metric==m);return `<li class="${z.length?"":"zero"}"><code>${m}</code><span>${esc(mn)}</span><span class="n">${z.length} rec</span>${scoreChip(avgScore(z))}</li>`}).join("")}</ul></details>`}).join("")}</div></details>`}).join("")}</div>
+  <p class="note">Links: <a href="https://sduaher.ac.in/self-study-report-sduaher.html" target="_blank" rel="noopener">NAAC Self Study Report</a> · <a href="https://sduaher.ac.in/aqars.html" target="_blank" rel="noopener">AQARs</a> · <a href="https://sduaher.ac.in/storage/1675151504.2368NAACCertificate.TdHS.pdf" target="_blank" rel="noopener">NAAC certificates</a></p>`}
+function pNirf(rs){
+  return `<div class="phead"><div><h3>NIRF parameters</h3><p>The five parameters and their sub-parameters, with your records, validated count and average score.</p></div><div class="acts"><a class="btn ghost" href="https://sduaher.ac.in/nirf.html" target="_blank" rel="noopener">SDUAHER NIRF ${IC.ext}</a><a class="btn ghost" href="https://www.nirfindia.org" target="_blank" rel="noopener">nirfindia.org ${IC.ext}</a></div></div>
+  <div class="nirfg stg">${NIRF.map((p,i)=>{const x=rs.filter(r=>r.nirf==p.k);return `<div class="ncard" data-k="${p.k}" style="--i:${i}"><div class="ab">${p.k}</div><h4>${esc(p.n)}</h4><ul>${p.sub.map(([a,b])=>`<li><code>${a}</code>${esc(b)}</li>`).join("")}</ul><div class="foot"><span>Records</span><b>${x.length}</b></div><div class="foot" style="border:0;padding-top:4px"><span>Validated</span><b>${x.filter(done).length}</b></div><div class="foot" style="border:0;padding-top:4px"><span>Average score</span>${scoreChip(avgScore(x))}</div></div>`}).join("")}</div>
+  <p class="note">Perception is scored by NIRF from its own survey, so records tagged PR are supporting material only.</p>`}
+function pSdg(rs){const c=Array(18).fill(0);rs.forEach(r=>r.sdg.forEach(g=>c[g]++));
+  return `<div class="phead"><div><h3>Sustainable Development Goals</h3><p>Select a goal to see your records tagged to it, with their scores.</p></div><a class="btn ghost" href="https://sdgs.un.org/goals" target="_blank" rel="noopener">sdgs.un.org ${IC.ext}</a></div>
+  <div class="sdgwrap"><div class="sdgside"><div class="d"><img src="assets/sdg-sduaher.webp" alt="SDG SDUAHER"></div><b class="big">${c.filter(Boolean).length} of 17</b><p>goals with evidence in ${S.ay}</p><p>Average score ${scoreChip(avgScore(rs.filter(r=>r.sdg.length)))}</p><p>SDUAHER supports the Sustainable Development Goals.</p></div>
   <div class="sdgg stg">${SDG.map((n,i)=>`<button class="stile" style="--i:${i}" data-sdg="${i+1}" aria-label="SDG ${i+1}, ${esc(n)}, ${c[i+1]} records"><img src="${sdgImg(i+1)}" alt=""><span class="cnt ${c[i+1]?"":"z"}">${c[i+1]}</span></button>`).join("")}</div></div>`}
 function openSdg(n){
-  const rs=ayRecs().filter(r=>r.sdg.includes(n)),mx=Math.max(1,...INST.map(j=>rs.filter(r=>r.inst==j).length));
-  $("#dlg").innerHTML=`<div class="dh"><div class="sdgm-head"><img src="${sdgImg(n)}" alt=""><div><div class="eyebrow">Goal ${n}</div><h3 id="dlgT" style="font-size:21px;margin-top:4px">${esc(SDG[n-1])}</h3><p class="muted" style="margin:6px 0 0">${rs.length} records in ${S.ay}, ${rs.filter(done).length} endorsed</p></div></div><button class="x" data-act="close" aria-label="Close">${IC.x}</button></div>
-  <div class="db"><h4 style="font-size:13px;margin-bottom:6px">By institution</h4>${bars(INST.map(i=>{const x=rs.filter(r=>r.inst==i);return [i,pct(x.length,mx),x.length+" rec."]}))}
-  <h4 style="font-size:13px;margin:18px 0 6px">Latest records</h4>${rs.length?`<ul class="kil">${rs.slice(0,6).map(r=>`<li style="grid-template-columns:1fr auto;cursor:pointer" data-open="${esc(r.id)}"><span><b>${esc(r.title)}</b><br><small class="muted">${esc(r.id)} · ${r.inst}</small></span>${pill(r)}</li>`).join("")}</ul>`:'<p class="empty">No records tagged to this goal yet.</p>'}</div>
+  const d=deskById(S.desk),rs=scoped(d).filter(r=>r.sdg.includes(n)),mx=Math.max(1,...INST.map(j=>rs.filter(r=>r.inst==j).length));
+  $("#dlg").innerHTML=`<div class="dh"><div class="sdgm-head"><img src="${sdgImg(n)}" alt=""><div><div class="eyebrow">Goal ${n}</div><h3 id="dlgT" style="font-size:21px;margin-top:4px">${esc(SDG[n-1])}</h3><p class="muted" style="margin:6px 0 0">${rs.length} records for ${esc(d.name)} in ${S.ay}, ${rs.filter(done).length} validated · average ${scoreChip(avgScore(rs))}</p></div></div><button class="x" data-act="close" aria-label="Close">${IC.x}</button></div>
+  <div class="db">${multiInst(d)?`<h4 style="font-size:13px;margin-bottom:6px">By institution</h4>${bars(INST.map(i=>{const x=rs.filter(r=>r.inst==i);return [i,pct(x.length,mx),x.length+" rec."]}))}`:""}
+  <h4 style="font-size:13px;margin:18px 0 6px">Latest records</h4>${rs.length?`<ul class="kil">${rs.slice(0,8).map(r=>`<li style="grid-template-columns:1fr auto auto;cursor:pointer" data-open="${esc(r.id)}"><span><b>${esc(r.title)}</b><br><small class="muted">${esc(r.id)} · ${r.inst} · ${esc(r.metric)}</small></span>${r.score!=null?scoreChip(r.score):""}${pill(r)}</li>`).join("")}</ul>`:'<p class="empty">No records tagged to this goal yet.</p>'}</div>
   <div class="df"><a class="btn ghost" href="https://sdgs.un.org/goals/goal${n}" target="_blank" rel="noopener">Targets on sdgs.un.org ${IC.ext}</a><button class="btn" data-act="close">Close</button></div>`;
   $("#dlg").showModal()}
 
 /* ================= Desk (app shell) ================= */
 const sec=(id,inner)=>`<section class="dsec" id="s-${id}">${inner}</section>`;
 function deskSections(d,rs){
-  const q=QUEUE[d.kind]?rs.filter(r=>r.st==QUEUE[d.kind]).length:0;
-  const map={nodal:[["overview","Overview"],["submit","Submit evidence"],["returned","Returned",rs.filter(r=>r.st=="returned").length,1],["records","All records",rs.length]],
-   principal:[["overview","Overview"],["queue","Approval queue",q,1],["insights","Readiness"]],
-   convener:[["overview","Overview"],["queue","Verification queue",q,1],["insights","Key Indicators"]],
-   iqac:[["overview","Overview"],["queue","Review queue",q,1],["matrix","Readiness"],["lock","Lock and overdue"],["logins","Desk logins",DESKS.length]],
-   registrar:[["overview","Overview"],["queue","Endorsement queue",q,1],["insights","Readiness"]],
-   external:[["overview","Overview"],["locked","Locked evidence",rs.filter(r=>r.st=="locked").length]],
-   analytics:[["overview","Overview"],["records","All records",rs.length],["download","Download"],["matrix","Readiness"],["tags","NIRF and SDG"]]};
+  const q=QUEUE[d.kind]?rs.filter(r=>r.st==QUEUE[d.kind]).length:0,unrev=k=>rs.filter(r=>!(r.rev||{})[k]&&r.st!="returned").length;
+  const map={nodal:[["overview","Overview"],["submit","Submit evidence"],["returned","Returned",rs.filter(r=>r.st=="returned").length,1],["records","My records",rs.length]],
+   principal:[["overview","Overview"],["queue","Approval queue",q,1],["records","All records",rs.length],["insights","Readiness"]],
+   convener:[["overview","Overview"],["queue","Verification queue",q,1],["records","All records",rs.length],["insights","Key Indicators"]],
+   sdg:[["overview","Overview"],["review","To review",unrev("sdg"),1],["records","Tagged records",rs.length],["insights","Coverage"]],
+   nirf:[["overview","Overview"],["review","To review",unrev("nirf"),1],["records","Tagged records",rs.length],["insights","Coverage"]],
+   iqac:[["overview","Overview"],["queue","Validate and score",q,1],["records","All records",rs.length],["scores","Scores"],["matrix","Readiness"],["logins","Desk logins",DESKS.length]],
+   analytics:[["overview","Overview"],["queue","Validated, to analyse",q,1],["records","All records",rs.length],["download","Download"],["scores","Scores"],["matrix","Readiness"]],
+   external:[["overview","Overview"],["records","Final evidence",rs.length]]};
   return map[d.kind]}
-function viewDesk(){const d=deskById(S.desk),rs=scoped(d),me={nodal:0,principal:1,convener:2,iqac:3,registrar:4,external:5}[d.kind];
-  const cnt=[rs.filter(r=>r.st=="returned").length,...["principal","convener","iqac","registrar"].map(k=>rs.filter(r=>r.st==k).length),rs.filter(r=>r.st=="locked").length];
-  const en=rs.filter(r=>r.st=="endorsed").length;
-  const sub=["returned","waiting","waiting","waiting","waiting","locked"+(en?" · "+en+" awaiting lock":"")];
+function viewDesk(){const d=deskById(S.desk),rs=scoped(d),me=ME_STEP[d.kind];
+  const cnt=[rs.filter(r=>r.st=="returned").length,...["principal","convener","iqac","analytics","locked"].map(k=>rs.filter(r=>r.st==k).length)];
+  const sub=["returned","waiting","waiting","to validate","to analyse","sent"];
   const secs=deskSections(d,rs);
   return `<div class="wrapw pad"><div class="shell">
    <aside class="side"><div class="idcard"><span class="av">${esc(d.av)}</span><b>${esc(d.name)}</b><small>${esc(d.sub||d.group)}</small>${S.holders[d.id]?`<small>Held by ${esc(S.holders[d.id])}</small>`:""}<span class="role">${KIND_ROLE[d.kind]}</span><button class="btn glass" type="button" data-act="openDesk">${IC.swap} Switch desk</button></div>
-    <nav class="snav" aria-label="Desk sections">${secs.map(([id,l,c,al],i)=>`<button type="button" data-scroll="${id}" class="${i==0?"on":""}">${l}${c!=null?`<span class="ct ${al&&c>0?"al":""}">${c}</span>`:""}</button>`).join("")}</nav>
+    <nav class="snav" aria-label="Desk sections">${secs.map(([id,l,c,al],i)=>`<button type="button" data-scroll="${id}" class="${i==0?"on":""}">${l}${c!=null?`<span class="ct ${al&&c>0?"al":""}">${c}</span>`:""}</button>`).join("")}<button type="button" data-go="frameworks">My frameworks ${IC.arrow}</button></nav>
     <div class="ay"><label for="ay">Academic year</label><select class="sel" id="ay"><option ${S.ay=="2025-26"?"selected":""}>2025-26</option><option ${S.ay=="2026-27"?"selected":""}>2026-27</option></select></div></aside>
    <div class="content">
     <div class="flowbar"><ol class="flow" id="flow" aria-label="Approval workflow">${STEPS.map((s,i)=>`<li class="${i===me?"me":""}" ${i===me?'aria-current="step"':""}><span class="n">${i+1} · ${s.n}</span><b>${s.l}</b><span class="c">${cnt[i]}<small>${sub[i]}</small></span></li>`).join("")}</ol></div>
     ${V[d.kind](d,rs)}
    </div></div></div>`}
 const dhead=(d,text)=>`<div class="dhead"><div class="eyebrow">${esc(d.group)}</div><h2>${esc(d.name)}</h2><p>${text}</p></div>`;
+const recordsCard=(d,rs,title,sub,act)=>{const shown=applyFL(d,rs);return `<div class="card"><h3>${title}</h3><p class="sub">${sub}</p>${filterBar(d,rs,shown)}${table(shown,act,{empty:"No records match these filters."})}</div>`};
+const ov=(d,text,k)=>sec("overview",dhead(d,text)+`<div style="margin-top:16px">`+kpis(k)+`</div>`);
 const V={
 nodal(d,rs){const ret=rs.filter(r=>r.st=="returned");if(!F||F.inst!=d.inst)F=blankForm(d);
-  return sec("overview",dhead(d,`Enter evidence handed over by departments and tag it once. It then goes to the ${d.inst} Principal / Head.`)+`<div style="margin-top:16px">`+kpis([[rs.length,"Records this year"],[rs.filter(inFlow).length,"In approval"],[ret.length,"Returned to fix","alert"],[rs.filter(done).length,"Endorsed or locked","ok"]])+`</div>`)+
+  return ov(d,`Enter evidence handed over by departments and tag it to an AQAR metric. It then goes to the ${d.inst} Principal / Head.`,[[rs.length,"Records this year"],[rs.filter(r=>inFlow(r)&&r.st!="analytics").length,"In approval"],[ret.length,"Returned to fix","alert"],[rs.filter(done).length,"Validated","ok"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
   `<div class="ngrid">`+sec("submit",`<div class="card" id="formCard"><div id="formHost">${formHTML()}</div></div>`)+
   sec("returned",`<div class="card"><h3>Returned to you</h3><p class="sub">Each carries the reviewer's remark.</p>${ret.length?ret.map(r=>{const h=r.hist[r.hist.length-1];return `<div class="ret"><b>${esc(r.title)}</b> <span class="id">${esc(r.id)}</span><q>${esc(h.desk)}: ${esc(h.note)}</q><button class="btn" type="button" data-act="edit" data-id="${esc(r.id)}">Edit and resubmit</button></div>`}).join(""):'<p class="empty">Nothing returned.</p>'}</div>`)+`</div>`+
-  sec("records",`<div class="card"><h3>All records from ${d.inst}</h3><p class="sub">Select a row to see its full history.</p>${table(rs)}</div>`)},
+  sec("records",recordsCard(d,rs,`My records, ${d.inst}`,"Only records submitted by this desk. Select a row to see its documents and history."))},
 principal(d,rs){const q=rs.filter(r=>r.st=="principal").sort((a,b)=>waitDays(b)-waitDays(a));
-  return sec("overview",dhead(d,`Approve evidence from the ${d.inst} Nodal Officer. Approved records go to the Convener of the tagged NAAC criterion.`)+`<div style="margin-top:16px">`+kpis([[q.length,"Waiting for approval"],[q.filter(overdue).length,"Over "+SLA+" days","alert"],[rs.filter(r=>POS[r.st]>1||r.st=="locked").length,"Approved"],[pct(rs.filter(done).length,rs.length),"Endorsed so far","ok","%"]])+`</div>`)+
+  return ov(d,`Approve evidence from the ${d.inst} Nodal Officer. Approved records go to the Convener of the tagged NAAC criterion.`,[[q.length,"Waiting for approval"],[q.filter(overdue).length,"Over "+SLA+" days","alert"],[rs.filter(r=>POS[r.st]>1).length,"Approved"],[pct(rs.filter(done).length,rs.length),"Validated so far","ok","%"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
   sec("queue",`<div class="card"><h3>Approval queue</h3><p class="sub">Oldest first.</p>${table(q,actBtns(d),{empty:"No records waiting for approval."})}</div>`)+
-  sec("insights",`<div class="grid"><div class="card"><h3>${d.inst} readiness by criterion</h3><p class="sub">Share endorsed by the Registrar.</p>${critBars(rs)}</div><div class="card"><h3>SDGs from ${d.inst}</h3><p class="sub">Records tagged to each goal.</p>${sdgCounts(rs)}</div></div>`)},
+  sec("records",recordsCard(d,rs,`All ${d.inst} records`,"Filter by stage, NAAC criterion, Key Indicator and metric, NIRF parameter or SDG."))+
+  sec("insights",`<div class="grid"><div class="card"><h3>${d.inst} readiness by criterion</h3><p class="sub">Share validated by the IQAC.</p>${critBars(rs)}</div><div class="card"><h3>Average score by criterion</h3><p class="sub">Internal IQAC score, 0 to 4.</p>${scoreBars(CRIT.map((c,i)=>["C"+(i+1)+" "+c,rs.filter(r=>r.crit==i+1)]))}</div><div class="card full"><h3>SDGs from ${d.inst}</h3><p class="sub">Records tagged to each goal.</p>${sdgCounts(rs)}</div></div>`)},
 convener(d,rs){const q=rs.filter(r=>r.st=="convener"),c=d.crit,gaps=INST.filter(i=>!rs.some(r=>r.inst==i));
-  return sec("overview",dhead(d,`Verify Criterion ${c}, ${esc(CRIT[c-1])}, from all seven institutions against the NAAC metric, then send it to the IQAC Coordinator.`)+`<div style="margin-top:16px">`+kpis([[q.length,"Waiting for verification"],[rs.filter(r=>!r.metric).length,"Metric number missing","alert"],[rs.filter(r=>POS[r.st]>2||r.st=="locked").length,"Verified"],[gaps.length,"Institutions with no evidence","alert"]])+`</div>`)+
+  return ov(d,`Verify Criterion ${c}, ${esc(CRIT[c-1])}, from all seven institutions against the AQAR metric, then send it to the IQAC Coordinator / Registrar.`,[[q.length,"Waiting for verification"],[rs.filter(r=>POS[r.st]>2).length,"Verified"],[gaps.length,"Institutions with no evidence","alert"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
   sec("queue",`<div class="card"><h3>Verification queue</h3><p class="sub">Approved by each institution's Principal / Head.</p>${table(q,actBtns(d),{empty:"No records waiting for verification."})}</div>`)+
-  sec("insights",`<div class="grid"><div class="card"><h3>Key Indicators in Criterion ${c}</h3><p class="sub">Endorsed out of submitted.</p>${bars(KI[c].map(([k,n])=>{const x=rs.filter(r=>r.ki==k);return [k+" "+n,pct(x.filter(done).length,x.length),x.filter(done).length+" of "+x.length]}))}</div>
-  <div class="card"><h3>By institution</h3><p class="sub">Endorsed out of submitted.</p>${bars(INST.map(i=>{const x=rs.filter(r=>r.inst==i);return [i,pct(x.filter(done).length,x.length),x.length?x.filter(done).length+" of "+x.length:"none"]}))}${gaps.length?`<p class="note">No evidence yet from ${gaps.join(", ")}.</p>`:""}</div></div>`)},
-iqac(d,rs){const q=rs.filter(r=>r.st=="iqac"),en=rs.filter(r=>r.st=="endorsed"),od=rs.filter(overdue);
+  sec("records",recordsCard(d,rs,`All Criterion ${c} records`,"Filter by institution, Key Indicator, metric, NIRF or SDG."))+
+  sec("insights",`<div class="grid"><div class="card"><h3>Key Indicators in Criterion ${c}</h3><p class="sub">Validated out of submitted.</p>${bars(KI[c].map(([k,n])=>{const x=rs.filter(r=>r.ki==k);return [k+" "+n,pct(x.filter(done).length,x.length),x.filter(done).length+" of "+x.length]}))}</div>
+  <div class="card"><h3>By institution</h3><p class="sub">Average internal score.</p>${scoreBars(INST.map(i=>[i,rs.filter(r=>r.inst==i)]))}${gaps.length?`<p class="note">No evidence yet from ${gaps.join(", ")}.</p>`:""}</div></div>`)},
+sdg(d,rs){const todo=rs.filter(r=>!(r.rev||{}).sdg&&r.st!="returned"),bad=rs.filter(r=>(r.rev||{}).sdg&&!r.rev.sdg.ok);
+  return ov(d,"Review the SDG tags on every record, alongside the approval flow. Your review does not hold up the record; the IQAC sees your remarks when validating.",[[rs.length,"Records tagged to SDGs"],[todo.length,"Not reviewed yet","alert"],[bad.length,"Tags need change","alert"],[new Set(rs.flatMap(r=>r.sdg)).size,"of 17 goals covered","ok"]])+
+  sec("review",`<div class="card"><h3>To review</h3><p class="sub">Check that each record's SDGs fit the evidence.</p>${table(todo,revBtn("sdg"),{empty:"Every tagged record has been reviewed."})}</div>`)+
+  sec("records",recordsCard(d,rs,"All SDG-tagged records","Filter by SDG, institution, NAAC metric or stage.",revBtn("sdg")))+
+  sec("insights",`<div class="grid"><div class="card"><h3>Goals covered</h3><p class="sub">Records tagged to each goal.</p>${sdgCounts(rs)}</div><div class="card"><h3>By institution</h3><p class="sub">Average internal score of SDG-tagged records.</p>${scoreBars(INST.map(i=>[i,rs.filter(r=>r.inst==i)]))}</div></div>`)},
+nirf(d,rs){const todo=rs.filter(r=>!(r.rev||{}).nirf&&r.st!="returned"),bad=rs.filter(r=>(r.rev||{}).nirf&&!r.rev.nirf.ok);
+  return ov(d,"Review the NIRF parameter tagged on every record, alongside the approval flow. Your review does not hold up the record; the IQAC sees your remarks when validating.",[[rs.length,"Records tagged to NIRF"],[todo.length,"Not reviewed yet","alert"],[bad.length,"Tags need change","alert"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
+  sec("review",`<div class="card"><h3>To review</h3><p class="sub">Check that each record's NIRF parameter fits the evidence.</p>${table(todo,revBtn("nirf"),{empty:"Every tagged record has been reviewed."})}</div>`)+
+  sec("records",recordsCard(d,rs,"All NIRF-tagged records","Filter by NIRF parameter, institution, NAAC metric or stage.",revBtn("nirf")))+
+  sec("insights",`<div class="grid"><div class="card"><h3>By parameter</h3><p class="sub">Records and average score.</p>${scoreBars(NIRF.map(p=>[p.k+" · "+p.n+" ("+rs.filter(r=>r.nirf==p.k).length+")",rs.filter(r=>r.nirf==p.k)]))}</div><div class="card"><h3>By institution</h3><p class="sub">Average internal score.</p>${scoreBars(INST.map(i=>[i,rs.filter(r=>r.inst==i)]))}</div></div>`)},
+iqac(d,rs){const q=rs.filter(r=>r.st=="iqac"),od=rs.filter(overdue);
   const weak=CRIT.map((c,i)=>{const x=rs.filter(r=>r.crit==i+1);return [i+1,c,x.filter(done).length,x.length]}).sort((a,b)=>pct(a[2],a[3])-pct(b[2],b[3])).slice(0,3);
-  return sec("overview",dhead(d,"Review and compile evidence verified by the Conveners, send it to the Registrar, and lock endorsed records for external validation. This desk also manages the 25 logins.")+`<div style="margin-top:16px">`+kpis([[q.length,"Waiting for review"],[od.length,"Overdue anywhere","alert"],[en.length,"Endorsed, ready to lock"],[rs.filter(r=>r.st=="locked").length,"Locked for "+S.ay,"ok"]])+`</div>`)+
-  sec("queue",`<div class="card"><h3>Review queue</h3><p class="sub">Verified by the NAAC Conveners.</p>${table(q,actBtns(d),{empty:"No records waiting for review."})}</div>`)+
-  sec("matrix",`<div class="grid"><div class="card full"><h3>Institution and criterion readiness</h3><p class="sub">Where evidence is thin, by institution and criterion.</p>${matrix(rs)}</div><div class="card"><h3>Weakest criteria</h3><p class="sub">Assign owners and deadlines for these first.</p>${bars(weak.map(w=>["C"+w[0]+" "+w[1],pct(w[2],w[3]),w[2]+" of "+w[3]]))}</div><div class="card"><h3>SDG coverage</h3><p class="sub">Records tagged to each goal.</p>${sdgCounts(rs)}</div></div>`)+
-  sec("lock",`<div class="grid"><div class="card"><h3>Lock for external validation</h3><p class="sub">Locked records cannot be edited or returned. The External Validator sees only locked records.</p><p style="margin:0 0 12px"><b style="font:800 28px var(--display)">${en.length}</b> endorsed record${en.length==1?"":"s"} ready for ${S.ay}.</p><button class="btn" type="button" data-act="lock" ${en.length?"":"disabled"}>Lock ${en.length} records</button></div>
-  <div class="card"><h3>Overdue by desk</h3><p class="sub">Waiting more than ${SLA} days at one desk.</p>${od.length?bars(STEPS.slice(0,5).map((s,i)=>{const n=od.filter(r=>POS[r.st]==i&&r.st!="endorsed").length;return [s.l,pct(n,od.length),n+" rec."]})):'<p class="empty">Nothing overdue.</p>'}</div></div>`)+
-  sec("logins",`<div class="card"><h3>Desk logins</h3><p class="sub">Logins belong to desks. Change the holder when a person changes; the audit trail keeps the name of whoever acted.</p>
+  return ov(d,"Validate and score evidence verified by the NAAC Conveners. Validated records go to Data Analytics, who send them to the External Validator. This desk is shared by the IQAC Coordinator and the Registrar, and manages the desk logins.",[[q.length,"To validate and score"],[od.length,"Overdue anywhere","alert"],[scored(rs).length,"Scored","ok"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
+  sec("queue",`<div class="card"><h3>Validate and score</h3><p class="sub">Verified by the NAAC Conveners. SDG and NIRF review marks show beside the tags.</p>${table(q,actBtns(d),{empty:"No records waiting for validation."})}</div>`)+
+  sec("records",recordsCard(d,rs,"All records","Filter by stage, institution, NAAC criterion, Key Indicator and metric, NIRF or SDG."))+
+  sec("scores",`<div class="grid"><div class="card"><h3>Average score by criterion</h3><p class="sub">Internal IQAC score, 0 to 4.</p>${scoreBars(CRIT.map((c,i)=>["C"+(i+1)+" "+c,rs.filter(r=>r.crit==i+1)]))}</div><div class="card"><h3>Average score by institution</h3><p class="sub">Internal IQAC score, 0 to 4.</p>${scoreBars(INST.map(i=>[i,rs.filter(r=>r.inst==i)]))}</div><div class="card"><h3>Weakest criteria</h3><p class="sub">Lowest share validated. Assign owners and deadlines for these first.</p>${bars(weak.map(w=>["C"+w[0]+" "+w[1],pct(w[2],w[3]),w[2]+" of "+w[3]]))}</div><div class="card"><h3>Overdue by desk</h3><p class="sub">Waiting more than ${SLA} days at one desk.</p>${od.length?bars(STEPS.slice(0,5).map((s,i)=>{const n=od.filter(r=>POS[r.st]==i).length;return [s.l,pct(n,od.length),n+" rec."]})):'<p class="empty">Nothing overdue.</p>'}</div></div>`)+
+  sec("matrix",`<div class="card"><h3>Institution and criterion readiness</h3><p class="sub">Where evidence is thin, by institution and criterion.</p>${matrix(rs)}</div>`)+
+  sec("logins",`<div class="card"><h3>Desk logins</h3><p class="sub">Logins belong to desks. Change the holder when a person changes; the audit trail keeps the desk that acted.</p>
   <div class="tw"><table><thead><tr><th>Desk</th><th>Group</th><th>Current holder</th><th>Status</th></tr></thead><tbody>${DESKS.map(x=>`<tr><td><span class="av" style="height:26px;min-width:26px;font-size:10px;margin-right:8px">${esc(x.av)}</span><b>${esc(x.name)}</b></td><td><small>${esc(x.group)}</small></td>
    <td><input class="hold" id="hold-${x.id}" data-hold="${x.id}" value="${esc(S.holders[x.id]||"")}" placeholder="To be assigned" aria-label="Holder of ${esc(x.name)}"></td>
    <td>${x.kind=="external"?`<button class="btn ${S.extActive?"":"ghost"}" type="button" data-act="ext">${S.extActive?"Active, switch off":"Off, switch on"}</button>`:'<span class="pill p-locked">Active</span>'}</td></tr>`).join("")}</tbody></table></div></div>`)},
-registrar(d,rs){const q=rs.filter(r=>r.st=="registrar");
-  return sec("overview",dhead(d,"Give official endorsement to evidence compiled by IQAC. IQAC then locks it for external validation.")+`<div style="margin-top:16px">`+kpis([[q.length,"Waiting for endorsement"],[q.filter(overdue).length,"Over "+SLA+" days","alert"],[rs.filter(done).length,"Endorsed","ok"],[pct(rs.filter(done).length,rs.length),"University readiness","ok","%"]])+`</div>`)+
-  sec("queue",`<div class="card"><h3>Endorsement queue</h3><p class="sub">Reviewed and compiled by IQAC.</p>${table(q,actBtns(d),{empty:"No records waiting for endorsement."})}</div>`)+
-  sec("insights",`<div class="grid"><div class="card"><h3>Readiness by criterion</h3><p class="sub">Share endorsed.</p>${critBars(rs)}</div><div class="card"><h3>Readiness by institution</h3><p class="sub">Share endorsed.</p>${bars(INST.map(i=>{const x=rs.filter(r=>r.inst==i);return [i,pct(x.filter(done).length,x.length),pct(x.filter(done).length,x.length)+"% of "+x.length]}))}</div></div>`)},
-external(d,rs){
-  if(!S.extActive)return sec("overview",dhead(d,"This desk is switched off. The IQAC Coordinator switches it on during the audit window.")+'<p class="empty" style="margin-top:16px">No access at present.</p>');
-  const all=rs.filter(r=>r.st=="locked"),f=S.exf||{inst:"",crit:""};
-  const list=all.filter(r=>(!f.inst||r.inst==f.inst)&&(!f.crit||r.crit==+f.crit));
-  return sec("overview",dhead(d,"Read-only view of evidence locked by IQAC after the Registrar's endorsement. Select a record to see who approved it and when.")+`<div style="margin-top:16px">`+kpis([[all.length,"Locked records"],[new Set(all.map(r=>r.inst)).size,"of 7 institutions"],[new Set(all.map(r=>r.crit)).size,"of 7 criteria"]])+`</div>`)+
-  sec("locked",`<div class="card"><h3>Locked evidence, ${S.ay}</h3><p class="sub">Filter by institution or criterion.</p><div class="filters">
-   <select class="sel" id="xf-inst" aria-label="Filter by institution"><option value="">All institutions</option>${INST.map(i=>`<option ${f.inst==i?"selected":""}>${i}</option>`).join("")}</select>
-   <select class="sel" id="xf-crit" aria-label="Filter by criterion"><option value="">All criteria</option>${CRIT.map((c,i)=>`<option value="${i+1}" ${f.crit==i+1?"selected":""}>C${i+1} ${esc(c)}</option>`).join("")}</select></div>
-  ${table(list,null,{empty:"No locked records match."})}</div>`)},
-analytics(d,rs){
-  const fr=afRows(rs),nd=fr.reduce((a,r)=>a+r.files.length,0);
-  return sec("overview",dhead(d,"University-wide view of everything submitted by the seven Nodal Officers. This desk can open every record and its documents, and download records and documents, but cannot approve, return or edit.")+`<div style="margin-top:16px">`+kpis([[pct(rs.filter(done).length,rs.length),"Overall readiness","ok","%"],[rs.length,"Evidence records"],[new Set(rs.flatMap(r=>r.sdg)).size,"of 17 SDGs covered"],[rs.filter(overdue).length,"Overdue","alert"]])+`</div>`)+
-  sec("records",`<div class="card"><h3>All records, ${S.ay}</h3><p class="sub">Final records are those endorsed by the Registrar or locked by IQAC. Select a row to open the record and its documents.</p>
-   <div class="filters">
-    <select class="sel" id="af-stage" aria-label="Filter by stage">${[["all","All stages"],["final","Final (endorsed or locked)"],["progress","In progress"],["returned","Returned"]].map(([v,l])=>`<option value="${v}" ${AF.stage==v?"selected":""}>${l}</option>`).join("")}</select>
-    <select class="sel" id="af-inst" aria-label="Filter by institution"><option value="">All institutions</option>${INST.map(i=>`<option ${AF.inst==i?"selected":""}>${i}</option>`).join("")}</select>
-    <select class="sel" id="af-crit" aria-label="Filter by criterion"><option value="">All criteria</option>${CRIT.map((c,i)=>`<option value="${i+1}" ${AF.crit==i+1?"selected":""}>C${i+1} ${esc(c)}</option>`).join("")}</select>
-    <span class="muted" style="align-self:center;font-size:12.5px">${fr.length} record${fr.length==1?"":"s"} · ${nd} document${nd==1?"":"s"}</span></div>
-   ${table(fr,r=>`<button class="btn ghost" type="button" data-act="open" data-id="${esc(r.id)}">${IC.eye} ${r.files.length} doc${r.files.length==1?"":"s"}</button>`,{empty:"No records match these filters."})}</div>`)+
-  sec("download",`<div class="card"><h3>Download</h3><p class="sub">Downloads use the filters above: ${fr.length} record${fr.length==1?"":"s"} and ${nd} document${nd==1?"":"s"} (${esc(afLabel())}, ${S.ay}).</p>
+analytics(d,rs){const q=rs.filter(r=>r.st=="analytics"),shown=applyFL(d,rs),nd=shown.reduce((a,r)=>a+r.files.length,0);
+  return ov(d,"Analyse records validated and scored by the IQAC, then send them to the External Validator. You can open every record and its documents, and download records and documents.",[[q.length,"Validated, to analyse"],[rs.filter(r=>r.st=="locked").length,"Sent to External","ok"],[pct(rs.filter(done).length,rs.length),"Overall validated","ok","%"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
+  sec("queue",`<div class="card"><h3>Validated, to analyse</h3><p class="sub">Send each record to the External Validator, or send it back to the IQAC with a remark.</p>
+   ${q.length?`<div class="bulk"><span>${q.length} record${q.length==1?"":"s"} ready.</span><button class="btn" type="button" data-act="sendall">Send all ${q.length} to External Validator</button></div>`:""}
+   ${table(q,actBtns(d),{empty:"No validated records waiting."})}</div>`)+
+  sec("records",recordsCard(d,rs,`All records, ${S.ay}`,"Every record from all institutions. Filters also set what you download below."))+
+  sec("download",`<div class="card"><h3>Download</h3><p class="sub">Uses the filters above: ${shown.length} record${shown.length==1?"":"s"} and ${nd} document${nd==1?"":"s"} (${esc(flLabel(d))}, ${S.ay}).</p>
    <div class="dlg2">
-    <div class="dlopt"><b>Records spreadsheet</b><small>One row per record, with NAAC, NIRF, SDG tags, status, dates and document names. Opens in Excel.</small><button class="btn" type="button" data-act="csvdl" ${fr.length?"":"disabled"}>${IC.down} Download records (Excel)</button></div>
-    <div class="dlopt"><b>All documents (ZIP)</b><small>Every document, in folders by institution, criterion and record, with the spreadsheet included.</small><button class="btn" type="button" data-act="zip" ${nd?"":"disabled"}>${IC.down} Download all documents</button></div>
+    <div class="dlopt"><b>Records spreadsheet</b><small>One row per record, with metric, NIRF, SDG tags, status, score, reviews, dates and document names. Opens in Excel.</small><button class="btn" type="button" data-act="csvdl" data-scope="desk" ${shown.length?"":"disabled"}>${IC.down} Download records (Excel)</button></div>
+    <div class="dlopt"><b>All documents (ZIP)</b><small>Every document, in folders by institution, criterion and record, with the spreadsheet included.</small><button class="btn" type="button" data-act="zip" data-scope="desk" ${nd?"":"disabled"}>${IC.down} Download all documents</button></div>
    </div><p class="note" id="zipProg" role="status"></p>
-   <p class="note">Downloads work on the GitHub link. The Claude preview link blocks downloads; there, use <button class="btn ghost" type="button" data-act="csv" style="padding:2px 10px;font-size:12px">Copy as CSV</button> instead.</p>
+   <p class="note">Downloads work on the GitHub link. The Claude preview link blocks downloads; there, use <button class="btn ghost" type="button" data-act="csv" data-scope="desk" style="padding:2px 10px;font-size:12px">Copy as CSV</button> instead.</p>
    <textarea id="csvbox" hidden aria-label="CSV data" style="width:100%;min-height:120px;margin-top:10px"></textarea></div>`)+
-  sec("matrix",`<div class="grid"><div class="card full"><h3>Institution and criterion readiness</h3><p class="sub">Endorsed out of submitted.</p>${matrix(rs)}</div><div class="card full"><h3>Where records are now</h3><p class="sub">By stage.</p>${bars(Object.keys(SLABEL).map(k=>{const n=rs.filter(r=>r.st==k).length;return [SLABEL[k],pct(n,rs.length),n+" rec."]}))}</div></div>`)+
-  sec("tags",`<div class="grid"><div class="card"><h3>NIRF parameter tags</h3><p class="sub">Share of records.</p>${bars(NIRF.map(p=>{const x=rs.filter(r=>r.nirf==p.k);return [p.k+" · "+p.n,pct(x.length,rs.length),x.length+" rec."]}))}</div><div class="card"><h3>SDG tags</h3><p class="sub">Records tagged to each goal.</p>${sdgCounts(rs)}</div></div>`)+
-  ""}
+  sec("scores",`<div class="grid"><div class="card"><h3>Average score by criterion</h3><p class="sub">Internal IQAC score, 0 to 4.</p>${scoreBars(CRIT.map((c,i)=>["C"+(i+1)+" "+c,rs.filter(r=>r.crit==i+1)]))}</div><div class="card"><h3>NIRF and SDG</h3><p class="sub">Average score of tagged records.</p>${scoreBars(NIRF.map(p=>[p.k+" · "+p.n,rs.filter(r=>r.nirf==p.k)]))}${scoreBars([["Any SDG",rs.filter(r=>r.sdg.length)]])}</div></div>`)+
+  sec("matrix",`<div class="grid"><div class="card full"><h3>Institution and criterion readiness</h3><p class="sub">Validated out of submitted.</p>${matrix(rs)}</div><div class="card full"><h3>Where records are now</h3><p class="sub">By stage.</p>${bars(Object.keys(SLABEL).map(k=>{const n=rs.filter(r=>r.st==k).length;return [SLABEL[k],pct(n,rs.length),n+" rec."]}))}</div></div>`)},
+external(d,rs){
+  if(!S.extActive)return sec("overview",dhead(d,"This desk is switched off. The IQAC Coordinator / Registrar switches it on during the audit window.")+'<p class="empty" style="margin-top:16px">No access at present.</p>');
+  return ov(d,"Read-only view of evidence validated and scored by the IQAC and sent by Data Analytics. Select a record to see its documents and who approved it when.",[[rs.length,"Final records"],[new Set(rs.map(r=>r.inst)).size,"of 7 institutions"],[new Set(rs.map(r=>r.crit)).size,"of 7 criteria"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
+  sec("records",recordsCard(d,rs,`Final evidence, ${S.ay}`,"Filter by institution, NAAC criterion, Key Indicator and metric, NIRF or SDG."))}
 };
 
 /* ================= Stepper form ================= */
-function blankForm(d){return {inst:d.inst,step:1,editing:null,title:"",dept:"",src:"",recv:isoDate(new Date()),act:"",desc:"",crit:0,ki:"",metric:"",nirf:"",sdg:[],files:[],touchedNirf:false,touchedSdg:false,err:""}}
-const FSTEPS=["Details","NAAC","NIRF and SDG","Files and review"];
+function blankForm(d){return {inst:d.inst,dept:d.name,step:1,editing:null,title:"",recv:isoDate(new Date()),act:"",desc:"",crit:0,ki:"",metric:"",nirf:"",sdg:[],files:[],touchedNirf:false,touchedSdg:false,err:""}}
+const FSTEPS=["Details","NAAC metric","NIRF and SDG","Files and review"];
 function formHTML(){const f=F,today=isoDate(new Date());
   const head=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:14px"><div><h3>${f.editing?"Edit and resubmit":"Submit new evidence"}</h3>${f.editing?`<span class="id">${esc(f.editing)}</span>`:`<p class="sub" style="margin:2px 0 0">Four short steps. Required fields are marked *.</p>`}</div>${f.editing?'<button class="btn ghost" type="button" data-act="cancelEdit">Cancel edit</button>':""}</div>
   <div class="steps">${FSTEPS.map((s,i)=>`<button type="button" class="${i+1<f.step?"done":i+1==f.step?"cur":""}" data-fstep="${i+1}" ${i+1>f.step?"disabled":""}><i></i>${i+1}. ${s}</button>`).join("")}</div>`;
   let body="";
   if(f.step==1)body=`<div class="fstep flds"><h4>What is this evidence?</h4>
-   <label class="fl" for="f-title">Title of evidence *<input id="f-title" data-f="title" maxlength="160" value="${esc(f.title)}" placeholder="e.g. Rural health camp report"></label>
-   <div class="two"><label class="fl" for="f-dept">Department or section *<input id="f-dept" data-f="dept" list="deptlist" value="${esc(f.dept)}"></label>
-   <label class="fl" for="f-src">Received from<input id="f-src" data-f="src" value="${esc(f.src)}" placeholder="e.g. HoD, hard copy"></label></div>
-   <datalist id="deptlist">${DEPTS.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+   <label class="fl" for="f-title">Event or title of evidence *<input id="f-title" data-f="title" maxlength="160" value="${esc(f.title)}" placeholder="e.g. Rural health camp, Kolar"></label>
+   <div class="fl">Department<div class="ro">${esc(f.dept)}</div></div>
    <div class="two"><label class="fl" for="f-recv">Date received *<input id="f-recv" data-f="recv" type="date" max="${today}" value="${esc(f.recv)}"><span class="dd" id="dd-recv">${f.recv?"Recorded as "+fmtD(f.recv):"DD-MM-YYYY"}</span></label>
    <label class="fl" for="f-act">Date of activity<input id="f-act" data-f="act" type="date" max="${today}" value="${esc(f.act)}"><span class="dd" id="dd-act">${f.act?"Recorded as "+fmtD(f.act):"DD-MM-YYYY"}</span></label></div>
    <label class="fl" for="f-desc">Short description<textarea id="f-desc" data-f="desc" maxlength="600">${esc(f.desc)}</textarea></label></div>`;
-  if(f.step==2)body=`<div class="fstep flds"><h4>NAAC criterion *</h4>
+  if(f.step==2)body=`<div class="fstep flds"><h4>1. NAAC criterion *</h4>
    <div class="critg">${CRIT.map((c,i)=>`<button type="button" class="opt" data-fcrit="${i+1}" aria-pressed="${f.crit==i+1}"><span class="k">C${i+1}</span><span>${esc(c)}</span><small>${KI[i+1].length} Key Indicators</small></button>`).join("")}</div>
-   ${f.crit?`<h4 style="margin-top:6px">Key Indicator under C${f.crit} *</h4><div class="kichips">${KI[f.crit].map(([k,n])=>`<button type="button" class="kichip" data-fki="${k}" aria-pressed="${f.ki==k}"><code>${k}</code>${esc(n)}</button>`).join("")}</div>
-   <label class="fl" for="f-metric" style="max-width:320px">AQAR metric number<input id="f-metric" data-f="metric" value="${esc(f.metric)}" placeholder="As in the current AQAR template" maxlength="20"></label>`:'<p class="note">Choose a criterion to see its Key Indicators.</p>'}</div>`;
+   ${f.crit?`<h4 style="margin-top:6px">2. Key Indicator under C${f.crit} *</h4><div class="kichips">${KI[f.crit].map(([k,n])=>`<button type="button" class="kichip" data-fki="${k}" aria-pressed="${f.ki==k}"><code>${k}</code>${esc(n)}</button>`).join("")}</div>`:'<p class="note">Choose a criterion to see its Key Indicators.</p>'}
+   ${f.ki?`<h4 style="margin-top:6px">3. AQAR metric under ${f.ki} *</h4><div class="mpick" role="radiogroup">${(MET[f.ki]||[]).map(([m,n])=>`<button type="button" class="mopt" role="radio" data-fmet="${m}" aria-checked="${f.metric==m}"><code>${m}</code><span>${esc(n)}</span></button>`).join("")}</div>`:""}</div>`;
   if(f.step==3){const sg=SUGGEST[f.crit]||["",[]];body=`<div class="fstep flds"><h4>NIRF parameter</h4>
    <div class="critg">${NIRF.map(p=>`<button type="button" class="opt" data-fnirf="${p.k}" aria-pressed="${f.nirf==p.k}"><span class="k">${p.k}</span><span>${esc(p.n)}</span>${sg[0]==p.k?'<span class="sug">Suggested for C'+f.crit+'</span>':""}</button>`).join("")}
    <button type="button" class="opt" data-fnirf="" aria-pressed="${!f.nirf}"><span class="k">—</span><span>Not a NIRF item</span></button></div>
@@ -952,15 +1070,15 @@ function formHTML(){const f=F,today=isoDate(new Date());
    ${f.files.length?`<ul class="files">${f.files.map((x,i)=>{x=fm(x);return `<li><span>${esc(x.name)} <small class="muted">${fsize(x.size)}${x.sample?" · practice sample":""}</small></span><button type="button" data-frm="${i}" aria-label="Remove ${esc(x.name)}">${IC.x}</button></li>`}).join("")}</ul>`:""}
    <p class="note">PDF or image, up to 25 MB each. Anyone who can see the record can preview and download them.</p>
    <h4 style="margin-top:8px">Check before sending</h4>
-   <dl class="review"><dt>Title</dt><dd>${esc(f.title)}</dd><dt>Department</dt><dd>${esc(f.dept)}</dd><dt>Received</dt><dd>${fmtD(f.recv)}${f.src?" from "+esc(f.src):""}</dd>
-   <dt>NAAC</dt><dd>C${f.crit} ${esc(CRIT[f.crit-1]||"")} · ${esc(f.ki)} ${esc(kiName(f.crit,f.ki))}${f.metric?" · metric "+esc(f.metric):""}</dd>
+   <dl class="review"><dt>Title</dt><dd>${esc(f.title)}</dd><dt>Department</dt><dd>${esc(f.dept)}</dd><dt>Dates</dt><dd>Received ${fmtD(f.recv)}${f.act?" · activity "+fmtD(f.act):""}</dd>
+   <dt>NAAC</dt><dd>C${f.crit} ${esc(CRIT[f.crit-1]||"")}<br>${esc(f.ki)} ${esc(kiName(f.crit,f.ki))}<br><b>${esc(f.metric)}</b> ${esc(metName(f.metric))}</dd>
    <dt>NIRF</dt><dd>${f.nirf?f.nirf+" · "+NIRFN[f.nirf]:"None"}</dd><dt>SDGs</dt><dd>${f.sdg.length?sdgMini({sdg:f.sdg}):"None"}</dd><dt>Documents</dt><dd>${f.files.length?f.files.length+" attached":"None attached"}</dd><dt>Goes to</dt><dd>${esc(f.inst)} Principal / Head</dd></dl></div>`;
   return head+body+`<div class="fnav"><div>${f.step>1?`<button type="button" class="btn ghost" data-act="fback">${IC.back} Back</button>`:""}</div><span class="ferr" role="alert">${esc(f.err)}</span>
    ${f.step<4?`<button type="button" class="btn" data-act="fnext">Next: ${FSTEPS[f.step]} ${IC.arrow}</button>`:`<button type="button" class="btn" data-act="fsubmit">${f.editing?"Resubmit":"Submit"} to Principal / Head ${IC.arrow}</button>`}</div>`}
 function redrawForm(){const h=$("#formHost");if(h){h.innerHTML=formHTML();wireDrop()}}
 function stepError(s){const f=F,today=isoDate(new Date());
-  if(s==1){if(!f.title.trim())return"Enter a title for the evidence.";if(!f.dept.trim())return"Enter the department or section.";if(!f.recv)return"Enter the date you received it.";if(f.recv>today||(f.act&&f.act>today))return"Dates cannot be in the future."}
-  if(s==2){if(!f.crit)return"Choose a NAAC criterion.";if(!f.ki)return"Choose a Key Indicator."}
+  if(s==1){if(!f.title.trim())return"Enter the event or title of the evidence.";if(!f.recv)return"Enter the date you received it.";if(f.recv>today||(f.act&&f.act>today))return"Dates cannot be in the future."}
+  if(s==2){if(!f.crit)return"Choose a NAAC criterion.";if(!f.ki)return"Choose a Key Indicator.";if(!f.metric)return"Choose the AQAR metric."}
   return""}
 function wireDrop(){const z=$("#drop");if(!z)return;
   ["dragenter","dragover"].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.add("over")}));
@@ -969,9 +1087,8 @@ function wireDrop(){const z=$("#drop");if(!z)return;
   $("#f-files").addEventListener("change",e=>addFiles(e.target.files))}
 function addFiles(list){const ok=[],bad=[];
   [...list].forEach(x=>{const t=x.type==="application/pdf"||/^image\//.test(x.type)||/\.(pdf|png|jpe?g|webp|gif)$/i.test(x.name);if(!t||x.size>MAX_FILE)bad.push(x.name);else if(!F.files.some(y=>fm(y).name==x.name))ok.push({name:x.name,type:x.type||"",size:x.size,file:x})});
-  F.files=F.files.concat(ok);redrawForm();
-  if(ok.length)toast(ok.length+" file"+(ok.length>1?"s":"")+" added");
-  if(bad.length)F.err="Not added: "+bad.join(", ")+". Use PDF or image files under 25 MB.",redrawForm()}
+  F.files=F.files.concat(ok);F.err=bad.length?"Not added: "+bad.join(", ")+". Use PDF or image files under 25 MB.":"";redrawForm();
+  if(ok.length)toast(ok.length+" file"+(ok.length>1?"s":"")+" added")}
 let saving=false;
 async function submitForm(){if(saving)return;const d=deskById(S.desk),f=F;const e1=stepError(1)||stepError(2);if(e1){f.err=e1;redrawForm();return}
   saving=true;let failed=0;const stamp=Date.now().toString(36);const nNew=f.files.filter(x=>x.file).length;
@@ -982,11 +1099,11 @@ async function submitForm(){if(saving)return;const d=deskById(S.desk),f=F;const 
     else files.push(fm(x))}
   if(SHARED&&failed){saving=false;f.err=failed+" document(s) could not be uploaded. Check the connection and submit again.";redrawForm();return}
   if(failed)toast("This browser would not store "+failed+" file(s); their names are kept.");
-  const val={title:f.title.trim(),dept:f.dept.trim(),src:f.src.trim(),recv:f.recv,act:f.act,crit:f.crit,ki:f.ki,metric:f.metric.trim(),nirf:f.nirf,sdg:f.sdg.slice().sort((a,b)=>a-b),desc:f.desc.trim(),files};
+  const val={title:f.title.trim(),dept:d.name,recv:f.recv,act:f.act,crit:f.crit,ki:f.ki,metric:f.metric,nirf:f.nirf,sdg:f.sdg.slice().sort((a,b)=>a-b),desc:f.desc.trim(),files};
   let id;const editing=f.editing,ay=S.ay;
   const ok=await mutate(()=>{
-    if(editing){const r=S.recs.find(x=>x.id==editing);if(!r||r.st!="returned")throw Object.assign(new Error(),{user:"This record is no longer waiting for correction."});Object.assign(r,val);r.st="principal";r.hist.push({at:new Date().toISOString(),desk:d.name,act:"Corrected and resubmitted",note:""});id=r.id}
-    else{const r={id:newId(d.inst,ay,val.crit),inst:d.inst,ay,...val,st:"principal",hist:[{at:new Date().toISOString(),desk:d.name,act:"Submitted",note:""}]};S.recs.unshift(r);id=r.id}});
+    if(editing){const r=S.recs.find(x=>x.id==editing);if(!r||r.st!="returned")throw Object.assign(new Error(),{user:"This record is no longer waiting for correction."});Object.assign(r,val);r.st="principal";r.rev={};r.hist.push({at:new Date().toISOString(),desk:d.name,act:"Corrected and resubmitted",note:""});id=r.id}
+    else{const r={id:newId(d.inst,ay,val.crit),inst:d.inst,ay,...val,st:"principal",rev:{},hist:[{at:new Date().toISOString(),desk:d.name,act:"Submitted",note:""}]};S.recs.unshift(r);id=r.id}});
   saving=false;if(!ok)return;
   toast(id+(editing?" resubmitted to the ":" sent to the ")+d.inst+" Principal / Head");
   F=blankForm(d);render(false);travel(0,1,false)}
@@ -998,36 +1115,58 @@ function travel(from,to,ret){if(RM)return;const lis=document.querySelectorAll("#
   const ax=a.left+a.width/2-8,ay=a.top+a.height/2-8,bx=b.left+b.width/2-8,by=b.top+b.height/2-8;
   dot.animate([{transform:`translate(${ax}px,${ay}px) scale(.5)`,opacity:0},{transform:`translate(${ax}px,${ay}px) scale(1)`,opacity:1,offset:.15},{transform:`translate(${(ax+bx)/2}px,${Math.min(ay,by)-30}px)`,offset:.55},{transform:`translate(${bx}px,${by}px) scale(1)`,opacity:1,offset:.9},{transform:`translate(${bx}px,${by}px) scale(.4)`,opacity:0}],{duration:950,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>{dot.remove();lis[to].classList.remove("bump");void lis[to].offsetWidth;lis[to].classList.add("bump")}}
 
-/* ================= Drawer, action dialog, palette ================= */
-function openDetail(id){const r=S.recs.find(x=>x.id==id);if(!r)return;["dlg","pal"].forEach(k=>{if($("#"+k).open)$("#"+k).close()});
+/* ================= Drawer, action dialogs, palette ================= */
+function openDetail(id){const r=S.recs.find(x=>x.id==id);if(!r)return;["dlg","pal"].forEach(k=>{if($("#"+k).open)$("#"+k).close()});const rv=r.rev||{};
   $("#drawer").innerHTML=`<div class="dh"><div><span class="id">${esc(r.id)}</span><h3 id="drT" style="font-size:19px;margin:4px 0 8px">${esc(r.title)}</h3>${pill(r)}${tracker(r)}</div><button class="x" data-act="closeDrawer" aria-label="Close">${IC.x}</button></div>
-  <div class="db"><dl class="kv"><dt>Institution</dt><dd>${r.inst}</dd><dt>Department or section</dt><dd>${esc(r.dept)}</dd><dt>Received from</dt><dd>${esc(r.src)||"—"}</dd>
+  <div class="db">${r.score!=null?`<div class="scorebox">${scoreChip(r.score,1)}<div><b>Internal IQAC score: ${SCORE[r.score]}</b>${r.scoreNote?`<q>${esc(r.scoreNote)}</q>`:""}<small>IQAC Coordinator / Registrar${r.scoredAt?", "+fmtD(r.scoredAt):""}</small></div></div>`:""}
+   <dl class="kv"><dt>Institution</dt><dd>${r.inst}</dd><dt>Department</dt><dd>${esc(r.dept)}</dd>
    <dt>Date received</dt><dd>${fmtD(r.recv)}</dd><dt>Date of activity</dt><dd>${fmtD(r.act)}</dd><dt>Academic year</dt><dd>${r.ay}</dd>
-   <dt>NAAC</dt><dd>C${r.crit} ${esc(CRIT[r.crit-1])}<br>${esc(r.ki)} ${esc(kiName(r.crit,r.ki))}${r.metric?"<br>Metric "+esc(r.metric):"<br><span class='muted'>Metric not entered</span>"}</dd>
-   <dt>NIRF</dt><dd>${r.nirf?r.nirf+" · "+NIRFN[r.nirf]:"None"}</dd><dt>SDGs</dt><dd>${sdgMini(r)}</dd>
+   <dt>NAAC</dt><dd>C${r.crit} ${esc(CRIT[r.crit-1])}<br>${esc(r.ki)} ${esc(kiName(r.crit,r.ki))}<br><b>${esc(r.metric)}</b> ${esc(metName(r.metric))}</dd>
+   <dt>NIRF</dt><dd>${r.nirf?r.nirf+" · "+NIRFN[r.nirf]:"None"}${rv.nirf?`<br><small class="${rv.nirf.ok?"okt":"badt"}">NIRF Coordinator: ${rv.nirf.ok?"tag confirmed":"tag needs change"}${rv.nirf.note?" — "+esc(rv.nirf.note):""}</small>`:""}</dd>
+   <dt>SDGs</dt><dd>${sdgMini(r)}${rv.sdg?`<small class="${rv.sdg.ok?"okt":"badt"}">SDG Coordinator: ${rv.sdg.ok?"tags confirmed":"tags need change"}${rv.sdg.note?" — "+esc(rv.sdg.note):""}</small>`:""}</dd>
    <dt>Description</dt><dd>${esc(r.desc)||"—"}</dd></dl>
    <h4 style="font-size:14px;margin-bottom:10px">Documents</h4>${docList(r)}
-   <h4 style="font-size:14px;margin:22px 0 12px">Audit trail</h4><ol class="tl">${r.hist.map((h,i)=>`<li style="--i:${i}" class="${h.act=="Returned"?"r":""}"><b>${esc(h.act)}</b> by ${esc(h.desk)}<small>${fmtDT(h.at)}</small>${h.note?`<q>${esc(h.note)}</q>`:""}</li>`).join("")}</ol></div>`;
+   <h4 style="font-size:14px;margin:22px 0 12px">Audit trail</h4><ol class="tl">${r.hist.map((h,i)=>`<li style="--i:${i}" class="${/Returned|back/.test(h.act)?"r":""}"><b>${esc(h.act)}</b> by ${esc(h.desk)}<small>${fmtDT(h.at)}</small>${h.note?`<q>${esc(h.note)}</q>`:""}</li>`).join("")}</ol></div>`;
   $("#drawer").showModal()}
-function openAction(id,kind){const r=S.recs.find(x=>x.id==id),d=deskById(S.desk),isRet=kind=="ret";
-  $("#dlg").innerHTML=`<form id="af"><div class="dh"><div><span class="id">${esc(r.id)}</span><h3 id="dlgT" style="font-size:19px;margin-top:4px">${isRet?"Return to "+r.inst+" Nodal Officer":esc(NEXT[d.kind][1])}</h3><p class="muted" style="margin:4px 0 0">${esc(r.title)}</p></div><button class="x" type="button" data-act="close" aria-label="Close">${IC.x}</button></div>
-  <div class="db"><label class="fl" for="a-note">${isRet?"Reason for return, required. Say exactly what to fix.":"Remark, optional"}<textarea id="a-note" rows="4" maxlength="500"></textarea></label><p class="ferr" id="a-msg" role="alert"></p></div>
-  <div class="df"><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn ${isRet?"bad":""}" type="submit">${isRet?"Return record":esc(NEXT[d.kind][1])}</button></div></form>`;
-  $("#dlg").showModal();$("#a-note").focus();
+function openAction(id,kind){const r=S.recs.find(x=>x.id==id),d=deskById(S.desk),isRet=kind=="ret",scoring=d.kind=="iqac"&&!isRet,an=d.kind=="analytics";
+  const title=isRet?(an?"Send back to IQAC / Registrar":"Return to "+r.inst+" Nodal Officer"):NEXT[d.kind][1];
+  const rv=r.rev||{};
+  $("#dlg").innerHTML=`<form id="af"><div class="dh"><div><span class="id">${esc(r.id)} · ${esc(r.metric)}</span><h3 id="dlgT" style="font-size:19px;margin-top:4px">${esc(title)}</h3><p class="muted" style="margin:4px 0 0">${esc(r.title)}</p></div><button class="x" type="button" data-act="close" aria-label="Close">${IC.x}</button></div>
+  <div class="db">${scoring?`<fieldset class="scopick"><legend>Internal IQAC score *</legend>${SCORE.map((l,i)=>`<label><input type="radio" name="score" value="${i}" ${r.score==i?"checked":""}><span><b>${i}</b>${l}</span></label>`).join("")}</fieldset>
+    ${(rv.sdg&&!rv.sdg.ok)||(rv.nirf&&!rv.nirf.ok)?`<p class="note" style="color:var(--amber)">${IC.warn} ${[rv.sdg&&!rv.sdg.ok?"SDG Coordinator says tags need change"+(rv.sdg.note?": "+esc(rv.sdg.note):""):"",rv.nirf&&!rv.nirf.ok?"NIRF Coordinator says the tag needs change"+(rv.nirf.note?": "+esc(rv.nirf.note):""):""].filter(Boolean).join(". ")}</p>`:""}`:""}
+   <label class="fl" for="a-note">${isRet?"Reason, required. Say exactly what to fix.":scoring?"Remark on the evidence, optional":"Remark, optional"}<textarea id="a-note" rows="4" maxlength="500"></textarea></label><p class="ferr" id="a-msg" role="alert"></p></div>
+  <div class="df"><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn ${isRet?"bad":""}" type="submit">${esc(isRet?(an?"Send back to IQAC":"Return record"):title)}</button></div></form>`;
+  $("#dlg").showModal();(scoring?$('#af input[name="score"]'):$("#a-note")).focus();
   $("#af").addEventListener("submit",async e=>{e.preventDefault();const note=$("#a-note").value.trim(),btn=e.target.querySelector('[type="submit"]');
-    if(isRet&&note.length<10){$("#a-msg").textContent="Write at least 10 characters so the Nodal Officer knows what to fix.";return}
+    const sc=scoring?($('#af input[name="score"]:checked')||{}).value:null;
+    if(scoring&&sc==null){$("#a-msg").textContent="Choose a score from 0 to 4.";return}
+    if(isRet&&note.length<10){$("#a-msg").textContent="Write at least 10 characters so the next desk knows what to fix.";return}
     if(btn.disabled)return;btn.disabled=true;let from=0,st="";
     const ok=await mutate(()=>{const x=S.recs.find(y=>y.id==id);if(!x||x.st!=QUEUE[d.kind])throw Object.assign(new Error(),{user:"This record has already moved on."});
-      from=POS[x.st];
-      if(isRet){x.st="returned";x.hist.push({at:new Date().toISOString(),desk:d.name,act:"Returned",note})}
-      else{x.st=NEXT[d.kind][0];x.hist.push({at:new Date().toISOString(),desk:d.name,act:NEXT[d.kind][2],note})}st=x.st});
+      from=POS[x.st];const at=new Date().toISOString();
+      if(isRet&&an){x.st="iqac";x.hist.push({at,desk:d.name,act:"Sent back to IQAC",note})}
+      else if(isRet){x.st="returned";x.hist.push({at,desk:d.name,act:"Returned",note})}
+      else if(scoring){x.score=+sc;x.scoreNote=note;x.scoredAt=at;x.st="analytics";x.hist.push({at,desk:d.name,act:"Validated and scored",note:"Score "+sc+" ("+SCORE[+sc]+")."+(note?" "+note:"")})}
+      else{x.st=NEXT[d.kind][0];x.hist.push({at,desk:d.name,act:NEXT[d.kind][2],note})}st=x.st});
     if($("#dlg").open)$("#dlg").close();if(!ok)return;
-    toast(r.id+(isRet?" returned to the "+r.inst+" Nodal Officer":" "+SLABEL[st].toLowerCase()));render(false);travel(from,isRet?0:Math.min(5,POS[st]),isRet)})}
+    toast(r.id+" "+SLABEL[st].toLowerCase());render(false);travel(from,POS[st],isRet)})}
+function openReview(id){const r=S.recs.find(x=>x.id==id),d=deskById(S.desk),k=d.kind,cur=(r.rev||{})[k];
+  $("#dlg").innerHTML=`<form id="rf"><div class="dh"><div><span class="id">${esc(r.id)} · ${esc(r.metric)}</span><h3 id="dlgT" style="font-size:19px;margin-top:4px">Review ${k=="sdg"?"SDG tags":"NIRF tag"}</h3><p class="muted" style="margin:4px 0 0">${esc(r.title)}</p></div><button class="x" type="button" data-act="close" aria-label="Close">${IC.x}</button></div>
+  <div class="db"><div style="margin-bottom:12px">${k=="sdg"?sdgMini(r)+`<small class="muted">${r.sdg.map(g=>"SDG "+g+" "+SDG[g-1]).join("; ")}</small>`:`<b>${r.nirf}</b> ${esc(NIRFN[r.nirf]||"")}`}</div>
+   <fieldset class="scopick two2"><legend>Your review *</legend><label><input type="radio" name="ok" value="1" ${cur&&cur.ok?"checked":""}><span><b>✓</b>Tags are correct</span></label><label><input type="radio" name="ok" value="0" ${cur&&!cur.ok?"checked":""}><span><b>!</b>Tags need change</span></label></fieldset>
+   <label class="fl" for="r-note">Remark for the IQAC (required if tags need change)<textarea id="r-note" rows="3" maxlength="400">${esc(cur?cur.note:"")}</textarea></label><p class="ferr" id="r-msg" role="alert"></p>
+   <p class="note">Your review does not hold up the record. The IQAC Coordinator / Registrar sees it when validating.</p></div>
+  <div class="df"><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save review</button></div></form>`;
+  $("#dlg").showModal();
+  $("#rf").addEventListener("submit",async e=>{e.preventDefault();const v=($('#rf input[name="ok"]:checked')||{}).value,note=$("#r-note").value.trim();
+    if(v==null){$("#r-msg").textContent="Choose whether the tags are correct.";return}if(v=="0"&&note.length<5){$("#r-msg").textContent="Say what should change.";return}
+    const ok=await mutate(()=>{const x=S.recs.find(y=>y.id==id);if(!x)throw Object.assign(new Error(),{user:"Record not found."});x.rev=x.rev||{};x.rev[k]={ok:v=="1",note,at:new Date().toISOString()};x.hist.push({at:x.rev[k].at,desk:d.name,act:k.toUpperCase()+" tags "+(v=="1"?"confirmed":"need change"),note})});
+    if($("#dlg").open)$("#dlg").close();if(ok){toast("Review saved for "+r.id);render(false)}})}
 let palHL=0,palList=[];
 function palSearch(){const q=$("#palq").value.trim().toLowerCase(),d=deskById(S.desk);
-  const base=(d.kind=="external"?scoped(d).filter(r=>r.st=="locked"):scoped(d));
-  palList=(q?base.filter(r=>(r.id+" "+r.title+" "+r.dept+" "+r.inst+" C"+r.crit+" "+r.ki).toLowerCase().includes(q)):base).slice(0,10);palHL=0;drawPal(q)}
-function drawPal(q){$("#palr").innerHTML=`<li class="ph">${q?"Matching records":"Recent records at "+esc(deskById(S.desk).name)}</li>`+(palList.length?palList.map((r,i)=>`<li><button type="button" class="${i==palHL?"hl":""}" data-open="${esc(r.id)}"><b>${esc(r.title)}</b><small>${esc(r.id)} · ${r.inst} · C${r.crit} · ${SLABEL[r.st]}</small></button></li>`).join(""):'<li class="empty" style="margin:8px">No records match.</li>')}
+  const base=scoped(d);
+  palList=(q?base.filter(r=>(r.id+" "+r.title+" "+r.dept+" "+r.inst+" C"+r.crit+" "+r.ki+" "+r.metric).toLowerCase().includes(q)):base).slice(0,10);palHL=0;drawPal(q)}
+function drawPal(q){$("#palr").innerHTML=`<li class="ph">${q?"Matching records":"Recent records at "+esc(deskById(S.desk).name)}</li>`+(palList.length?palList.map((r,i)=>`<li><button type="button" class="${i==palHL?"hl":""}" data-open="${esc(r.id)}"><b>${esc(r.title)}</b><small>${esc(r.id)} · ${r.inst} · ${esc(r.metric)} · ${SLABEL[r.st]}</small></button></li>`).join(""):'<li class="empty" style="margin:8px">No records match.</li>')}
 function openPal(){$("#palq").value="";palSearch();$("#pal").showModal();$("#palq").focus()}
 
 /* ================= Render & routing ================= */
@@ -1040,7 +1179,7 @@ function observe(){if(io)io.disconnect();
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add("in");else io.observe(e)});
   if(spy)spy.disconnect();const secs=document.querySelectorAll(".dsec");if(!secs.length)return;
-  spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll(".snav button").forEach(b=>b.classList.toggle("on",b.dataset.scroll==id))}})},{rootMargin:"-30% 0px -60% 0px"});
+  spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll(".snav button[data-scroll]").forEach(b=>b.classList.toggle("on",b.dataset.scroll==id))}})},{rootMargin:"-30% 0px -60% 0px"});
   secs.forEach(s=>spy.observe(s))}
 function deskChip(){const d=deskById(S.desk);$("#deskchip").innerHTML=`<span class="av">${esc(d.av)}</span><span class="t">${esc(d.name)}</span>${IC.caret}`}
 function themeIcon(){const t=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");$("#theme").innerHTML=t=="dark"?IC.sun:IC.moon}
@@ -1055,8 +1194,6 @@ function render(enter=true){
   if(enter){void m.offsetWidth;m.classList.add("enter");countUp(m)}else window.scrollTo(0,y);
   wireDrop();observe();
   const ay=$("#ay");if(ay)ay.addEventListener("change",e=>{S.ay=e.target.value;F=null;save();render(false)});
-  ["inst","crit"].forEach(k=>{const el=$("#xf-"+k);if(el)el.addEventListener("change",()=>{S.exf=S.exf||{};S.exf[k]=el.value;render(false)})});
-  ["stage","inst","crit"].forEach(k=>{const el=$("#af-"+k);if(el)el.addEventListener("change",()=>{AF[k]=el.value;render(false);const s=$("#s-records");if(s)s.scrollIntoView({block:"start"})})});
 }
 function swap(fn){if(document.startViewTransition&&!RM&&!document.hidden){try{const t=document.startViewTransition(fn);[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p&&p.catch(()=>{}))}catch(e){fn()}}else fn()}
 function route(){const h=location.hash.slice(1);
@@ -1067,10 +1204,11 @@ function route(){const h=location.hash.slice(1);
 function go(r){const h=r=="frameworks"?XTAB:r;if(location.hash.slice(1)==h)route();else location.hash=h}
 
 /* ================= Events ================= */
+let sendArm=0;
 document.addEventListener("click",e=>{
   const t=e.target;
   const g=t.closest("[data-go]");if(g){go(g.dataset.go);return}
-  const x=t.closest("[data-x]");if(x){XTAB=x.dataset.x;if(ROUTE=="frameworks"){history.replaceState(null,"","#"+XTAB);document.querySelectorAll(".xtab").forEach(b=>b.setAttribute("aria-selected",b.dataset.x==XTAB));const p=$("#xp");p.setAttribute("aria-labelledby","xt-"+XTAB);swap(()=>{p.innerHTML=panel();p.classList.remove("enter");void p.offsetWidth;p.classList.add("enter")})}else go("frameworks");return}
+  const x=t.closest("[data-x]");if(x){XTAB=x.dataset.x;if(ROUTE=="frameworks"&&$("#xp")){history.replaceState(null,"","#"+XTAB);document.querySelectorAll(".xtab").forEach(b=>b.setAttribute("aria-selected",b.dataset.x==XTAB));const p=$("#xp");p.setAttribute("aria-labelledby","xt-"+XTAB);swap(()=>{p.innerHTML=panel();p.classList.remove("enter");void p.offsetWidth;p.classList.add("enter")})}else go("frameworks");return}
   const cr=t.closest("[data-crit]");if(cr){S.openCrit=+cr.dataset.crit;XTAB="naac";go("frameworks");return}
   const chb=t.closest("[data-ch]");if(chb){CH=+chb.dataset.ch;redrawChoosers();return}
   const dk=t.closest("[data-desk]");if(dk){S.desk=dk.dataset.desk;F=null;save();if($("#deskDlg").open)$("#deskDlg").close();toast("Signed in as "+deskById(S.desk).name);if(ROUTE=="desk")swap(()=>{render(true);scrollTo({top:0})});else go("desk");return}
@@ -1078,8 +1216,9 @@ document.addEventListener("click",e=>{
   const sg=t.closest("[data-sdg]");if(sg){openSdg(+sg.dataset.sdg);return}
   if(F){
     const fs=t.closest("[data-fstep]");if(fs&&!fs.disabled){F.step=+fs.dataset.fstep;F.err="";redrawForm();return}
-    const fc=t.closest("[data-fcrit]");if(fc){const c=+fc.dataset.fcrit;if(F.crit!=c){F.crit=c;F.ki="";const s=SUGGEST[c];if(!F.touchedNirf)F.nirf=s[0];if(!F.touchedSdg)F.sdg=s[1].slice()}F.err="";redrawForm();return}
-    const fk=t.closest("[data-fki]");if(fk){F.ki=fk.dataset.fki;F.err="";redrawForm();return}
+    const fc=t.closest("[data-fcrit]");if(fc){const c=+fc.dataset.fcrit;if(F.crit!=c){F.crit=c;F.ki="";F.metric="";const s=SUGGEST[c];if(!F.touchedNirf)F.nirf=s[0];if(!F.touchedSdg)F.sdg=s[1].slice()}F.err="";redrawForm();return}
+    const fk=t.closest("[data-fki]");if(fk){if(F.ki!=fk.dataset.fki){F.ki=fk.dataset.fki;F.metric=""}F.err="";redrawForm();return}
+    const fmt=t.closest("[data-fmet]");if(fmt){F.metric=fmt.dataset.fmet;F.err="";redrawForm();return}
     const fn=t.closest("[data-fnirf]");if(fn){F.nirf=fn.dataset.fnirf;F.touchedNirf=true;redrawForm();return}
     const fg=t.closest("[data-fsdg]");if(fg){const n=+fg.dataset.fsdg;F.touchedSdg=true;F.sdg=F.sdg.includes(n)?F.sdg.filter(v=>v!=n):[...F.sdg,n];redrawForm();return}
     const fr=t.closest("[data-frm]");if(fr){F.files.splice(+fr.dataset.frm,1);redrawForm();return}
@@ -1097,22 +1236,27 @@ document.addEventListener("click",e=>{
     if(a=="vdl"){const r=S.recs.find(x=>x.id==VW.id);downloadFile(r.files[VW.i]);return}
     if(a=="vclose"){$("#viewer").close();return}
     if(a=="fwd"||a=="ret"){openAction(id,a);return}
+    if(a=="rev"){openReview(id);return}
     if(a=="fnext"){const er=stepError(F.step);F.err=er;if(!er)F.step++;redrawForm();const fc=$("#formCard");if(fc&&fc.getBoundingClientRect().top<70)fc.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
     if(a=="fback"){F.step--;F.err="";redrawForm();return}
     if(a=="fsubmit"){submitForm();return}
-    if(a=="edit"){const r=S.recs.find(x=>x.id==id);F={...blankForm(deskById(S.desk)),editing:id,title:r.title,dept:r.dept,src:r.src,recv:r.recv,act:r.act,desc:r.desc,crit:r.crit,ki:r.ki,metric:r.metric,nirf:r.nirf,sdg:r.sdg.slice(),files:r.files.slice(),touchedNirf:true,touchedSdg:true};redrawForm();$("#formCard").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
+    if(a=="edit"){const r=S.recs.find(x=>x.id==id);F={...blankForm(deskById(S.desk)),editing:id,title:r.title,recv:r.recv,act:r.act,desc:r.desc,crit:r.crit,ki:r.ki,metric:r.metric,nirf:r.nirf,sdg:r.sdg.slice(),files:r.files.slice(),touchedNirf:true,touchedSdg:true};redrawForm();$("#formCard").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
     if(a=="cancelEdit"){F=blankForm(deskById(S.desk));redrawForm();return}
+    if(a=="flclear"){const f=fl(deskById(S.desk));Object.keys(f).forEach(k=>f[k]="");render(false);return}
     if(a=="ext"){const want=!S.extActive;mutate(()=>{S.extActive=want}).then(ok=>{if(ok){toast("External Validator desk switched "+(want?"on":"off"));render(false)}});return}
-    if(a=="lock"){b.disabled=true;let n=0;const ay=S.ay;mutate(()=>{n=0;const at=new Date().toISOString();S.recs.forEach(r=>{if(r.ay==ay&&r.st=="endorsed"){r.st="locked";r.hist.push({at,desk:"IQAC Coordinator",act:"Locked for external validation",note:""});n++}})}).then(ok=>{if(ok){toast(n+" records locked for "+ay);render(false)}});return}
-    if(a=="csv"){copyCsv();return}
-    if(a=="csvdl"){dlCsv();return}
-    if(a=="zip"){dlZip(b);return}
+    if(a=="sendall"){if(!sendArm){sendArm=1;b.textContent="Click again to confirm";setTimeout(()=>{sendArm=0;if(b.isConnected)render(false)},4000);return}
+      sendArm=0;b.disabled=true;let n=0;const ay=S.ay,d=deskById(S.desk);mutate(()=>{n=0;const at=new Date().toISOString();S.recs.forEach(r=>{if(r.ay==ay&&r.st=="analytics"){r.st="locked";r.hist.push({at,desk:d.name,act:"Sent to External Validator",note:""});n++}})}).then(ok=>{if(ok){toast(n+" records sent to the External Validator");render(false);travel(4,5,false)}});return}
+    if(a=="csv"){copyCsv(b.dataset.scope);return}
+    if(a=="csvdl"){dlCsv(b.dataset.scope);return}
+    if(a=="zip"){dlZip(b,b.dataset.scope);return}
     if(a=="open"){openDetail(id);return}
     return}
   const row=t.closest("[data-open]");if(row&&!t.closest("input,select,textarea"))openDetail(row.dataset.open);
 });
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.f;if(k&&F){F[k]=e.target.value;const dd=$("#dd-"+k);if(dd)dd.textContent=F[k]?"Recorded as "+fmtD(F[k]):"DD-MM-YYYY"}});
-document.addEventListener("change",e=>{const h=e.target.dataset&&e.target.dataset.hold;if(h){const v=e.target.value.trim();mutate(()=>{S.holders[h]=v}).then(ok=>{if(ok)toast("Holder saved for "+deskById(h).name)})}});
+document.addEventListener("change",e=>{const ds=e.target.dataset||{};
+  if(ds.hold){const h=ds.hold,v=e.target.value.trim();mutate(()=>{S.holders[h]=v}).then(ok=>{if(ok)toast("Holder saved for "+deskById(h).name)});return}
+  if(ds.fl){const f=fl(deskById(S.desk)),k=ds.fl;f[k]=e.target.value;if(k=="crit"){f.ki="";f.met=""}if(k=="ki")f.met="";render(false);const s=$("#s-records");if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:"start"})}});
 document.addEventListener("keydown",e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=="k"){e.preventDefault();openPal();return}
   if(e.key=="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector("dialog[open]")){e.preventDefault();openPal();return}
@@ -1132,19 +1276,18 @@ $("#reset").addEventListener("click",e=>{if(!resetArm){resetArm=1;e.target.textC
   resetArm=0;e.target.textContent="Reset practice data";const keep={desk:S.desk,ay:S.ay};
   if(!SHARED){try{localStorage.removeItem(KEY)}catch(x){}}
   mutate(()=>{seed();Object.assign(S,keep)}).then(ok=>{if(ok){F=null;toast(SHARED?"Shared demo reset for everyone":"Practice data reset");render(true)}})});
-/* ================= Data Analytics: filters and downloads ================= */
-let AF={stage:"all",inst:"",crit:""};
-function afRows(rs){return rs.filter(r=>(AF.stage=="all"||(AF.stage=="final"?done(r):AF.stage=="progress"?inFlow(r):r.st=="returned"))&&(!AF.inst||r.inst==AF.inst)&&(!AF.crit||r.crit==+AF.crit))}
-function afLabel(){return [{all:"all stages",final:"final records",progress:"in progress",returned:"returned"}[AF.stage],AF.inst||"all institutions",AF.crit?"C"+AF.crit:"all criteria"].join(", ")}
-const dlRows=()=>{const d=deskById(S.desk),rs=scoped(d);return d.kind=="analytics"?afRows(rs):rs};
+
+/* ================= Downloads ================= */
+function dlRows(scope){const d=deskById(S.desk),rs=scoped(d);if(d.kind=="external"&&!S.extActive)return[];return scope=="fw"?rs:applyFL(d,rs)}
+const dlLabel=scope=>scope=="fw"?"my records":flLabel(deskById(S.desk));
 const safe=s=>String(s).replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim().slice(0,120);
 const today=()=>fmtD(isoDate(new Date()));
-function csvText(rs){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-  return [["Record","Institution","Academic year","Department","Title","NAAC criterion","Key Indicator","AQAR metric","NIRF","SDGs","Status","Date received","Date of activity","Received from","Last action","Last action by","Last action date","Documents"].map(q).join(",")]
-   .concat(rs.map(r=>{const h=r.hist[r.hist.length-1];return [r.id,r.inst,r.ay,r.dept,r.title,"C"+r.crit+" "+CRIT[r.crit-1],r.ki+" "+kiName(r.crit,r.ki),r.metric,r.nirf,r.sdg.map(g=>"SDG "+g).join("; "),SLABEL[r.st],fmtD(r.recv),fmtD(r.act),r.src,h.act,h.desk,fmtD(h.at),r.files.map(f=>fm(f).name).join("; ")].map(q).join(",")})).join("\r\n")}
+function csvText(rs){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',rv=(r,k)=>{const v=(r.rev||{})[k];return v?(v.ok?"Confirmed":"Needs change")+(v.note?": "+v.note:""):""};
+  return [["Record","Institution","Academic year","Department","Title","NAAC criterion","Key Indicator","Metric","Metric title","NIRF","SDGs","Status","IQAC score (0-4)","Score level","Score remark","SDG review","NIRF review","Date received","Date of activity","Last action","Last action by","Last action date","Documents"].map(q).join(",")]
+   .concat(rs.map(r=>{const h=r.hist[r.hist.length-1];return [r.id,r.inst,r.ay,r.dept,r.title,"C"+r.crit+" "+CRIT[r.crit-1],r.ki+" "+kiName(r.crit,r.ki),r.metric,metName(r.metric),r.nirf,r.sdg.map(g=>"SDG "+g).join("; "),SLABEL[r.st],r.score??"",r.score!=null?SCORE[r.score]:"",r.scoreNote||"",rv(r,"sdg"),rv(r,"nirf"),fmtD(r.recv),fmtD(r.act),h.act,h.desk,fmtD(h.at),r.files.map(f=>fm(f).name).join("; ")].map(q).join(",")})).join("\r\n")}
 function saveBlob(b,name){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
-const dlName=ext=>`IQAC-SDUAHER_${S.ay}_${safe(afLabel()).replace(/, /g,"_").replace(/ /g,"-")}_${today()}.${ext}`;
-function dlCsv(){const rs=dlRows();saveBlob(new Blob(["﻿"+csvText(rs)],{type:"text/csv;charset=utf-8"}),dlName("csv"));toast(rs.length+" records downloaded")}
+const dlName=(ext,scope)=>`IQAC-SDUAHER_${safe(deskById(S.desk).name).replace(/ \/ /g,"-").replace(/ /g,"-")}_${S.ay}_${safe(dlLabel(scope)).replace(/, /g,"_").replace(/ /g,"-")}_${today()}.${ext}`;
+function dlCsv(scope){const rs=dlRows(scope);saveBlob(new Blob(["\ufeff"+csvText(rs)],{type:"text/csv;charset=utf-8"}),dlName("csv",scope));toast(rs.length+" records downloaded")}
 let JSZIP_P=null,SAMPLE_BLOB=null;
 function loadZip(){return JSZIP_P||(JSZIP_P=new Promise((res,rej)=>{if(window.JSZip)return res(window.JSZip);const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";s.onload=()=>res(window.JSZip);s.onerror=()=>{JSZIP_P=null;rej(new Error("zip"))};document.head.append(s)}))}
 async function fileBlob(f){f=fm(f);try{
@@ -1152,19 +1295,19 @@ async function fileBlob(f){f=fm(f);try{
   if(f.path){const r=await fetch(`${SB_URL}/storage/v1/object/public/${BUCKET}/${f.path.split("/").map(encodeURIComponent).join("/")}`);return r.ok?await r.blob():null}
   if(f.key)return await FDB.get(f.key)}catch(e){}return null}
 const setProg=t=>{const p=$("#zipProg");if(p)p.textContent=t};
-async function dlZip(btn){const rs=dlRows();let JSZip;
+async function dlZip(btn,scope){const rs=dlRows(scope);let JSZip;
   try{JSZip=await loadZip()}catch(e){toast("The ZIP tool could not load. Check the internet connection.");return}
-  btn.disabled=true;saving=true;try{const zip=new JSZip(),root=dlName("zip").replace(/\.zip$/,""),top=zip.folder(root);
-  top.file("records.csv","﻿"+csvText(rs));const all=rs.flatMap(r=>r.files.map(f=>[r,fm(f)]));const missing=[];let n=0;
+  btn.disabled=true;saving=true;try{const zip=new JSZip(),root=dlName("zip",scope).replace(/\.zip$/,""),top=zip.folder(root);
+  top.file("records.csv","\ufeff"+csvText(rs));const all=rs.flatMap(r=>r.files.map(f=>[r,fm(f)]));const missing=[];let n=0;
   for(const [r,f] of all){n++;setProg(`Adding document ${n} of ${all.length}…`);const b=await fileBlob(f);
-    if(b)top.file(`documents/${r.inst}/C${r.crit} ${safe(CRIT[r.crit-1])}/${safe(r.id)} ${safe(r.title).slice(0,60)}/${safe(f.name)}`,b);else missing.push(r.id+"  "+f.name)}
+    if(b)top.file(`documents/${r.inst}/C${r.crit} ${safe(CRIT[r.crit-1])}/${safe(r.metric)}/${safe(r.id)} ${safe(r.title).slice(0,60)}/${safe(f.name)}`,b);else missing.push(r.id+"  "+f.name)}
   if(missing.length)top.file("missing-documents.txt","These documents could not be fetched (for example, saved only on the uploader's computer):\r\n\r\n"+missing.join("\r\n"));
   setProg("Packing the ZIP file…");
   const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE"});saveBlob(blob,root+".zip");
   setProg(`Downloaded ${rs.length} records and ${all.length-missing.length} documents${missing.length?`; ${missing.length} could not be fetched (listed inside the ZIP)`:""}.`);toast("ZIP downloaded")
   }catch(e){setProg("The ZIP could not be made. Please try again.")}finally{saving=false;btn.disabled=false}}
-function copyCsv(){const txt=csvText(dlRows()),box=$("#csvbox");
-  navigator.clipboard.writeText(txt).then(()=>toast(dlRows().length+" records copied. Paste into Excel.")).catch(()=>{box.hidden=false;box.value=txt;box.select();toast("Copy blocked here. The CSV is selected below; press Ctrl+C.")})}
+function copyCsv(scope){const rows=dlRows(scope),txt=csvText(rows),box=$("#csvbox");
+  navigator.clipboard.writeText(txt).then(()=>toast(rows.length+" records copied. Paste into Excel.")).catch(()=>{if(box){box.hidden=false;box.value=txt;box.select()}toast("Copy blocked here. The CSV is selected below; press Ctrl+C.")})}
 boot();
 if(document.fonts)document.fonts.ready.then(moveNavPill);
 </script>
