@@ -663,7 +663,7 @@ tr.picked{background:var(--brand-t)}
    <li><a href="https://sduaher.ac.in/minutes-of-iqac-meetings.html" target="_blank" rel="noopener">Minutes of IQAC meetings</a></li>
    <li>IQAC email: <span style="user-select:all;color:#C9D6F6">iqac@sduaher.ac.in</span></li></ul></div>
   <div><h4>About this prototype</h4>
-   <p>Version 8. Every submitted record is demo data, marked Demo. Only the NAAC criteria, Key Indicators and metric names follow SDUAHER's AQAR 2024-25 (NAAC Health Sciences University format); its evidence links appear separately under Previous years on the Frameworks page.</p>
+   <p>Version 9. Every submitted record is demo data, marked Demo. Only the NAAC criteria, Key Indicators and metric names follow SDUAHER's AQAR 2024-25 (NAAC Health Sciences University format); its evidence links appear separately under Previous years on the Frameworks page.</p>
    <p>Scores are an internal IQAC readiness score from 0 to 4, not a NAAC grade or NIRF rank. To confirm with IQAC: 7 days allowed per stage and record numbering.</p>
    <p>NAAC and NIRF logos identify those frameworks and do not imply endorsement.</p></div>
   <p id="sharedNote" hidden style="grid-column:1/-1;color:#fff;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px">Shared demo: everyone using this link sees the same practice records, approvals and documents. Upload sample files only, never real or personal documents. Only the IQAC Coordinator / Registrar desk can reset the demo.</p>
@@ -702,7 +702,7 @@ const SCORE=["Insufficient","Poor","Average","Good","Excellent"];
 const STEPS=[{n:"Data input",l:"Department",d:"Uploads and tags its own evidence, with AI help",w:"46 desks"},
  {n:"Check",l:"Nodal Officer",d:"Checks department evidence and forwards it",w:"7 desks"},
  {n:"Approval",l:"Principal / Head",d:"Approves for the institution",w:"7 desks"},
- {n:"Verification",l:"NAAC Convener",d:"Checks against the criterion's metrics. SDG and NIRF Coordinators review tags alongside",w:"7 + 2 desks"},
+ {n:"Verification",l:"NAAC Convener",d:"Checks against the criterion's metrics. SDG, NIRF and binary tags are reviewed alongside",w:"7 + 2 desks"},
  {n:"Final approval",l:"IQAC Coordinator / Registrar",d:"Validates, scores 0 to 4 and locks. The only final approval",w:"1 desk"},
  {n:"Analysis",l:"Data Analytics",d:"Reviews final records, releases them to External or requests a recheck",w:"1 desk"},
  {n:"External",l:"External Validator",d:"Reads final evidence for audit",w:"1 desk"}];
@@ -835,7 +835,7 @@ function seed(){
       for(let k=src.id?0:1;k<target;k++){
         if(k==3){r.score=pick([2,3,3,3,4,4,1]);r.scoreNote=pick(NOTES);r.scoredAt=new Date(t).toISOString();h(actors[3],NEXT.iqac[2],"Score "+r.score+" ("+SCORE[r.score]+"). "+r.scoreNote)}
         else h(actors[k],NEXT[order[k]][2])}}
-    if(!["nodal","principal","returned"].includes(st)){if(r.sdg.length&&R()<.6)r.rev.sdg={ok:R()<.85,note:"",at:new Date(t).toISOString()};if(r.nirf&&R()<.6)r.rev.nirf={ok:R()<.85,note:"",at:new Date(t).toISOString()}}
+    if(!["nodal","principal","returned"].includes(st)){if(done(r)||R()<.3)r.rev.bin={ok:true,note:"",at:new Date(t).toISOString(),by:deskById(binOwner(r.bin)).name};if(r.sdg.length&&R()<.6)r.rev.sdg={ok:R()<.85,note:"",at:new Date(t).toISOString()};if(r.nirf&&R()<.6)r.rev.nirf={ok:R()<.85,note:"",at:new Date(t).toISOString()}}
     const shift=new Date(lastAt(r))-Date.now();
     if(shift>-DAY){const back=shift+DAY*(1+Math.floor(R()*12));r.hist.forEach(x=>x.at=new Date(new Date(x.at)-back).toISOString());if(r.scoredAt)r.scoredAt=r.hist.find(x=>x.act==NEXT.iqac[2]).at}
     S.recs.push(r);
@@ -901,9 +901,9 @@ function filterBar(d,rs,shown,k="r",opt={}){const f=fl(d,k),o=(v,l,cur)=>`<optio
    ${opt.noStage?"":`<label>Stage<select class="sel" ${a} data-fl="stage">${o("","All stages",f.stage)}${o("progress","In progress",f.stage)}${o("returned","Returned",f.stage)}${o("validated","Final (locked)",f.stage)}${o("locked","Released to External",f.stage)}</select></label>`}
    ${multiInst(d)?`<label>Institution<select class="sel" ${a} data-fl="inst">${o("","All",f.inst)}${INST.map(i=>o(i,i,f.inst)).join("")}</select></label>`:""}
    ${d.kind!="dept"?`<label>Department<select class="sel" ${a} data-fl="dept">${o("","All departments",f.dept)}${deptGroups(multiInst(d)?f.inst:d.inst).map(([g,ds])=>`<optgroup label="${esc(g)}">${ds.map(x=>o(x.id,x.dept,f.dept)).join("")}</optgroup>`).join("")}${o("direct","Entered by Nodal Officer",f.dept)}</select></label>`:""}
-   ${d.kind!="convener"?`<label>NAAC criterion<select class="sel" ${a} data-fl="crit">${o("","All criteria",f.crit)}${CRIT.map((c,i)=>o(i+1,"C"+(i+1)+" "+c,f.crit)).join("")}</select></label>`:""}
+   ${opt.bin?"":`${d.kind!="convener"?`<label>NAAC criterion<select class="sel" ${a} data-fl="crit">${o("","All criteria",f.crit)}${CRIT.map((c,i)=>o(i+1,"C"+(i+1)+" "+c,f.crit)).join("")}</select></label>`:""}
    <label>Key Indicator<select class="sel" ${a} data-fl="ki" ${f.crit||d.kind=="convener"?"":"disabled"}>${o("","All",f.ki)}${(KI[f.crit||d.crit]||[]).map(([kk,n])=>o(kk,kk+" "+n,f.ki)).join("")}</select></label>
-   <label>Metric<select class="sel" ${a} data-fl="met" ${f.ki?"":"disabled"}>${o("","All",f.met)}${(MET[f.ki]||[]).map(([m,n])=>o(m,m+" "+n.slice(0,60)+(n.length>60?"…":""),f.met)).join("")}</select></label>
+   <label>Metric<select class="sel" ${a} data-fl="met" ${f.ki?"":"disabled"}>${o("","All",f.met)}${(MET[f.ki]||[]).map(([m,n])=>o(m,m+" "+n.slice(0,60)+(n.length>60?"…":""),f.met)).join("")}</select></label>`}
    <label>Binary (draft)<select class="sel" ${a} data-fl="bin">${o("","All",f.bin)}${BIN.map((b,i)=>`<optgroup label="${i+1}. ${esc(b[0])}">${o(i+1,"All of "+(i+1)+". "+b[0],f.bin)}${b[2].map(([m,n])=>o(m,m+" "+n,f.bin)).join("")}</optgroup>`).join("")}</select></label>
    <label>NIRF<select class="sel" ${a} data-fl="nirf">${o("","All",f.nirf)}${NIRF.map(x=>o(x.k,x.k+" "+x.n,f.nirf)).join("")}${o("none","Not tagged",f.nirf)}</select></label>
    <label>SDG<select class="sel" ${a} data-fl="sdg">${o("","All",f.sdg)}${SDG.map((n,i)=>o(i+1,"SDG "+(i+1)+" "+n,f.sdg)).join("")}${o("none","Not tagged",f.sdg)}</select></label>
@@ -938,7 +938,7 @@ function table(rows,act,opts={}){
   if(!rows.length)return `<p class="empty">${opts.empty||"Nothing here right now."}</p>`;
   return `<div class="tw"><table><thead><tr>${opts.select?'<th style="width:28px"><span class="sr">Select</span></th>':""}<th>Record</th><th>Evidence</th><th>Inst.</th><th>NAAC metric</th><th>Binary</th><th>NIRF</th><th>SDGs</th><th>Stage</th><th>Score</th><th>Waiting</th>${act?"<th>Action</th>":""}</tr></thead><tbody>${rows.map(r=>`<tr data-open="${esc(r.id)}" tabindex="0" class="${opts.select&&SEL.has(r.id)?"picked":""}">
   ${opts.select?`<td><input type="checkbox" class="rsel" data-sel="${esc(r.id)}" ${SEL.has(r.id)?"checked":""} aria-label="Select ${esc(r.id)}"></td>`:""}<td class="id">${esc(r.id)}</td><td><div class="t">${esc(r.title)}${r.demo?' <span class="demo">Demo</span>':""}${r.st=="iqac"&&/Recheck/.test(r.hist[r.hist.length-1].act)?' <span class="rck">Recheck</span>':""}</div><small>${esc(r.dept)}${r.ai?' <span class="aitag" title="Filled with AI help and checked by a person">AI-assisted</span>':""}</small></td>
-  <td>${r.inst}</td><td class="num" title="${esc(r.metric+" "+metName(r.metric))}"><b>${esc(r.metric||r.ki)}</b><br><small>C${r.crit} · ${esc(r.ki)}</small></td><td class="num" title="${esc(r.bin+" "+binName(r.bin))}">${esc(r.bin)}</td><td>${r.nirf||"—"}${revBadge(r,"nirf")}</td><td>${sdgMini(r)}${revBadge(r,"sdg")}</td>
+  <td>${r.inst}</td><td class="num" title="${esc(r.metric+" "+metName(r.metric))}"><b>${esc(r.metric||r.ki)}</b><br><small>C${r.crit} · ${esc(r.ki)}</small></td><td class="num" title="${esc(r.bin+" "+binName(r.bin))}">${esc(r.bin)}${binBadge(r)}</td><td>${r.nirf||"—"}${revBadge(r,"nirf")}</td><td>${sdgMini(r)}${revBadge(r,"sdg")}</td>
   <td>${pill(r)}${tracker(r)}</td><td>${r.score!=null?scoreChip(r.score):"—"}</td><td class="num ${overdue(r)?"late":""}">${done(r)?"—":waitDays(r)+" d"}</td>
   ${act?`<td><div class="acts">${act(r)}</div></td>`:""}</tr>`).join("")}</tbody></table></div>`}
 function critBars(rs){return bars(CRIT.map((c,i)=>{const x=rs.filter(r=>r.crit==i+1);return ["C"+(i+1)+" "+c,pct(x.filter(done).length,x.length),x.length?pct(x.filter(done).length,x.length)+"% of "+x.length:"none"]}))}
@@ -954,6 +954,42 @@ const revBtn=k=>r=>{const v=(r.rev||{})[k];return `<button class="btn ${v?"ghost
 function sdgCounts(rs){const c=Array(18).fill(0);rs.forEach(r=>r.sdg.forEach(g=>c[g]++));const top=SDG.map((n,i)=>[i+1,c[i+1]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   return top.length?`<div class="sdgpick" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr))">${top.map(([g,n])=>`<button class="stile" data-sdg="${g}" aria-label="SDG ${g}, ${n} records"><img src="${sdgImg(g)}" alt=""><span class="cnt">${n}</span></button>`).join("")}</div>`:'<p class="empty">No SDG tags yet.</p>'}
 function linksBlock(cls){return `<div class="lgrid ${cls||""}">${IQAC_LINKS.map(([g,ls])=>`<div class="lcol"><h4>${esc(g)}</h4><ul>${ls.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${IC.link}<span>${esc(t)}</span></a></li>`).join("")}</ul></div>`).join("")}</div>`}
+
+/* ================= Binary criteria: who verifies ================= */
+// Criteria 1 to 7: the NAAC Convener with the same number. Criteria 8, 9 and 10: IQAC Coordinator / Registrar.
+const binOwner=m=>parseInt(m)<=7?"conv-"+parseInt(m):"iqac";
+const binMine=(d,r)=>binOwner(r.bin)==d.id;
+const binList=d=>ayRecs().filter(r=>["convener","iqac"].includes(r.st)&&binMine(d,r));
+const binTodo=d=>binList(d).filter(r=>!(r.rev||{}).bin);
+const binNos=d=>d.id=="iqac"?"8, 9 and 10":String(d.crit);
+const binBadge=r=>{const v=(r.rev||{}).bin;return v?`<span class="rb ok" title="Verified by ${esc(v.by||"")}${v.note?": "+esc(v.note):""}">✓</span>`:""};
+function binCard(d){const all=binTodo(d),shown=applyFL(d,all,"b"),crits=BIN.map((b,i)=>[i+1,b]).filter(([n])=>binOwner(n+".1")==d.id),done_=binList(d).length-all.length;
+  return `<div class="card"><h3>Binary accreditation: verify criteri${crits.length>1?"a":"on"} ${binNos(d)}</h3><p class="sub">${crits.map(([n,b])=>n+". "+esc(b[0])).join("; ")}. Check that the binary metric fits the evidence, from all institutions. This runs alongside the approval flow and does not hold up the record.</p>
+   ${all.length?filterBar(d,all,shown,"b",{noStage:true,bin:true}):""}
+   ${shown.length?`<div class="bulk"><span>${shown.length} waiting${done_?`, ${done_} verified`:""}.</span><button class="btn" type="button" data-act="binall">Verify all ${shown.length} shown as correct</button></div>`:""}
+   ${table(shown,r=>`<button class="btn" type="button" data-act="binrev" data-id="${esc(r.id)}">Check metric</button>`,{empty:all.length?"No records match these filters.":"No binary metrics waiting for you."})}</div>`}
+// Applies a decision. If the new metric belongs to another desk, that desk verifies it next.
+function setBin(x,m,d,note,final){const at=new Date().toISOString(),old=x.bin;x.rev=x.rev||{};x.bin=m;const mine=final||binOwner(m)==d.id; // final approval settles the metric, whichever criterion it falls in
+  if(mine)x.rev.bin={ok:true,note,at,by:d.name};else delete x.rev.bin;
+  x.hist.push({at,desk:d.name,act:old==m?"Binary metric "+m+" verified":"Binary metric changed from "+old+" to "+m+(mine?" and verified":", now with "+deskById(binOwner(m)).name),note})}
+function openBin(id){const r=S.recs.find(x=>x.id==id),d=deskById(S.desk);if(!r)return;
+  $("#dlg").innerHTML=`<form id="nf"><div class="dh"><div><span class="id">${esc(r.id)}</span><h3 id="dlgT" style="font-size:19px;margin-top:4px">Check the binary metric</h3><p class="muted" style="margin:4px 0 0">${esc(r.title)}</p></div><button class="x" type="button" data-act="close" aria-label="Close">${IC.x}</button></div>
+  <div class="db"><p style="margin:0 0 10px">AQAR metric: <b>${esc(r.metric)}</b> ${esc(metName(r.metric))}</p>
+   <label class="fl" for="n-bin">Binary metric. Keep it if correct, or choose a better one.<select id="n-bin">${binOpts(r.bin)}</select></label><p class="note" id="n-to"></p>
+   <label class="fl" for="n-note" style="margin-top:12px">Remark, required if you change the metric<textarea id="n-note" rows="3" maxlength="400"></textarea></label><p class="ferr" id="n-msg" role="alert"></p>
+   <h4 style="font-size:14px;margin:14px 0 8px">Documents</h4>${docList(r)}</div>
+  <div class="df"><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+  $("#dlg").showModal();
+  $("#n-bin").addEventListener("change",e=>{const o=binOwner(e.target.value);$("#n-to").textContent=o==d.id?"":"This criterion is verified by the "+deskById(o).name+", so the record will go to that desk's list."});
+  $("#nf").addEventListener("submit",async e=>{e.preventDefault();const m=$("#n-bin").value,note=$("#n-note").value.trim(),btn=e.target.querySelector('[type="submit"]');
+    if(m!=r.bin&&note.length<5){$("#n-msg").textContent="Say why you changed the metric.";return}
+    if(btn.disabled)return;btn.disabled=true;
+    const ok=await mutate(()=>{const x=S.recs.find(y=>y.id==id);if(!x||!["convener","iqac"].includes(x.st)||!binMine(d,x))throw Object.assign(new Error(),{user:"This record has already moved on."});setBin(x,m,d,note)});
+    if($("#dlg").open)$("#dlg").close();if(ok){toast("Binary metric saved for "+id);render(false)}})}
+let binArm=0;
+function binAll(b){const d=deskById(S.desk),ids=applyFL(d,binTodo(d),"b").map(r=>r.id);
+  if(!binArm){binArm=1;b.textContent="Click again to verify "+ids.length;setTimeout(()=>{if(binArm&&b.isConnected){binArm=0;render(false)}binArm=0},4000);return}
+  binArm=0;b.disabled=true;let n=0;mutate(()=>{n=0;ids.forEach(i=>{const x=S.recs.find(y=>y.id==i);if(x&&["convener","iqac"].includes(x.st)&&binMine(d,x)&&!(x.rev||{}).bin){setBin(x,x.bin,d,"");n++}})}).then(ok=>{if(ok){toast(n+" binary metric"+(n==1?"":"s")+" verified");render(false)}})}
 
 /* ================= Desk chooser ================= */
 function chooser(){const g=GROUPS[CH];
@@ -1052,7 +1088,7 @@ function pBin(rs){
   return `<div class="phead"><div><h3>Binary accreditation, 10 criteria</h3><p>The proposed structure with ${BIN_TOTAL} metrics, all listed as applying to universities. Ratings come from the IQAC score: 3 to 4 Good, 2 Concern, 0 to 1 Weak. This cut-off is a working assumption.</p></div><div class="acts">${dlBtns("binall",rs,1)}</div></div>
   <p class="demonote">${IC.warn} Draft. Taken from a third-party summary dated 19-03-2024, not a NAAC manual. NAAC had not launched binary accreditation as of its notice reported on 22-04-2026. Verify the criteria, metrics and rating rules with NAAC before using them. This page does not predict accreditation.</p>
   ${["Input","Process","Outcome"].map(g=>`<h4 class="bgrp">${g}</h4><div class="acc stg">${BIN.map((b,i)=>[b,i]).filter(([b])=>b[1]==g).map(([b,i])=>{const n=i+1,x=rs.filter(r=>r.bin.split(".")[0]==n),gap=b[2].filter(([m])=>!x.some(r=>r.bin==m)).length;
-   return `<details style="--i:${i}"><summary><span class="cno">${n}</span><span><b>${esc(b[0])}</b><small>${b[2].length} metrics · ${x.length} records${gap?` · ${gap} metric${gap==1?"":"s"} without evidence`:""}</small></span><span class="hs">${dlBtns("bin:"+n,x)}${rateChips(x)}</span>${ring(pct(b[2].length-gap,b[2].length),46).replace("% validated","% of metrics have evidence")}${IC.chev}</summary>
+   return `<details style="--i:${i}"><summary><span class="cno">${n}</span><span><b>${esc(b[0])}</b><small>${b[2].length} metrics · ${x.length} records${gap?` · ${gap} metric${gap==1?"":"s"} without evidence`:""}<br>Verified by ${n<=7?"NAAC Criterion "+n+" Convener":"IQAC Coordinator / Registrar"} · ${x.filter(r=>(r.rev||{}).bin).length} verified</small></span><span class="hs">${dlBtns("bin:"+n,x)}${rateChips(x)}</span>${ring(pct(b[2].length-gap,b[2].length),46).replace("% validated","% of metrics have evidence")}${IC.chev}</summary>
    <div class="kb"><ul class="mlist">${b[2].map(([m,t])=>{const z=x.filter(r=>r.bin==m);return `<li class="${z.length?"":"zero"}"><code>${m}</code><span>${esc(t)}</span><span class="n">${z.length} rec ${dlBtns("bmet:"+m,z)}</span><span>${z.length?rateChips(z):""}</span></li>`}).join("")}</ul></div></details>`}).join("")}</div>`).join("")}
   <p class="note">The ring shows the share of metrics that have at least one record.</p>`}
 function pNirf(rs){const all=rs.filter(r=>r.nirf);
@@ -1078,10 +1114,10 @@ function deskSections(d,rs){
   const map={dept:[["overview","Overview"],["submit","Submit evidence"],["returned","Returned",rs.filter(r=>r.st=="returned").length,1],["records","My records",rs.length]],
    nodal:[["overview","Overview"],["queue","To check",q,1],["departments","Departments"],["submit","Enter directly"],["returned","Returned to me",rs.filter(r=>r.st=="returned"&&!r.deptId).length,1],["records","All records",rs.length]],
    principal:[["overview","Overview"],["queue","Approval queue",q,1],["departments","Departments"],["records","All records",rs.length],["insights","Readiness"]],
-   convener:[["overview","Overview"],["queue","Verification queue",q,1],["records","All records",rs.length],["insights","Key Indicators"]],
+   convener:[["overview","Overview"],["queue","Verification queue",q,1],["binary","Binary criterion "+d.crit,binTodo(d).length,1],["records","All records",rs.length],["insights","Key Indicators"]],
    sdg:[["overview","Overview"],["review","To review",unrev("sdg"),1],["records","Tagged records",rs.length],["insights","Coverage"]],
    nirf:[["overview","Overview"],["review","To review",unrev("nirf"),1],["records","Tagged records",rs.length],["insights","Coverage"]],
-   iqac:[["overview","Overview"],["queue","Final approval",q,1],["departments","Departments"],["records","All records",rs.length],["scores","Scores"],["matrix","Readiness"],["logins","Desk logins",DESKS.length]],
+   iqac:[["overview","Overview"],["queue","Final approval",q,1],["binary","Binary criteria 8 to 10",d.kind=="iqac"?binTodo(d).length:0,1],["departments","Departments"],["records","All records",rs.length],["scores","Scores"],["matrix","Readiness"],["logins","Desk logins",DESKS.length]],
    analytics:[["overview","Overview"],["queue","Final records",q,1],["departments","Departments"],["records","All records",rs.length],["download","Download"],["scores","Scores"],["matrix","Readiness"]],
    external:[["overview","Overview"],["records","Final evidence",rs.length]]};
   return map[d.kind]}
@@ -1117,8 +1153,8 @@ principal(d,rs){const q=rs.filter(r=>r.st=="principal").sort((a,b)=>waitDays(b)-
   sec("records",recordsCard(d,rs,`All ${d.inst} records`,"Filter by stage, NAAC criterion, Key Indicator and metric, NIRF parameter or SDG."))+
   sec("insights",`<div class="grid"><div class="card"><h3>${d.inst} readiness by criterion</h3><p class="sub">Share validated by the IQAC.</p>${critBars(rs)}</div><div class="card"><h3>Average score by criterion</h3><p class="sub">Internal IQAC score, 0 to 4.</p>${scoreBars(CRIT.map((c,i)=>["C"+(i+1)+" "+c,rs.filter(r=>r.crit==i+1)]))}</div><div class="card full"><h3>SDGs from ${d.inst}</h3><p class="sub">Records tagged to each goal.</p>${sdgCounts(rs)}</div></div>`)},
 convener(d,rs){const q=rs.filter(r=>r.st=="convener"),c=d.crit,gaps=INST.filter(i=>!rs.some(r=>r.inst==i));
-  return ov(d,`Verify Criterion ${c}, ${esc(CRIT[c-1])}, from all seven institutions against the AQAR metric, check its binary metric, then send it to the IQAC Coordinator / Registrar.`,[[q.length,"Waiting for verification"],[rs.filter(r=>POS[r.st]>3).length,"Verified"],[gaps.length,"Institutions with no evidence","alert"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
-  sec("queue",queueCard(d,q,"Verification queue","Approved by each institution's Principal / Head. Filter, tick and verify many at once.","No records waiting for verification."))+
+  return ov(d,`Verify Criterion ${c}, ${esc(CRIT[c-1])}, from all seven institutions against the AQAR metric, then send it to the IQAC Coordinator / Registrar. You also verify binary accreditation criterion ${c}, ${esc(BIN[c-1][0])}.`,[[q.length,"Waiting for verification"],[rs.filter(r=>POS[r.st]>3).length,"Verified"],[gaps.length,"Institutions with no evidence","alert"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
+  sec("queue",queueCard(d,q,"Verification queue","Approved by each institution's Principal / Head. Filter, tick and verify many at once.","No records waiting for verification."))+sec("binary",binCard(d))+
   sec("records",recordsCard(d,rs,`All Criterion ${c} records`,"Filter by institution, Key Indicator, metric, NIRF or SDG."))+
   sec("insights",`<div class="grid"><div class="card"><h3>Key Indicators in Criterion ${c}</h3><p class="sub">Validated out of submitted.</p>${bars(KI[c].map(([k,n])=>{const x=rs.filter(r=>r.ki==k);return [k+" "+n,pct(x.filter(done).length,x.length),x.filter(done).length+" of "+x.length]}))}</div>
   <div class="card"><h3>By institution</h3><p class="sub">Average internal score.</p>${scoreBars(INST.map(i=>[i,rs.filter(r=>r.inst==i)]))}${gaps.length?`<p class="note">No evidence yet from ${gaps.join(", ")}.</p>`:""}</div></div>`)},
@@ -1134,8 +1170,8 @@ nirf(d,rs){const todo=rs.filter(r=>!(r.rev||{}).nirf&&r.st!="returned"),bad=rs.f
   sec("insights",`<div class="grid"><div class="card"><h3>By parameter</h3><p class="sub">Records and average score.</p>${scoreBars(NIRF.map(p=>[p.k+" · "+p.n+" ("+rs.filter(r=>r.nirf==p.k).length+")",rs.filter(r=>r.nirf==p.k)]))}</div><div class="card"><h3>By institution</h3><p class="sub">Average internal score.</p>${scoreBars(INST.map(i=>[i,rs.filter(r=>r.inst==i)]))}</div></div>`)},
 iqac(d,rs){const q=rs.filter(r=>r.st=="iqac"),od=rs.filter(overdue);
   const weak=CRIT.map((c,i)=>{const x=rs.filter(r=>r.crit==i+1);return [i+1,c,x.filter(done).length,x.length]}).sort((a,b)=>pct(a[2],a[3])-pct(b[2],b[3])).slice(0,3);
-  return ov(d,"Give final approval: validate, score and lock evidence verified by the NAAC Conveners. Locked records go to Data Analytics, who release them to the External Validator or ask you to recheck. This desk is shared by the IQAC Coordinator and the Registrar, and manages the desk logins.",[[q.length,"To validate and score"],[od.length,"Overdue anywhere","alert"],[scored(rs).length,"Scored","ok"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
-  sec("queue",queueCard(d,q,"Validate, score and lock","Verified by the NAAC Conveners, or sent back by Data Analytics for a recheck (marked Recheck, with their remark in the record). SDG and NIRF review marks show beside the tags. Filter, tick and give one score to many at once, or score each record.","No records waiting for final approval."))+sec("departments",deptCard(rs,""))+
+  return ov(d,"Give final approval: validate, score and lock evidence verified by the NAAC Conveners. Locked records go to Data Analytics, who release them to the External Validator or ask you to recheck. This desk also verifies binary accreditation criteria 8, 9 and 10. It is shared by the IQAC Coordinator and the Registrar, and manages the desk logins.",[[q.length,"To validate and score"],[od.length,"Overdue anywhere","alert"],[scored(rs).length,"Scored","ok"],[(a=>a==null?"—":a.toFixed(1))(avgScore(rs)),"Average score","ok"]])+
+  sec("queue",queueCard(d,q,"Validate, score and lock","Verified by the NAAC Conveners, or sent back by Data Analytics for a recheck (marked Recheck, with their remark in the record). SDG and NIRF review marks show beside the tags. Filter, tick and give one score to many at once, or score each record.","No records waiting for final approval."))+sec("binary",binCard(d))+sec("departments",deptCard(rs,""))+
   sec("records",recordsCard(d,rs,"All records","Filter by stage, institution, NAAC criterion, Key Indicator and metric, NIRF or SDG."))+
   sec("scores",`<div class="grid"><div class="card"><h3>Average score by criterion</h3><p class="sub">Internal IQAC score, 0 to 4.</p>${scoreBars(CRIT.map((c,i)=>["C"+(i+1)+" "+c,rs.filter(r=>r.crit==i+1)]))}</div><div class="card"><h3>Average score by institution</h3><p class="sub">Internal IQAC score, 0 to 4.</p>${scoreBars(INST.map(i=>[i,rs.filter(r=>r.inst==i)]))}</div><div class="card"><h3>Weakest criteria</h3><p class="sub">Lowest share validated. Assign owners and deadlines for these first.</p>${bars(weak.map(w=>["C"+w[0]+" "+w[1],pct(w[2],w[3]),w[2]+" of "+w[3]]))}</div><div class="card"><h3>Overdue by desk</h3><p class="sub">Waiting more than ${SLA} days at one desk.</p>${od.length?bars(STEPS.slice(0,6).map((s,i)=>{const n=od.filter(r=>POS[r.st]==i).length;return [s.l,pct(n,od.length),n+" rec."]})):'<p class="empty">Nothing overdue.</p>'}</div></div>`)+
   sec("matrix",`<div class="card"><h3>Institution and criterion readiness</h3><p class="sub">Where evidence is thin, by institution and criterion.</p>${matrix(rs)}</div>`)+
@@ -1283,7 +1319,7 @@ function openDetail(id){const r=S.recs.find(x=>x.id==id);if(!r)return;["dlg","pa
    <dl class="kv"><dt>Institution</dt><dd>${r.inst}</dd><dt>Department</dt><dd>${esc(r.dept)}</dd>
    <dt>Date received</dt><dd>${fmtD(r.recv)}</dd><dt>Date of activity</dt><dd>${fmtD(r.act)}</dd><dt>Academic year</dt><dd>${r.ay}</dd>
    <dt>NAAC</dt><dd>C${r.crit} ${esc(CRIT[r.crit-1])}<br>${esc(r.ki)} ${esc(kiName(r.crit,r.ki))}<br><b>${esc(r.metric)}</b> ${esc(metName(r.metric))}</dd>
-   <dt>Binary (draft)</dt><dd>${parseInt(r.bin)}. ${esc(binCrit(r.bin))}<br><b>${esc(r.bin)}</b> ${esc(binName(r.bin))}${r.score!=null?` <span class="rate ${RATE(r.score)}">${RATE(r.score)}</span>`:""}</dd>
+   <dt>Binary (draft)</dt><dd>${parseInt(r.bin)}. ${esc(binCrit(r.bin))}<br><b>${esc(r.bin)}</b> ${esc(binName(r.bin))}${r.score!=null?` <span class="rate ${RATE(r.score)}">${RATE(r.score)}</span>`:""}<br><small class="${rv.bin?"okt":"badt"}">${rv.bin?"Verified by "+esc(rv.bin.by)+(rv.bin.note?": "+esc(rv.bin.note):""):done(r)?"Not separately verified":"To be verified by the "+esc(deskById(binOwner(r.bin)).name)}</small></dd>
    <dt>NIRF</dt><dd>${r.nirf?r.nirf+" · "+NIRFN[r.nirf]:"None"}${rv.nirf?`<br><small class="${rv.nirf.ok?"okt":"badt"}">NIRF Coordinator: ${rv.nirf.ok?"tag confirmed":"tag needs change"}${rv.nirf.note?" — "+esc(rv.nirf.note):""}</small>`:""}</dd>
    <dt>SDGs</dt><dd>${sdgMini(r)}${rv.sdg?`<small class="${rv.sdg.ok?"okt":"badt"}">SDG Coordinator: ${rv.sdg.ok?"tags confirmed":"tags need change"}${rv.sdg.note?" — "+esc(rv.sdg.note):""}</small>`:""}</dd>
    <dt>Description</dt><dd>${esc(r.desc)||"—"}</dd></dl>
@@ -1296,7 +1332,8 @@ function openAction(id,kind){const r=S.recs.find(x=>x.id==id),d=deskById(S.desk)
   $("#dlg").innerHTML=`<form id="af"><div class="dh"><div><span class="id">${esc(r.id)} · ${esc(r.metric)}</span><h3 id="dlgT" style="font-size:19px;margin-top:4px">${esc(title)}</h3><p class="muted" style="margin:4px 0 0">${esc(r.title)}</p></div><button class="x" type="button" data-act="close" aria-label="Close">${IC.x}</button></div>
   <div class="db">${scoring?`<fieldset class="scopick"><legend>Internal IQAC score *</legend>${SCORE.map((l,i)=>`<label><input type="radio" name="score" value="${i}" ${r.score==i?"checked":""}><span><b>${i}</b>${l}</span></label>`).join("")}</fieldset>
     ${(rv.sdg&&!rv.sdg.ok)||(rv.nirf&&!rv.nirf.ok)?`<p class="note" style="color:var(--amber)">${IC.warn} ${[rv.sdg&&!rv.sdg.ok?"SDG Coordinator says tags need change"+(rv.sdg.note?": "+esc(rv.sdg.note):""):"",rv.nirf&&!rv.nirf.ok?"NIRF Coordinator says the tag needs change"+(rv.nirf.note?": "+esc(rv.nirf.note):""):""].filter(Boolean).join(". ")}</p>`:""}`:""}
-   ${d.kind=="convener"&&!isRet?`<p style="margin:0 0 8px"><b>${esc(r.metric)}</b> ${esc(metName(r.metric))}</p><label class="fl" for="a-bin" style="margin-bottom:12px">Binary accreditation metric. Check it, and change it if needed.<select id="a-bin">${binOpts(r.bin)}</select></label>`:""}
+   ${scoring&&binOwner(r.bin)!="iqac"?`<p class="note" style="margin:0 0 12px${rv.bin?"":";color:var(--amber)"}">Binary metric ${esc(r.bin)} ${esc(binName(r.bin))}: ${rv.bin?"verified by "+esc(rv.bin.by):"not yet verified by the "+esc(deskById(binOwner(r.bin)).name)}.</p>`:""}
+   ${scoring&&binOwner(r.bin)=="iqac"?`<p style="margin:0 0 8px"><b>${esc(r.metric)}</b> ${esc(metName(r.metric))}</p><label class="fl" for="a-bin" style="margin-bottom:12px">Binary accreditation metric. Check it, and change it if needed.<select id="a-bin">${binOpts(r.bin)}</select></label>`:""}
    <label class="fl" for="a-note">${isRet?"Reason, required. Say exactly what to fix.":scoring?"Remark on the evidence, optional":"Remark, optional"}<textarea id="a-note" rows="4" maxlength="500"></textarea></label><p class="ferr" id="a-msg" role="alert"></p></div>
   <div class="df"><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn ${isRet?"bad":""}" type="submit">${esc(isRet?(an?"Request recheck":"Return record"):title)}</button></div></form>`;
   $("#dlg").showModal();(scoring?$('#af input[name="score"]'):$("#a-note")).focus();
@@ -1309,8 +1346,8 @@ function openAction(id,kind){const r=S.recs.find(x=>x.id==id),d=deskById(S.desk)
       from=POS[x.st];const at=new Date().toISOString();
       if(isRet&&an){x.st="iqac";x.hist.push({at,desk:d.name,act:"Recheck requested (unlocked)",note})}
       else if(isRet){x.st="returned";x.hist.push({at,desk:d.name,act:"Returned",note})}
-      else if(scoring){x.score=+sc;x.scoreNote=note;x.scoredAt=at;x.st="analytics";x.hist.push({at,desk:d.name,act:NEXT.iqac[2],note:"Score "+sc+" ("+SCORE[+sc]+")."+(note?" "+note:"")})}
-      else{let nt=note;if(nb&&nb!=x.bin){nt=("Binary metric changed from "+x.bin+" to "+nb+". "+note).trim();x.bin=nb}x.st=NEXT[d.kind][0];x.hist.push({at,desk:d.name,act:NEXT[d.kind][2],note:nt})}st=x.st});
+      else if(scoring){if(binOwner(x.bin)=="iqac"&&nb&&(nb!=x.bin||!(x.rev||{}).bin))setBin(x,nb,d,"",true);x.score=+sc;x.scoreNote=note;x.scoredAt=at;x.st="analytics";x.hist.push({at,desk:d.name,act:NEXT.iqac[2],note:"Score "+sc+" ("+SCORE[+sc]+")."+(note?" "+note:"")})}
+      else{const nt=note;x.st=NEXT[d.kind][0];x.hist.push({at,desk:d.name,act:NEXT[d.kind][2],note:nt})}st=x.st});
     if($("#dlg").open)$("#dlg").close();if(!ok)return;
     toast(r.id+" "+SLABEL[st].toLowerCase());render(false);travel(from,POS[st],isRet)})}
 function openReview(id){const r=S.recs.find(x=>x.id==id),d=deskById(S.desk),k=d.kind,cur=(r.rev||{})[k];
@@ -1337,7 +1374,7 @@ function openBulk(){const d=deskById(S.desk),ids=[...SEL].filter(id=>{const r=S.
     if(scoring&&sc==null){$("#b-msg").textContent="Choose a score from 0 to 4.";return}
     if(btn.disabled)return;btn.disabled=true;let done_=0,from=POS[QUEUE[d.kind]];
     const ok=await mutate(()=>{done_=0;const at=new Date().toISOString();ids.forEach(id=>{const x=S.recs.find(y=>y.id==id);if(!x||x.st!=QUEUE[d.kind])return;
-      if(scoring){x.score=+sc;x.scoreNote=note;x.scoredAt=at;x.st="analytics";x.hist.push({at,desk:d.name,act:NEXT.iqac[2],note:"Score "+sc+" ("+SCORE[+sc]+")."+(note?" "+note:"")})}
+      if(scoring){if(binOwner(x.bin)=="iqac"&&!(x.rev||{}).bin)setBin(x,x.bin,d,"");x.score=+sc;x.scoreNote=note;x.scoredAt=at;x.st="analytics";x.hist.push({at,desk:d.name,act:NEXT.iqac[2],note:"Score "+sc+" ("+SCORE[+sc]+")."+(note?" "+note:"")})}
       else{x.st=NEXT[d.kind][0];x.hist.push({at,desk:d.name,act:NEXT[d.kind][2],note})}done_++})});
     if($("#dlg").open)$("#dlg").close();if(!ok)return;SEL.clear();
     toast(done_+" record"+(done_==1?"":"s")+" "+SLABEL[NEXT[d.kind][0]].toLowerCase()+(done_<n?" ("+(n-done_)+" had already moved on)":""));render(false);travel(from,from+1,false)})}
@@ -1423,6 +1460,8 @@ document.addEventListener("click",e=>{
     if(a=="cancelEdit"){F=blankForm(deskById(S.desk));redrawForm();return}
     if(a=="flclear"){const f=fl(deskById(S.desk),b.dataset.flk||"r");Object.keys(f).forEach(k=>f[k]="");render(false);return}
     if(a=="bulk"){openBulk();return}
+    if(a=="binrev"){openBin(id);return}
+    if(a=="binall"){binAll(b);return}
     if(a=="airead"){aiRead(+b.dataset.i);return}
     if(a=="aipick"){aiMetric(F,id);F.aiok=false;redrawForm();return}
     if(a=="deptf"){const f=fl(deskById(S.desk),"r");Object.keys(f).forEach(k=>f[k]="");f.dept=id;render(false);$("#s-records").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
@@ -1474,8 +1513,8 @@ function dlLabel(sel){const d=deskById(S.desk);if(sel=="desk")return flLabel(d,"
 const safe=s=>String(s).replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim().slice(0,120);
 const today=()=>fmtD(isoDate(new Date()));
 function csvText(rs){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',rv=(r,k)=>{const v=(r.rev||{})[k];return v?(v.ok?"Confirmed":"Needs change")+(v.note?": "+v.note:""):""};
-  return [["Record","Institution","Academic year","Department","Title","NAAC criterion","Key Indicator","Metric","Metric title","Binary criterion (draft)","Binary metric (draft)","Binary rating (assumed cut-off)","NIRF","SDGs","Status","IQAC score (0-4)","Score level","Score remark","SDG review","NIRF review","Date received","Date of activity","Last action","Last action by","Last action date","AI-assisted entry","Documents"].map(q).join(",")]
-   .concat(rs.map(r=>{const h=r.hist[r.hist.length-1];return [r.id,r.inst,r.ay,r.dept,r.title,"C"+r.crit+" "+CRIT[r.crit-1],r.ki+" "+kiName(r.crit,r.ki),r.metric,metName(r.metric),parseInt(r.bin)+" "+binCrit(r.bin),r.bin+" "+binName(r.bin),RATE(r.score),r.nirf,r.sdg.map(g=>"SDG "+g).join("; "),SLABEL[r.st],r.score??"",r.score!=null?SCORE[r.score]:"",r.scoreNote||"",rv(r,"sdg"),rv(r,"nirf"),fmtD(r.recv),fmtD(r.act),h.act,h.desk,fmtD(h.at),r.ai?"Yes, checked by "+r.ai.checkedBy:"",r.files.map(f=>fm(f).name).join("; ")].map(q).join(",")})).join("\r\n")}
+  return [["Record","Institution","Academic year","Department","Title","NAAC criterion","Key Indicator","Metric","Metric title","Binary criterion (draft)","Binary metric (draft)","Binary rating (assumed cut-off)","Binary metric verified by","NIRF","SDGs","Status","IQAC score (0-4)","Score level","Score remark","SDG review","NIRF review","Date received","Date of activity","Last action","Last action by","Last action date","AI-assisted entry","Documents"].map(q).join(",")]
+   .concat(rs.map(r=>{const h=r.hist[r.hist.length-1];return [r.id,r.inst,r.ay,r.dept,r.title,"C"+r.crit+" "+CRIT[r.crit-1],r.ki+" "+kiName(r.crit,r.ki),r.metric,metName(r.metric),parseInt(r.bin)+" "+binCrit(r.bin),r.bin+" "+binName(r.bin),RATE(r.score),((r.rev||{}).bin||{}).by||"",r.nirf,r.sdg.map(g=>"SDG "+g).join("; "),SLABEL[r.st],r.score??"",r.score!=null?SCORE[r.score]:"",r.scoreNote||"",rv(r,"sdg"),rv(r,"nirf"),fmtD(r.recv),fmtD(r.act),h.act,h.desk,fmtD(h.at),r.ai?"Yes, checked by "+r.ai.checkedBy:"",r.files.map(f=>fm(f).name).join("; ")].map(q).join(",")})).join("\r\n")}
 function saveBlob(b,name){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
 const dlName=(ext,scope)=>`IQAC-SDUAHER_${safe(deskById(S.desk).name.replace(/ \/ /g," ")).replace(/ /g,"-")}_${S.ay}_${safe(dlLabel(scope)).replace(/, /g,"_").replace(/ /g,"-")}_${today()}.${ext}`;
 function dlCsv(scope){const rs=dlRows(scope);if(!rs.length){toast("No records to download.");return}saveBlob(new Blob(["\ufeff"+csvText(rs)],{type:"text/csv;charset=utf-8"}),dlName("csv",scope));toast(rs.length+" records downloaded")}

@@ -8,6 +8,7 @@ Department → Nodal Officer (checks) → Principal / Head → NAAC Criterion Co
 
 - A return goes back to whoever submitted the record, with a remark.
 - The SDG and NIRF Coordinators review tags alongside the flow without holding it up.
+- Binary criteria are verified alongside the flow: criteria 1 to 7 by the NAAC Convener with the same number, and criteria 8, 9 and 10 by the IQAC Coordinator / Registrar.
 - Nodal Officers can also enter evidence directly, for units without a department login.
 
 ## Desks (72)
