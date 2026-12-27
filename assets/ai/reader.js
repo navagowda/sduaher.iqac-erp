@@ -2,7 +2,8 @@
 // Everything runs in the visitor's browser. The document is never sent to any server or AI company.
 //   1. PDF text is read with pdf.js; photos and scanned pages are read with Tesseract (English).
 //   2. A small open-source language model (all-MiniLM-L6-v2, Apache 2.0) stored with this site compares the
-//      document's meaning with each AQAR metric, together with a word match. It returns the three best matches.
+//      document's meaning with each AQAR metric and each draft binary metric, together with a word match.
+//      It returns the three best matches of each.
 //   3. Title, date and description are picked from the document's own words by simple rules.
 // It only suggests. A person checks every field.
 const CDN = "https://cdn.jsdelivr.net/npm/";
@@ -92,7 +93,7 @@ const model = (say) => once(() => modelP, (v) => (modelP = v), async () => {
   env.allowRemoteModels = false; env.allowLocalModels = true; env.localModelPath = base + "model/"; env.backends.onnx.wasm.numThreads = 1;
   env.useBrowserCache = false; env.useCustomCache = true; env.customCache = { match: async (k) => /model_quantized\.onnx$/.test(String(k)) ? new Response(bytes, { headers: { "Content-Length": String(bytes.byteLength) } }) : undefined, put: async () => {} };
   const ex = await pipeline("feature-extraction", "all-MiniLM-L6-v2", { dtype: "q8", device: "wasm" });
-  return { ix: unpack(ix), embed: async (xs) => { const o = []; for (const x of xs) o.push((await ex(x, { pooling: "mean", normalize: true })).data.slice()); return o; } };
+  return { ix: unpack(ix), bx: unpack(ix.binary), embed: async (xs) => { const o = []; for (const x of xs) o.push((await ex(x, { pooling: "mean", normalize: true })).data.slice()); return o; } };
 });
 
 async function pdfText(file, say) {
@@ -120,13 +121,13 @@ export async function readDocument(file, today, say = () => {}) {
   if (words.length < 8) throw Object.assign(new Error(), { user: "No readable English text was found in this document. Try a clearer scan, or fill in the form by hand." });
   if (d.read < d.pages) warnings.push(`Only the first ${d.read} of ${d.pages} pages were read.`);
   if (d.scanned) warnings.push("This is a scan or photo, so some words may have been misread.");
-  say("Getting the AI ready"); const { ix, embed } = await model(say); say("Matching with the NAAC metrics");
-  const t = pickTitle(d.lines, file.name), vecs = await embed([t.title + ". " + chunks(text)[0], ...chunks(text).slice(1)]), r = rank(t.title + " " + text, vecs, ix);
+  say("Getting the AI ready"); const { ix, bx, embed } = await model(say); say("Matching with the NAAC metrics");
+  const t = pickTitle(d.lines, file.name), vecs = await embed([t.title + ". " + chunks(text)[0], ...chunks(text).slice(1)]), r = rank(t.title + " " + text, vecs, ix), rb = rank(t.title + " " + text, vecs, bx);
   if (t.guess) warnings.push("No clear title was found, so the file name was used.");
   const dates = findDates(text, today); const distinct = new Set(dates.map((x) => x.v)).size;
   if (!dates.length) warnings.push("No date was found in the document."); else if (distinct > 1 && dates[0].s < 2) warnings.push("Several dates were found. Check which one is the activity date.");
   let desc = ""; const ss = sentences(bodyText(d.lines));
   if (ss.length) { const sv = await embed(ss.slice(0, 16)), dot = (a) => a.reduce((s, x, i) => s + x * vecs[0][i], 0), top = sv.map((v, i) => [dot(v), i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((x) => x[1]).sort((a, b) => a - b); desc = top.map((i) => ss[i]).join(" ").slice(0, 500); }
   const pii = findPII(text); if (!/sign(ed|ature)|sd\/-|seal|principal|head of|hod\b|coordinator|registrar/i.test(text)) warnings.push("No signature line was found in the text. Check that the document is signed.");
-  return { title: t.title, activity_date: dates.length ? dates[0].v : "", description: desc, top: r.slice(0, 3).map(({ m, words }) => ({ m, words })), confidence: confidence(r), personal: pii, warnings, text: text.slice(0, 20000) };
+  return { title: t.title, activity_date: dates.length ? dates[0].v : "", description: desc, top: r.slice(0, 3).map(({ m, words }) => ({ m, words })), confidence: confidence(r), bins: rb.slice(0, 3).map(({ m, words }) => ({ m, words })), binConf: confidence(rb), personal: pii, warnings, text: text.slice(0, 20000) };
 }

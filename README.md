@@ -9,6 +9,7 @@ Department → Nodal Officer (checks) → Principal / Head → NAAC Criterion Co
 - A return goes back to whoever submitted the record, with a remark.
 - The SDG and NIRF Coordinators review tags alongside the flow without holding it up.
 - Binary criteria are verified alongside the flow: criteria 1 to 7 by the NAAC Convener with the same number, and criteria 8, 9 and 10 by the IQAC Coordinator / Registrar.
+- Evidence that fits no AQAR metric can be sent as "binary only". The Convener of its binary criterion verifies it; for criteria 8 to 10 it goes from the Principal straight to the IQAC.
 - Nodal Officers can also enter evidence directly, for units without a department login.
 
 ## Desks (72)
@@ -31,6 +32,7 @@ A department adds a PDF or photo, and an AI that runs inside the visitor's brows
 - Model: all-MiniLM-L6-v2 (Apache 2.0), stored in `assets/ai/model` in 8 parts that the reader joins. Open-source tools loaded from jsDelivr: pdf.js, Tesseract.js and Transformers.js.
 - Accuracy on 45 passages from SDUAHER's AQAR 2024-25, where the correct metric is known: first suggestion right 67%, correct metric in the top three 80%. On 178 evidence document names: 62% and 78%. The passages were used only for testing. The word mix was chosen on the same sets, so new documents may score a little lower.
 - When the confidence shown is "high", the first suggestion was right for 20 of 21 passages and 95 of 113 names.
+- Binary metric: read from the document itself; when the AI is unsure, it follows the AQAR metric. On 26 sample sentences written by the developer the first suggestion was right for 25, so expect lower accuracy on real documents.
 - Limits: English only. Handwriting and poor scans are unreliable. It reads 10 pages of a PDF, or 3 pages of a scan.
 - It only suggests. A person must confirm every field before the form can be sent.
 
