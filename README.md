@@ -22,9 +22,16 @@ Department → Nodal Officer (checks) → Principal / Head → NAAC Criterion Co
 
 Scores are an internal IQAC readiness score, not a NAAC grade or NIRF rank.
 
-## AI-enabled data collection
+## AI-enabled data collection: the website's own AI
 
-A department adds a document and the AI suggests the title, date, description, NAAC metric, binary metric, NIRF parameter and SDGs, with reasons and warnings. A person checks every field before sending. To switch it on, see `supabase/AI-SETUP.md`.
+A department adds a PDF or photo, and an AI that runs inside the visitor's browser suggests the title, date, description, NAAC metric (three best matches), binary metric, NIRF parameter and SDGs. There is no API key, no cost and no outside AI company: reading a document sends it nowhere. It is uploaded only when the form is submitted.
+
+- Code: `assets/ai/reader.js`. Metric index: `assets/ai/index.json`.
+- Model: all-MiniLM-L6-v2 (Apache 2.0), stored in `assets/ai/model` in 8 parts that the reader joins. Open-source tools loaded from jsDelivr: pdf.js, Tesseract.js and Transformers.js.
+- Accuracy on 45 passages from SDUAHER's AQAR 2024-25, where the correct metric is known: first suggestion right 67%, correct metric in the top three 80%. On 178 evidence document names: 62% and 78%. The passages were used only for testing. The word mix was chosen on the same sets, so new documents may score a little lower.
+- When the confidence shown is "high", the first suggestion was right for 20 of 21 passages and 95 of 113 names.
+- Limits: English only. Handwriting and poor scans are unreliable. It reads 10 pages of a PDF, or 3 pages of a scan.
+- It only suggests. A person must confirm every field before the form can be sent.
 
 ## Data
 

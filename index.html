@@ -516,6 +516,8 @@ dialog.viewer[open]{display:flex;flex-direction:column}
 .aibox{border:1.5px solid var(--brand);border-radius:14px;padding:14px;background:var(--brand-t);display:grid;gap:10px}.aibox p{margin:0}
 .aih{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.aih>b{font:700 15px var(--display)}
 .aitag{display:inline-block;font:700 10.5px var(--font);color:var(--brand);background:var(--surface);border:1px solid var(--brand);border-radius:999px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+.aiprog{font-size:12.5px;font-weight:600;color:var(--brand)}.aiprog:empty{display:none}
+.aipicks{display:grid;gap:6px;margin:4px 0}.aipicks .mopt small{display:block;color:var(--soft);font-size:11.5px;margin-top:2px}
 .drop.sm{padding:14px}.drop.sm svg{width:22px!important;height:22px!important}
 .files li .aibtn{border:1px solid var(--brand);background:var(--brand);color:var(--on-brand);padding:5px 12px}
 .aires{display:grid;gap:6px;background:var(--surface);border-radius:10px;padding:12px;font-size:13px}
@@ -661,7 +663,7 @@ tr.picked{background:var(--brand-t)}
    <li><a href="https://sduaher.ac.in/minutes-of-iqac-meetings.html" target="_blank" rel="noopener">Minutes of IQAC meetings</a></li>
    <li>IQAC email: <span style="user-select:all;color:#C9D6F6">iqac@sduaher.ac.in</span></li></ul></div>
   <div><h4>About this prototype</h4>
-   <p>Version 7. Every submitted record is demo data, marked Demo. Only the NAAC criteria, Key Indicators and metric names follow SDUAHER's AQAR 2024-25 (NAAC Health Sciences University format); its evidence links appear separately under Previous years on the Frameworks page.</p>
+   <p>Version 8. Every submitted record is demo data, marked Demo. Only the NAAC criteria, Key Indicators and metric names follow SDUAHER's AQAR 2024-25 (NAAC Health Sciences University format); its evidence links appear separately under Previous years on the Frameworks page.</p>
    <p>Scores are an internal IQAC readiness score from 0 to 4, not a NAAC grade or NIRF rank. To confirm with IQAC: 7 days allowed per stage and record numbering.</p>
    <p>NAAC and NIRF logos identify those frameworks and do not imply endorsement.</p></div>
   <p id="sharedNote" hidden style="grid-column:1/-1;color:#fff;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px">Shared demo: everyone using this link sees the same practice records, approvals and documents. Upload sample files only, never real or personal documents. Only the IQAC Coordinator / Registrar desk can reset the demo.</p>
@@ -883,7 +885,7 @@ async function boot(){load();
     catch(e){setLive("off");toast("The shared demo could not be reached. Showing practice data; changes will not save.")}
     setInterval(poll,4000);document.addEventListener("visibilitychange",poll);window.addEventListener("focus",poll)}
   else setLive("local");
-  themeIcon();route();aiCheck()}
+  themeIcon();route()}
 
 /* ================= Scope and filters ================= */
 function inScope(d,r){switch(d.kind){case"dept":return r.deptId==d.id;case"nodal":case"principal":return r.inst==d.inst;case"convener":return r.crit==d.crit;case"sdg":return r.sdg.length>0;case"nirf":return!!r.nirf;case"external":return r.st=="locked";default:return true}}
@@ -1163,40 +1165,40 @@ external(d,rs){
 /* ================= Stepper form ================= */
 function blankForm(d){return {desk:d.id,inst:d.inst,dept:d.dept||d.name,bin:"",touchedBin:false,ai:null,aiSet:[],aiok:false,step:1,editing:null,title:"",recv:isoDate(new Date()),act:"",desc:"",crit:0,ki:"",metric:"",nirf:"",sdg:[],files:[],touchedNirf:false,touchedSdg:false,err:""}}
 const FSTEPS=["Details","NAAC metric","NIRF and SDG","Files and review"];
-/* ---- AI document reading: suggestions only, always checked by a person ---- */
-const AI_URL=SB_URL+"/functions/v1/ai-intake",AI_HOST=/github\.io$|^localhost$/.test(location.hostname),AI_MAX=4*1024*1024;
-let AI={state:AI_HOST?"checking":"off"},aiBusy=false;
-async function aiCheck(){if(!AI_HOST)return;try{const r=await fetch(AI_URL,{headers:{apikey:SB_KEY}});AI.state=r.ok&&(await r.json()).ready?"on":"off"}catch(e){AI.state="off"}const p=$("#aiPanel");if(p&&F)p.outerHTML=aiPanel()}
+/* ---- The website's own AI (assets/ai/reader.js): runs in this browser, suggestions only, always checked by a person ---- */
+const AI_HOST=/github\.io$|^localhost$/.test(location.hostname);
+let AI={state:AI_HOST&&"WebAssembly" in window?"on":"off"},aiBusy=false;
+const aiSay=t=>{const e=$("#aiProg");if(e)e.textContent=t};
 const aiTag=k=>F.aiSet.includes(k)?`<span class="aitag">AI suggestion, please check</span>`:"";
 const aiWhy=t=>t?`<p class="aiwhy">${esc(t)}</p>`:"";
 const unAI=(...k)=>{F.aiSet=F.aiSet.filter(x=>!k.includes(x))};
 function aiPanel(){const f=F,a=f.ai,docs=f.files.map((x,i)=>[fm(x),i]).filter(([x])=>x.file);
-  return `<div class="aibox" id="aiPanel"><div class="aih"><b>Start with the document</b><span class="aitag">${AI.state=="on"?"AI reading is on":AI.state=="checking"?"Checking AI":"AI reading is off"}</span></div>
-   <p>${AI.state=="on"?"Add a PDF or photo and let the AI fill in the form. You check every field before it is sent.":AI_HOST?"The AI reader is not switched on yet. You can still add the document here and fill in the form by hand.":"AI reading works on the GitHub link. Here, fill in the form by hand."}</p>
+  return `<div class="aibox" id="aiPanel"><div class="aih"><b>Start with the document</b><span class="aitag">${AI.state=="on"?"Website AI":"AI reading is off"}</span></div>
+   <p>${AI.state=="on"?"Add a PDF or a clear photo and let the website's own AI fill in the form. You check every field before it is sent.":"The website's AI works on the GitHub link. Here, fill in the form by hand."}</p>
    <label class="drop sm" id="aidrop" for="ai-files">${IC.up}<b>Drop a document here, or select one</b><input id="ai-files" type="file" multiple accept=".pdf,image/*"></label>
    ${docs.length?`<ul class="files">${docs.map(([x,i])=>`<li><span>${esc(x.name)} <small class="muted">${fsize(x.size)}</small></span>${AI.state=="on"?`<button type="button" class="btn aibtn" data-act="airead" data-i="${i}" ${aiBusy?"disabled":""}>${aiBusy==i+1?"Reading…":"Read with AI"}</button>`:""}</li>`).join("")}</ul>`:""}
-   ${AI.state=="on"?`<p class="note">The document is sent to Anthropic's Claude service to be read. Use sample files only: no student, staff or patient data. Up to 4 MB; the first 10 pages are read.</p>`:""}
+   <p class="aiprog" id="aiProg" role="status">${aiBusy?"Starting…":""}</p>
+   ${AI.state=="on"?`<p class="note">The AI runs inside this browser, so reading a document sends it nowhere. It is only uploaded when you submit the form. The first use downloads about 45 MB. English documents only.</p>`:""}
    ${f.aiErr?`<p class="ferr" role="alert">${esc(f.aiErr)}</p>`:""}
-   ${a?`<div class="aires" role="status"><b>Read ${esc(a.file)}. Confidence: ${esc(a.confidence)}.</b><span>${f.aiSet.length} field${f.aiSet.length==1?"":"s"} still carry an AI suggestion. Nothing you typed was changed.</span>${a.personal_data?'<p class="aiw">This document seems to contain personal data. Remove it or use a copy without it.</p>':""}${a.warnings.map(w=>`<p class="aiw">${esc(w)}</p>`).join("")}</div>`:""}</div>`}
-async function aiRead(i){const f=F,x=f.files[i]&&f.files[i].file;if(!x||aiBusy)return;f.aiErr="";
-  const type=x.type||(/\.pdf$/i.test(x.name)?"application/pdf":"");
-  if(x.size>AI_MAX){f.aiErr="The AI can read files up to 4 MB. This one can still be attached.";redrawForm();return}
-  aiBusy=i+1;redrawForm();const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),120000);let a=null;
-  try{const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(r.error);r.readAsDataURL(x)});
-    const r=await fetch(AI_URL,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({type,data}),signal:ctl.signal});
-    const j=await r.json();if(!r.ok)throw Object.assign(new Error(),{user:j.error});a=j}
-  catch(e){f.aiErr=e.user||"The AI reader could not be reached. Try again, or fill in the form by hand."}
-  finally{clearTimeout(tm);aiBusy=false}
-  if(a)applyAI(f,a,x.name);if(F===f)redrawForm();if(a&&F===f)toast("Document read. Please check every field.")}
-function applyAI(f,a,name){const free=k=>!f[k]||f.aiSet.includes(k),set=(k,v)=>{f[k]=v;if(!f.aiSet.includes(k))f.aiSet.push(k)},today=isoDate(new Date());
-  f.ai={file:name,model:a.model,confidence:a.confidence,personal_data:!!a.personal_data,warnings:(a.warnings||[]).map(String),why:{metric:a.metric_reason,bin:a.binary_reason,nirf:a.nirf_reason,sdg:a.sdg_reason}};f.aiok=false;
-  if(a.readable===false){f.ai.warnings.unshift("The document could not be read clearly. Fill in the form by hand.");return}
-  if(a.title&&free("title"))set("title",a.title);if(a.description&&free("desc"))set("desc",a.description);
-  if(a.activity_date&&free("act")){if(a.activity_date<=today)set("act",a.activity_date);else f.ai.warnings.push("The date in the document, "+fmtD(a.activity_date)+", is in the future, so it was not filled in.")}
-  if(metName(a.metric)&&free("metric")){f.crit=+a.metric[0];f.ki=a.metric.split(".").slice(0,2).join(".");set("metric",a.metric)}
-  if(!f.touchedBin){const b=binName(a.binary_metric)?a.binary_metric:"";if(b)set("bin",b);else if(f.metric)f.bin=BMAP[f.metric]}
-  if(!f.touchedNirf&&(a.nirf===""||NIRFN[a.nirf]))set("nirf",a.nirf);
-  if(!f.touchedSdg&&Array.isArray(a.sdg))set("sdg",a.sdg.filter(n=>SDG[n-1]))}
+   ${a?`<div class="aires" role="status"><b>Read ${esc(a.file)}. Confidence in the metric: ${esc(a.confidence)}.</b><span>${f.aiSet.length} field${f.aiSet.length==1?"":"s"} carry an AI suggestion. Nothing you typed was changed.</span>${aiPicks()}${a.personal.length?`<p class="aiw">Possible personal data in this document: ${esc(a.personal.join(", "))}. Remove it, or use a copy without it.</p>`:""}${a.warnings.map(w=>`<p class="aiw">${esc(w)}</p>`).join("")}</div>`:""}</div>`}
+function aiPicks(){const a=F.ai;return a&&a.top.length?`<div class="aipicks"><span>Closest NAAC metrics. Choose the right one:</span>${a.top.map((x,i)=>`<button type="button" class="mopt" role="radio" data-act="aipick" data-id="${x.m}" aria-checked="${F.metric==x.m}"><code>${x.m}</code><span>${esc(metName(x.m))}${x.words.length?`<small>Words found: ${esc(x.words.join(", "))}</small>`:""}</span></button>`).join("")}</div>`:""}
+async function aiRead(i){const f=F,x=f.files[i]&&f.files[i].file;if(!x||aiBusy)return;f.aiErr="";aiBusy=i+1;redrawForm();let a=null;
+  try{const m=await import("./assets/ai/reader.js");a=await m.readDocument(x,isoDate(new Date()),aiSay)}
+  catch(e){if(!e.user)console.error("Website AI:",e);f.aiErr=e.user||"The AI could not start. Check the internet connection and try again, or fill in the form by hand."}
+  finally{aiBusy=false}
+  if(a)applyAI(f,a,x.name);if(F===f){redrawForm();if(a)toast("Document read. Please check every field.")}}
+// NIRF and SDG suggestions follow the metric, plus clear words in the document.
+const AI_NIRF={"2.1":"OI","2.2":"TLR","2.3":"TLR","2.4":"TLR","2.5":"GO","2.6":"GO","3.6":"OI"};
+const AI_SDG=[[5,/\bgender|women'?s|girl|sexual harassment/i],[6,/\bwater (conserv|harvest|recycl)|rainwater|sanitation|sewage/i],[7,/\bsolar|energy (audit|conserv)|biogas/i],[13,/\bclimate|carbon|green (audit|campus)/i],[15,/\btree plant|biodivers|medicinal plant/i],[12,/\bbiomedical waste|waste (manage|segreg)|plastic/i],[2,/\bnutrition|anaemi|anemi|malnutri|hunger/i],[3,/\bhealth (camp|check|screen|talk|aware|day)|screening|blood donation|immuni[sz]|vaccin|hygiene|disease/i],[17,/\bmemorandum of understanding|\bmous?\b/i],[16,/\bconstitution|anti-?ragging|code of conduct|human rights/i],[1,/\bfee waiver|below poverty/i],[8,/\bplacement|recruitment drive|entrepreneur/i],[9,/\bpatent|incubat|start-?up|innovation/i],[4,/\bfaculty development|workshop|curriculum|scholarship|training programme/i]];
+function applyAI(f,a,name){const free=k=>!f[k]||f.aiSet.includes(k),set=(k,v)=>{f[k]=v;if(!f.aiSet.includes(k))f.aiSet.push(k)};
+  f.ai={file:name,model:"Website AI (all-MiniLM-L6-v2)",confidence:a.confidence,personal:a.personal,warnings:a.warnings,top:a.top.filter(x=>metName(x.m)),text:a.text,why:{}};f.aiok=false;
+  if(a.title&&free("title"))set("title",a.title);if(a.description&&free("desc"))set("desc",a.description);if(a.activity_date&&free("act"))set("act",a.activity_date);
+  if(f.ai.top.length&&free("metric"))aiMetric(f,f.ai.top[0].m)}
+function aiMetric(f,m){const set=(k,v)=>{f[k]=v;if(!f.aiSet.includes(k))f.aiSet.push(k)},x=f.ai.top.find(t=>t.m==m)||{words:[]},ki=m.split(".").slice(0,2).join(".");
+  f.crit=+m[0];f.ki=ki;set("metric",m);f.ai.why.metric=(x.words.length?"Words found: "+x.words.join(", ")+". ":"Chosen by meaning. ")+"Confidence: "+f.ai.confidence+".";
+  if(!f.touchedBin){set("bin",BMAP[m]);f.ai.why.bin="Follows from AQAR metric "+m+"."}
+  if(!f.touchedNirf){set("nirf",AI_NIRF[ki]??(/^7\.1/.test(m)||m=="5.1.1"?"OI":SUGGEST[f.crit][0]));f.ai.why.nirf="Follows from AQAR metric "+m+"."}
+  if(!f.touchedSdg){const hit=AI_SDG.map(([g,r])=>[g,(f.title+" "+f.ai.text).match(r)]).filter(z=>z[1]).slice(0,3);set("sdg",hit.length?hit.map(z=>z[0]).sort((p,q)=>p-q):SUGGEST[f.crit][1].slice());f.ai.why.sdg=hit.length?"Words found: "+hit.map(z=>z[1][0].toLowerCase()+" (SDG "+z[0]+")").join(", ")+".":"The usual goals for this criterion."}}
 function dupes(f){const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),me=norm(f.title);if(!me)return[];
   return S.recs.filter(r=>r.id!=f.editing&&r.ay==S.ay&&r.inst==f.inst&&(norm(r.title)==me&&(r.dept==f.dept||(f.act&&r.act==f.act))||f.files.some(x=>x.file&&r.files.map(fm).some(y=>!y.sample&&y.name==x.name&&y.size==x.size)))).slice(0,3)}
 const tgtName=f=>f.inst+(deskById(f.desk).kind=="dept"?" Nodal Officer":" Principal / Head");
@@ -1422,6 +1424,7 @@ document.addEventListener("click",e=>{
     if(a=="flclear"){const f=fl(deskById(S.desk),b.dataset.flk||"r");Object.keys(f).forEach(k=>f[k]="");render(false);return}
     if(a=="bulk"){openBulk();return}
     if(a=="airead"){aiRead(+b.dataset.i);return}
+    if(a=="aipick"){aiMetric(F,id);F.aiok=false;redrawForm();return}
     if(a=="deptf"){const f=fl(deskById(S.desk),"r");Object.keys(f).forEach(k=>f[k]="");f.dept=id;render(false);$("#s-records").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
     if(a=="fwm"){FWM[S.desk]=b.dataset.v;render(false);return}
     if(a=="dlx"){if(b.dataset.k=="zip")dlZip(b,b.dataset.s);else dlCsv(b.dataset.s);return}
