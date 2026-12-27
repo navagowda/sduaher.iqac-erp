@@ -1,34 +1,35 @@
-# IQAC SDUAHER — Evidence ERP (prototype)
+# IQAC SDUAHER: Evidence ERP (prototype)
 
 Prototype of the Internal Quality Assurance Cell's evidence workflow for Sri Devaraj Urs Academy of Higher Education and Research.
 
 ## Workflow
 
-Nodal Officer → Principal / Head → NAAC Criterion Convener → IQAC Coordinator / Registrar (final approval: validates, scores 0–4 and locks) → Data Analytics (reviews; releases to External or requests a recheck) → External Validator
+Department → Nodal Officer (checks) → Principal / Head → NAAC Criterion Convener → IQAC Coordinator / Registrar (final approval: validates, scores 0 to 4 and locks) → Data Analytics (releases, or requests a recheck) → External Validator
 
-- SDG Coordinator and NIRF Coordinator review tags alongside the flow without holding it up.
-- A return goes back to the Nodal Officer with a remark. Only the IQAC Coordinator / Registrar gives final approval; Data Analytics can request a recheck with a remark, which unlocks the record for the IQAC.
+- A return goes back to whoever submitted the record, with a remark.
+- The SDG and NIRF Coordinators review tags alongside the flow without holding it up.
+- Nodal Officers can also enter evidence directly, for units without a department login.
 
-## Desks (26)
+## Desks (72)
 
-7 Nodal Officers, 7 Principals / Heads, 7 NAAC Criterion Conveners, SDG Coordinator, NIRF Coordinator, IQAC Coordinator / Registrar, Data Analytics, External Validator.
+46 departments, 7 Nodal Officers, 7 Principals / Heads, 7 NAAC Criterion Conveners, SDG Coordinator, NIRF Coordinator, IQAC Coordinator / Registrar, Data Analytics, External Validator.
 
-## NAAC structure
+## Frameworks
 
-7 criteria, 35 Key Indicators and 126 metrics, taken from SDUAHER's AQAR 2024-25 (NAAC Health Sciences University format). Nodal Officers tag each record to a metric.
+- NAAC: 7 criteria, 35 Key Indicators and 126 metrics, as in SDUAHER's AQAR 2024-25 (Health Sciences University format).
+- NIRF: 5 parameters. SDG: 17 goals.
+- Binary accreditation (draft): 10 criteria and 68 metrics from a third-party summary dated 19-03-2024. Not an official NAAC manual; verify with NAAC. The link from AQAR metrics to binary metrics and the Good / Concern / Weak cut-off are working assumptions.
 
-## Every desk
+Scores are an internal IQAC readiness score, not a NAAC grade or NIRF rank.
 
-- My frameworks page: NAAC (criterion → Key Indicator → metric), NIRF and SDG views of the desk's own records, with counts, validated share and average IQAC score, plus Excel and ZIP downloads.
-- Filters on record lists: stage, institution, NAAC criterion → Key Indicator → metric, NIRF parameter, SDG.
+## AI-enabled data collection
 
-Scores are an internal IQAC readiness score (0 Insufficient to 4 Excellent), not a NAAC grade or NIRF rank.
+A department adds a document and the AI suggests the title, date, description, NAAC metric, binary metric, NIRF parameter and SDGs, with reasons and warnings. A person checks every field before sending. To switch it on, see `supabase/AI-SETUP.md`.
 
 ## Data
 
-All submitted records are demo data, marked "Demo". The Frameworks page also has a separate, read-only "Previous years" section listing the evidence links SDUAHER published with its AQAR 2024-25.
+This is a shared demo: everyone using the link sees the same demo records, approvals, scores and uploaded documents (stored in Supabase; see `supabase-setup.sql`). All submitted records are demo data, marked "Demo". Upload sample files only, never real or personal documents. Add `?local=1` to the address to practise alone in your own browser.
 
-
-This is a shared demo: everyone using the link sees the same practice records, approvals, scores and uploaded documents (stored in a Supabase project; see `supabase-setup.sql`). Upload sample files only, never real or personal documents. Add `?local=1` to the address to practise alone in your own browser.
+The Frameworks page has a separate, read-only "Previous years" section with the evidence links SDUAHER published with its AQAR 2024-25.
 
 SDG icons are used under the UN guidelines for use of the SDG logo and icons: https://www.un.org/sustainabledevelopment/news/communications-material/ . NAAC and NIRF logos identify those frameworks and do not imply endorsement.
